@@ -1,0 +1,127 @@
+syntax = "proto3";
+
+package nakamise.payment.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 決済代行会社とのやり取りを扱う。カード番号は受け取らず、代行会社の画面部品が発行したトークンだけを使う。
+// 他のサービスと運営スタッフだけが使える。
+service PaymentService {
+  // 与信を取る。売上はまだ確定しない。
+  // 結果は status で返す。カードが断られた場合もエラーにせず、FAILED の決済を返す。
+  rpc AuthorizePayment(AuthorizePaymentRequest) returns (AuthorizePaymentResponse);
+  // 決済代行会社に照会し、最新の状態を返す。本人認証から戻った後や、結果が不明なときに使う。
+  rpc SyncPayment(SyncPaymentRequest) returns (SyncPaymentResponse);
+  // 与信の全額を売上として確定する。確定済みなら、同じ結果を返す。
+  rpc CapturePayment(CapturePaymentRequest) returns (CapturePaymentResponse);
+  // 売上を確定する前の決済を取り消す。確定した後は返金を使う。
+  rpc CancelPayment(CancelPaymentRequest) returns (CancelPaymentResponse);
+  rpc GetPayment(GetPaymentRequest) returns (GetPaymentResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+enum PaymentStatus {
+  PAYMENT_STATUS_UNSPECIFIED = 0;
+  // お客さまの本人認証を待っている。
+  PAYMENT_STATUS_REQUIRES_ACTION = 1;
+  // 決済代行会社の結果が分からない。失敗とは扱わず、照会を続ける。
+  PAYMENT_STATUS_PROCESSING = 2;
+  PAYMENT_STATUS_AUTHORIZED = 3;
+  PAYMENT_STATUS_CAPTURED = 4;
+  PAYMENT_STATUS_CANCELED = 5;
+  PAYMENT_STATUS_FAILED = 6;
+}
+
+// お客さまに見せる文を選ぶための分類。代行会社の詳しい理由は記録だけに残す。
+enum PaymentFailureReason {
+  PAYMENT_FAILURE_REASON_UNSPECIFIED = 0;
+  // カード会社に断られた。
+  PAYMENT_FAILURE_REASON_DECLINED = 1;
+  // 本人認証に失敗したか、お客さまがやめた。
+  PAYMENT_FAILURE_REASON_AUTHENTICATION_FAILED = 2;
+  // 本人認証の期限が切れた。
+  PAYMENT_FAILURE_REASON_EXPIRED = 3;
+}
+
+enum RefundStatus {
+  REFUND_STATUS_UNSPECIFIED = 0;
+  // 返金を依頼したか、これから依頼する。
+  REFUND_STATUS_PENDING = 1;
+  REFUND_STATUS_SUCCEEDED = 2;
+  // 自動では返金できなかった。運営の対応が要る。
+  REFUND_STATUS_FAILED = 3;
+}
+
+message Refund {
+  string id = 1;
+  string shop_id = 2;
+  // 返金のもとになった店舗別注文。
+  string seller_order_id = 3;
+  int64 amount_yen = 4;
+  RefundStatus status = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message Payment {
+  string id = 1;
+  string order_id = 2;
+  PaymentStatus status = 3;
+  int64 amount_yen = 4;
+  // 返金が済んだ額の合計。
+  int64 refunded_yen = 5;
+  // status が FAILED のときだけ入る。
+  PaymentFailureReason failure_reason = 6;
+  // status が REQUIRES_ACTION のときだけ入る。お客さまをこの本人認証の画面へ移す。
+  string action_url = 7;
+  repeated Refund refunds = 8;
+  google.protobuf.Timestamp created_at = 9;
+}
+
+message AuthorizePaymentRequest {
+  string order_id = 1;
+  // 税込みの円。1 以上。
+  int64 amount_yen = 2;
+  // 決済代行会社の画面部品が発行したトークン。
+  string payment_method_token = 3;
+  // 本人認証の後に、お客さまを戻す画面のURL。
+  string return_url = 4;
+  // 同じ鍵で送り直すと、二重に与信を取らず最初の決済を返す。
+  string idempotency_key = 5;
+}
+
+message AuthorizePaymentResponse {
+  Payment payment = 1;
+}
+
+message SyncPaymentRequest {
+  string payment_id = 1;
+}
+
+message SyncPaymentResponse {
+  Payment payment = 1;
+}
+
+message CapturePaymentRequest {
+  string payment_id = 1;
+}
+
+message CapturePaymentResponse {
+  Payment payment = 1;
+}
+
+message CancelPaymentRequest {
+  string payment_id = 1;
+}
+
+message CancelPaymentResponse {
+  Payment payment = 1;
+}
+
+message GetPaymentRequest {
+  string payment_id = 1;
+}
+
+message GetPaymentResponse {
+  Payment payment = 1;
+}

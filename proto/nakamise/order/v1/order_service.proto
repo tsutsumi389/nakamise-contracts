@@ -1,0 +1,309 @@
+syntax = "proto3";
+
+package nakamise.order.v1;
+
+import "google/protobuf/timestamp.proto";
+import "nakamise/catalog/v1/catalog_service.proto";
+
+// カート、注文、店舗別注文を扱う。支払いは1回、注文は店舗ごとに分ける。金額はすべて税込みの円。
+service OrderService {
+  // カートと注文は、呼び出した本人のものだけを扱う。
+  // カートの中身を、いまの価格、送料、在庫で計算して返す。
+  rpc GetCart(GetCartRequest) returns (GetCartResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // SKUの数量を決める。0 にするとカートから外す。
+  rpc SetCartItem(SetCartItemRequest) returns (SetCartItemResponse);
+
+  // カートの中身を注文する。価格や在庫が変わっていたら注文せず、計算し直したカートを返す。
+  rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse);
+  // 本人認証の画面から戻った後に、注文の続きを進める。何度呼んでもよい。
+  rpc ResumeOrder(ResumeOrderRequest) returns (ResumeOrderResponse);
+  rpc GetOrder(GetOrderRequest) returns (GetOrderResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 注文を新しい順に返す。
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 出荷の前の店舗別注文を取り消す。その店舗の分だけを返金する。
+  rpc CancelSellerOrder(CancelSellerOrderRequest) returns (CancelSellerOrderResponse);
+
+  // 以下は店舗が使う。支払いが済んだ店舗別注文だけを返す。
+  rpc GetShopOrder(GetShopOrderRequest) returns (GetShopOrderResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc ListShopOrders(ListShopOrdersRequest) returns (ListShopOrdersResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 欠品などで、店舗の側から取り消す。
+  rpc CancelShopOrder(CancelShopOrderRequest) returns (CancelShopOrderResponse);
+}
+
+// カートの明細を、そのままでは注文できない理由。
+enum CartIssue {
+  CART_ISSUE_UNSPECIFIED = 0;
+  // 販売が終わったか、店舗が休止している。
+  CART_ISSUE_NOT_PURCHASABLE = 1;
+  CART_ISSUE_OUT_OF_STOCK = 2;
+  // 在庫はあるが、数量に足りない。
+  CART_ISSUE_INSUFFICIENT_STOCK = 3;
+}
+
+message CartLine {
+  string sku_id = 1;
+  string product_id = 2;
+  string product_name = 3;
+  string sku_name = 4;
+  string image_url = 5;
+  int64 unit_price_yen = 6;
+  int64 quantity = 7;
+  // 注文できる明細では UNSPECIFIED。
+  CartIssue issue = 8;
+  // issue が INSUFFICIENT_STOCK のときの、いま買える数。
+  int64 available = 9;
+}
+
+message CartShop {
+  string shop_id = 1;
+  string shop_name = 2;
+  repeated CartLine lines = 3;
+  // 以下の金額は、issue のある明細を除いて計算する。
+  int64 items_total_yen = 4;
+  int64 shipping_fee_yen = 5;
+  int64 total_yen = 6;
+}
+
+message Cart {
+  repeated CartShop shops = 1;
+  int64 total_yen = 2;
+  // 空でなく、すべての明細を注文できるとき true。
+  bool orderable = 3;
+}
+
+message ShippingAddress {
+  string recipient_name = 1;
+  // ハイフンなしの7桁。
+  string postal_code = 2;
+  string prefecture = 3;
+  // 市区町村と番地。
+  string address_line1 = 4;
+  // 建物名と部屋番号。なければ空。
+  string address_line2 = 5;
+  // ハイフンなしの数字。
+  string phone_number = 6;
+}
+
+enum OrderStatus {
+  ORDER_STATUS_UNSPECIFIED = 0;
+  // 支払いの完了を待っている。本人認証や、決済の結果の確認を含む。
+  ORDER_STATUS_AWAITING_PAYMENT = 1;
+  // 売上を確定した。以後の進み具合は店舗別注文が持つ。
+  ORDER_STATUS_CONFIRMED = 2;
+  // 支払いか在庫の確保ができず、成立しなかった。代金は受け取らない。
+  ORDER_STATUS_FAILED = 3;
+}
+
+enum OrderFailureReason {
+  ORDER_FAILURE_REASON_UNSPECIFIED = 0;
+  ORDER_FAILURE_REASON_PAYMENT_DECLINED = 1;
+  ORDER_FAILURE_REASON_AUTHENTICATION_FAILED = 2;
+  // 期限までに支払いが終わらなかった。
+  ORDER_FAILURE_REASON_EXPIRED = 3;
+  // 支払いを待つ間に在庫がなくなった。
+  ORDER_FAILURE_REASON_OUT_OF_STOCK = 4;
+}
+
+enum SellerOrderStatus {
+  SELLER_ORDER_STATUS_UNSPECIFIED = 0;
+  // 注文の成立を待っている。
+  SELLER_ORDER_STATUS_PENDING = 1;
+  // 注文が成立し、出荷を待っている。
+  SELLER_ORDER_STATUS_CONFIRMED = 2;
+  SELLER_ORDER_STATUS_CANCELED = 3;
+}
+
+enum CanceledBy {
+  CANCELED_BY_UNSPECIFIED = 0;
+  CANCELED_BY_BUYER = 1;
+  CANCELED_BY_SHOP = 2;
+  CANCELED_BY_STAFF = 3;
+}
+
+// 注文したときの内容の写し。後から商品が変わっても変えない。
+message OrderLine {
+  string sku_id = 1;
+  string product_id = 2;
+  string product_name = 3;
+  string sku_name = 4;
+  string image_url = 5;
+  int64 unit_price_yen = 6;
+  int64 quantity = 7;
+  int64 amount_yen = 8;
+  nakamise.catalog.v1.TaxCategory tax_category = 9;
+}
+
+// 税率ごとの内訳。端数の処理は、店舗別注文と税率の組ごとに1回だけ行う。
+message TaxSummary {
+  nakamise.catalog.v1.TaxCategory tax_category = 1;
+  // 1万分の1単位。1000 は 10%。
+  int32 rate_bps = 2;
+  // 税込みの対象額。標準税率には送料を含む。
+  int64 taxable_yen = 3;
+  // 対象額に含まれる消費税。
+  int64 tax_yen = 4;
+}
+
+message SellerOrder {
+  string id = 1;
+  string shop_id = 2;
+  string shop_name = 3;
+  SellerOrderStatus status = 4;
+  repeated OrderLine lines = 5;
+  int64 items_total_yen = 6;
+  int64 shipping_fee_yen = 7;
+  int64 total_yen = 8;
+  repeated TaxSummary taxes = 9;
+  CanceledBy canceled_by = 10;
+  string cancel_reason = 11;
+  // 返金が済んだ額。
+  int64 refunded_yen = 12;
+}
+
+message Order {
+  string id = 1;
+  // お客さまと店舗が問い合わせに使う番号。
+  string number = 2;
+  OrderStatus status = 3;
+  // status が FAILED のときだけ入る。
+  OrderFailureReason failure_reason = 4;
+  repeated SellerOrder seller_orders = 5;
+  int64 total_yen = 6;
+  ShippingAddress shipping_address = 7;
+  google.protobuf.Timestamp placed_at = 8;
+}
+
+// 店舗に見せる注文。自分の店舗の分と、発送に要る届け先だけを含む。
+message ShopOrder {
+  string order_number = 1;
+  SellerOrder seller_order = 2;
+  // 取り消した注文では空。
+  ShippingAddress shipping_address = 3;
+  google.protobuf.Timestamp placed_at = 4;
+}
+
+message GetCartRequest {}
+
+message GetCartResponse {
+  Cart cart = 1;
+}
+
+message SetCartItemRequest {
+  string sku_id = 1;
+  // 0 から 99。
+  int64 quantity = 2;
+}
+
+message SetCartItemResponse {
+  Cart cart = 1;
+}
+
+message PlaceOrderRequest {
+  // お客さまが確認した中身。いまのカートと違えば注文しない。
+  repeated PlaceOrderLine lines = 1;
+  // お客さまが確認した支払額。計算し直した額と違えば注文しない。
+  int64 expected_total_yen = 2;
+  ShippingAddress shipping_address = 3;
+  // 決済代行会社の画面部品が発行したトークン。
+  string payment_method_token = 4;
+  // 本人認証の後に戻す画面のURL。許可した画面のものだけを受け付ける。
+  string return_url = 5;
+  // 同じ鍵で送り直すと、二重に注文せず最初の注文を返す。
+  string idempotency_key = 6;
+}
+
+message PlaceOrderLine {
+  string sku_id = 1;
+  int64 quantity = 2;
+}
+
+message PlaceOrderResponse {
+  // 注文を受け付けなかったときは空。
+  Order order = 1;
+  // 本人認証が要るときだけ入る。お客さまをこの画面へ移す。
+  string action_url = 2;
+  // 注文を受け付けなかったときの、計算し直したカート。
+  Cart changed_cart = 3;
+}
+
+message ResumeOrderRequest {
+  string order_id = 1;
+}
+
+message ResumeOrderResponse {
+  Order order = 1;
+  // まだ本人認証が要るときだけ入る。
+  string action_url = 2;
+}
+
+message GetOrderRequest {
+  string order_id = 1;
+}
+
+message GetOrderResponse {
+  Order order = 1;
+}
+
+message ListOrdersRequest {
+  // 返す件数。0 のときは 20、上限は 100。
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListOrdersResponse {
+  repeated Order orders = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+message CancelSellerOrderRequest {
+  string seller_order_id = 1;
+}
+
+message CancelSellerOrderResponse {
+  Order order = 1;
+}
+
+message GetShopOrderRequest {
+  string shop_id = 1;
+  string seller_order_id = 2;
+}
+
+message GetShopOrderResponse {
+  ShopOrder order = 1;
+}
+
+message ListShopOrdersRequest {
+  string shop_id = 1;
+  // UNSPECIFIED ならすべて。
+  SellerOrderStatus status = 2;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message ListShopOrdersResponse {
+  repeated ShopOrder orders = 1;
+  string next_page_token = 2;
+}
+
+message CancelShopOrderRequest {
+  string shop_id = 1;
+  string seller_order_id = 2;
+  // お客さまにも見せる。
+  string reason = 3;
+}
+
+message CancelShopOrderResponse {
+  ShopOrder order = 1;
+}

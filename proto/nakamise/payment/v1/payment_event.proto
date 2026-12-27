@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package nakamise.payment.v1;
+
+// 返金が済んだときに出る。店舗は封筒の shop_id で表す。
+message PaymentRefunded {
+  string payment_id = 1;
+  string order_id = 2;
+  string seller_order_id = 3;
+  string refund_id = 4;
+  int64 amount_yen = 5;
+}
+
+// 自動では返金できず、運営の対応が要るときに出る。
+message RefundFailed {
+  string payment_id = 1;
+  string order_id = 2;
+  string seller_order_id = 3;
+  string refund_id = 4;
+  int64 amount_yen = 5;
+}

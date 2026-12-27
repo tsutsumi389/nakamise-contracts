@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package nakamise.order.v1;
+
+import "nakamise/order/v1/order_service.proto";
+
+// 売上を確定し、注文が成立したときに出る。複数の店舗にまたがるため、封筒の shop_id は空。
+// 届け先などの個人情報は入れない。
+message OrderConfirmed {
+  string order_id = 1;
+  string order_number = 2;
+  // 注文した人のID。
+  string buyer_subject = 3;
+  string payment_id = 4;
+  string reservation_id = 5;
+  repeated SellerOrder seller_orders = 6;
+  int64 total_yen = 7;
+}
+
+// 成立した注文のうち、1店舗の分が取り消されたときに出る。店舗は封筒の shop_id で表す。
+// inventory は引当を戻し、payment は refund_yen を返金する。
+message SellerOrderCanceled {
+  string order_id = 1;
+  string seller_order_id = 2;
+  string payment_id = 3;
+  string reservation_id = 4;
+  int64 refund_yen = 5;
+  CanceledBy canceled_by = 6;
+}
