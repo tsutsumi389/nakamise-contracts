@@ -5,7 +5,7 @@ package nakamise.seller.v1;
 import "google/protobuf/timestamp.proto";
 
 // どのイベントも、店舗のIDは封筒の shop_id に入る。
-// revision は、状態が変わるイベントに入る、店舗ごとに増える番号。届く順番は前後するため、受け取り側は大きい番号を正とする。
+// revision は、状態か名前が変わるイベントに入る、店舗ごとに増える番号。届く順番は前後するため、受け取り側は大きい番号を正とする。
 
 message ShopApproved {
   int64 revision = 1;
@@ -24,6 +24,12 @@ message ShopResumed {
 
 message ShopClosed {
   int64 revision = 1;
+}
+
+// 承認の後に、店舗の名前が変わったときに出る。
+message ShopRenamed {
+  int64 revision = 1;
+  string name = 2;
 }
 
 // 販売手数料率を決めたときに出る。出店の承認でも出る。

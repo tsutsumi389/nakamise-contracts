@@ -9,7 +9,7 @@ import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
  * Describes the file nakamise/seller/v1/seller_event.proto.
  */
 export const file_nakamise_seller_v1_seller_event = /*@__PURE__*/
-  fileDesc("CiVuYWthbWlzZS9zZWxsZXIvdjEvc2VsbGVyX2V2ZW50LnByb3RvEhJuYWthbWlzZS5zZWxsZXIudjEiRQoMU2hvcEFwcHJvdmVkEhAKCHJldmlzaW9uGAEgASgDEgwKBG5hbWUYAiABKAkSFQoNb3duZXJfc3ViamVjdBgDIAEoCSIhCg1TaG9wU3VzcGVuZGVkEhAKCHJldmlzaW9uGAEgASgDIh8KC1Nob3BSZXN1bWVkEhAKCHJldmlzaW9uGAEgASgDIh4KClNob3BDbG9zZWQSEAoIcmV2aXNpb24YASABKAMiYgoRQ29tbWlzc2lvblJhdGVTZXQSGwoTY29tbWlzc2lvbl9yYXRlX2JwcxgBIAEoBRIwCgxlZmZlY3RpdmVfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQuIBChZjb20ubmFrYW1pc2Uuc2VsbGVyLnYxQhBTZWxsZXJFdmVudFByb3RvUAFaTGdpdGh1Yi5jb20vdHN1dHN1bWkzODkvbmFrYW1pc2UtY29udHJhY3RzL2dlbi9nby9uYWthbWlzZS9zZWxsZXIvdjE7c2VsbGVydjGiAgNOU1iqAhJOYWthbWlzZS5TZWxsZXIuVjHKAhJOYWthbWlzZVxTZWxsZXJcVjHiAh5OYWthbWlzZVxTZWxsZXJcVjFcR1BCTWV0YWRhdGHqAhROYWthbWlzZTo6U2VsbGVyOjpWMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("CiVuYWthbWlzZS9zZWxsZXIvdjEvc2VsbGVyX2V2ZW50LnByb3RvEhJuYWthbWlzZS5zZWxsZXIudjEiRQoMU2hvcEFwcHJvdmVkEhAKCHJldmlzaW9uGAEgASgDEgwKBG5hbWUYAiABKAkSFQoNb3duZXJfc3ViamVjdBgDIAEoCSIhCg1TaG9wU3VzcGVuZGVkEhAKCHJldmlzaW9uGAEgASgDIh8KC1Nob3BSZXN1bWVkEhAKCHJldmlzaW9uGAEgASgDIh4KClNob3BDbG9zZWQSEAoIcmV2aXNpb24YASABKAMiLQoLU2hvcFJlbmFtZWQSEAoIcmV2aXNpb24YASABKAMSDAoEbmFtZRgCIAEoCSJiChFDb21taXNzaW9uUmF0ZVNldBIbChNjb21taXNzaW9uX3JhdGVfYnBzGAEgASgFEjAKDGVmZmVjdGl2ZV9hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBC4gEKFmNvbS5uYWthbWlzZS5zZWxsZXIudjFCEFNlbGxlckV2ZW50UHJvdG9QAVpMZ2l0aHViLmNvbS90c3V0c3VtaTM4OS9uYWthbWlzZS1jb250cmFjdHMvZ2VuL2dvL25ha2FtaXNlL3NlbGxlci92MTtzZWxsZXJ2MaICA05TWKoCEk5ha2FtaXNlLlNlbGxlci5WMcoCEk5ha2FtaXNlXFNlbGxlclxWMeICHk5ha2FtaXNlXFNlbGxlclxWMVxHUEJNZXRhZGF0YeoCFE5ha2FtaXNlOjpTZWxsZXI6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
 
 /**
  * Describes the message nakamise.seller.v1.ShopApproved.
@@ -40,9 +40,16 @@ export const ShopClosedSchema = /*@__PURE__*/
   messageDesc(file_nakamise_seller_v1_seller_event, 3);
 
 /**
+ * Describes the message nakamise.seller.v1.ShopRenamed.
+ * Use `create(ShopRenamedSchema)` to create a new message.
+ */
+export const ShopRenamedSchema = /*@__PURE__*/
+  messageDesc(file_nakamise_seller_v1_seller_event, 4);
+
+/**
  * Describes the message nakamise.seller.v1.CommissionRateSet.
  * Use `create(CommissionRateSetSchema)` to create a new message.
  */
 export const CommissionRateSetSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_seller_v1_seller_event, 4);
+  messageDesc(file_nakamise_seller_v1_seller_event, 5);
 

@@ -88,6 +88,29 @@ export declare type ShopClosed = Message<"nakamise.seller.v1.ShopClosed"> & {
 export declare const ShopClosedSchema: GenMessage<ShopClosed>;
 
 /**
+ * 承認の後に、店舗の名前が変わったときに出る。
+ *
+ * @generated from message nakamise.seller.v1.ShopRenamed
+ */
+export declare type ShopRenamed = Message<"nakamise.seller.v1.ShopRenamed"> & {
+  /**
+   * @generated from field: int64 revision = 1;
+   */
+  revision: bigint;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.ShopRenamed.
+ * Use `create(ShopRenamedSchema)` to create a new message.
+ */
+export declare const ShopRenamedSchema: GenMessage<ShopRenamed>;
+
+/**
  * 販売手数料率を決めたときに出る。出店の承認でも出る。
  * この時刻から後に成立した注文に使う。
  *

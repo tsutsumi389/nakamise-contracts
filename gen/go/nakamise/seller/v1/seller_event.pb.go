@@ -215,6 +215,59 @@ func (x *ShopClosed) GetRevision() int64 {
 	return 0
 }
 
+// 承認の後に、店舗の名前が変わったときに出る。
+type ShopRenamed struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Revision      int64                  `protobuf:"varint,1,opt,name=revision,proto3" json:"revision,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopRenamed) Reset() {
+	*x = ShopRenamed{}
+	mi := &file_nakamise_seller_v1_seller_event_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopRenamed) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopRenamed) ProtoMessage() {}
+
+func (x *ShopRenamed) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_seller_v1_seller_event_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopRenamed.ProtoReflect.Descriptor instead.
+func (*ShopRenamed) Descriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_event_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ShopRenamed) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *ShopRenamed) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 // 販売手数料率を決めたときに出る。出店の承認でも出る。
 // この時刻から後に成立した注文に使う。
 type CommissionRateSet struct {
@@ -227,7 +280,7 @@ type CommissionRateSet struct {
 
 func (x *CommissionRateSet) Reset() {
 	*x = CommissionRateSet{}
-	mi := &file_nakamise_seller_v1_seller_event_proto_msgTypes[4]
+	mi := &file_nakamise_seller_v1_seller_event_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -239,7 +292,7 @@ func (x *CommissionRateSet) String() string {
 func (*CommissionRateSet) ProtoMessage() {}
 
 func (x *CommissionRateSet) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_event_proto_msgTypes[4]
+	mi := &file_nakamise_seller_v1_seller_event_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -252,7 +305,7 @@ func (x *CommissionRateSet) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommissionRateSet.ProtoReflect.Descriptor instead.
 func (*CommissionRateSet) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_event_proto_rawDescGZIP(), []int{4}
+	return file_nakamise_seller_v1_seller_event_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *CommissionRateSet) GetCommissionRateBps() int32 {
@@ -284,7 +337,10 @@ const file_nakamise_seller_v1_seller_event_proto_rawDesc = "" +
 	"\brevision\x18\x01 \x01(\x03R\brevision\"(\n" +
 	"\n" +
 	"ShopClosed\x12\x1a\n" +
-	"\brevision\x18\x01 \x01(\x03R\brevision\"\x82\x01\n" +
+	"\brevision\x18\x01 \x01(\x03R\brevision\"=\n" +
+	"\vShopRenamed\x12\x1a\n" +
+	"\brevision\x18\x01 \x01(\x03R\brevision\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"\x82\x01\n" +
 	"\x11CommissionRateSet\x12.\n" +
 	"\x13commission_rate_bps\x18\x01 \x01(\x05R\x11commissionRateBps\x12=\n" +
 	"\feffective_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\veffectiveAtB\xe2\x01\n" +
@@ -302,17 +358,18 @@ func file_nakamise_seller_v1_seller_event_proto_rawDescGZIP() []byte {
 	return file_nakamise_seller_v1_seller_event_proto_rawDescData
 }
 
-var file_nakamise_seller_v1_seller_event_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_nakamise_seller_v1_seller_event_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_nakamise_seller_v1_seller_event_proto_goTypes = []any{
 	(*ShopApproved)(nil),          // 0: nakamise.seller.v1.ShopApproved
 	(*ShopSuspended)(nil),         // 1: nakamise.seller.v1.ShopSuspended
 	(*ShopResumed)(nil),           // 2: nakamise.seller.v1.ShopResumed
 	(*ShopClosed)(nil),            // 3: nakamise.seller.v1.ShopClosed
-	(*CommissionRateSet)(nil),     // 4: nakamise.seller.v1.CommissionRateSet
-	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
+	(*ShopRenamed)(nil),           // 4: nakamise.seller.v1.ShopRenamed
+	(*CommissionRateSet)(nil),     // 5: nakamise.seller.v1.CommissionRateSet
+	(*timestamppb.Timestamp)(nil), // 6: google.protobuf.Timestamp
 }
 var file_nakamise_seller_v1_seller_event_proto_depIdxs = []int32{
-	5, // 0: nakamise.seller.v1.CommissionRateSet.effective_at:type_name -> google.protobuf.Timestamp
+	6, // 0: nakamise.seller.v1.CommissionRateSet.effective_at:type_name -> google.protobuf.Timestamp
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -331,7 +388,7 @@ func file_nakamise_seller_v1_seller_event_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_seller_v1_seller_event_proto_rawDesc), len(file_nakamise_seller_v1_seller_event_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
