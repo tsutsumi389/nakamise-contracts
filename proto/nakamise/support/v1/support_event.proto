@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package nakamise.support.v1;
+
+import "nakamise/support/v1/support_service.proto";
+
+// 問い合わせに連絡が加わったときに出る。店舗は封筒の shop_id で表す。中身は入れない。
+message ThreadMessagePosted {
+  string thread_id = 1;
+  string message_id = 2;
+  Party sender = 3;
+  // お客さまのID。
+  string buyer_subject = 4;
+}
+
+// 商品の評価が変わったときに出る。
+message ProductRatingChanged {
+  string product_id = 1;
+  // 商品ごとに増える番号。届く順番は前後するため、受け取り側は大きい番号を正とする。
+  int64 revision = 2;
+  int64 review_count = 3;
+  // 評価の合計。
+  int64 rating_sum = 4;
+}

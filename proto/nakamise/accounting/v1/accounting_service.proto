@@ -43,6 +43,8 @@ enum Account {
   ACCOUNT_COMMISSION_REVENUE = 3;
   // 販売手数料に含まれる、預かった消費税。
   ACCOUNT_CONSUMPTION_TAX = 4;
+  // モールが負担した、クーポンの値引きとポイントの費用。
+  ACCOUNT_PROMOTION_EXPENSE = 5;
 }
 
 enum JournalKind {
@@ -51,6 +53,10 @@ enum JournalKind {
   JOURNAL_KIND_REFUND = 2;
   JOURNAL_KIND_COMMISSION = 3;
   JOURNAL_KIND_PAYOUT = 4;
+  // モールが負担するクーポンとポイント。
+  JOURNAL_KIND_PROMOTION = 5;
+  // 取消と返品で、モールの負担がなくなった分。
+  JOURNAL_KIND_PROMOTION_REVERSAL = 6;
 }
 
 // 仕訳の1行。借方と貸方に同じ額を入れる。
@@ -91,6 +97,12 @@ message Invoice {
   google.protobuf.Timestamp issued_at = 12;
   // 返品による返金。古い順。
   repeated CreditNote credits = 13;
+  // 店舗のクーポンの値引き。total_yen は引いた後の額。
+  int64 discount_yen = 14;
+  // total_yen のうち、モールのクーポンで支払った額。
+  int64 mall_discount_yen = 15;
+  // total_yen のうち、ポイントで支払った額。
+  int64 points = 16;
 }
 
 // 返品で返した額の明細。
@@ -144,6 +156,7 @@ message GetBalancesResponse {
   int64 shop_deposit_yen = 2;
   int64 commission_revenue_yen = 3;
   int64 consumption_tax_yen = 4;
+  int64 promotion_expense_yen = 6;
   // 店舗ごとの預り金。0 の店舗は含めない。
   repeated ShopDeposit shops = 5;
 }

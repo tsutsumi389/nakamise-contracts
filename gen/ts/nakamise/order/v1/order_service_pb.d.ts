@@ -104,9 +104,18 @@ export declare type CartShop = Message<"nakamise.order.v1.CartShop"> & {
   shippingFeeYen: bigint;
 
   /**
+   * items_total_yen + shipping_fee_yen - discount_yen。
+   *
    * @generated from field: int64 total_yen = 6;
    */
   totalYen: bigint;
+
+  /**
+   * 店舗が負担するクーポンの値引き。
+   *
+   * @generated from field: int64 discount_yen = 7;
+   */
+  discountYen: bigint;
 };
 
 /**
@@ -125,6 +134,8 @@ export declare type Cart = Message<"nakamise.order.v1.Cart"> & {
   shops: CartShop[];
 
   /**
+   * カードで支払う額。店舗ごとの total_yen の合計から、mall_discount_yen と points を引いた額。
+   *
    * @generated from field: int64 total_yen = 2;
    */
   totalYen: bigint;
@@ -135,6 +146,55 @@ export declare type Cart = Message<"nakamise.order.v1.Cart"> & {
    * @generated from field: bool orderable = 3;
    */
   orderable: boolean;
+
+  /**
+   * モールが負担するクーポンの値引き。
+   *
+   * @generated from field: int64 mall_discount_yen = 4;
+   */
+  mallDiscountYen: bigint;
+
+  /**
+   * 使うポイント。1ポイントは1円。使える数を超える分は減らす。
+   *
+   * @generated from field: int64 points = 5;
+   */
+  points: bigint;
+
+  /**
+   * 使えるクーポンの名前。指定がないか、使えないときは空。
+   *
+   * @generated from field: string coupon_name = 6;
+   */
+  couponName: string;
+
+  /**
+   * 指定したクーポンを使えない理由。
+   *
+   * @generated from field: nakamise.order.v1.CouponIssue coupon_issue = 7;
+   */
+  couponIssue: CouponIssue;
+
+  /**
+   * 以下は、会員だけに入る。
+   *
+   * @generated from field: int64 points_balance = 8;
+   */
+  pointsBalance: bigint;
+
+  /**
+   * この注文で使えるポイントの上限。
+   *
+   * @generated from field: int64 max_points = 9;
+   */
+  maxPoints: bigint;
+
+  /**
+   * この注文でもらえるポイント。
+   *
+   * @generated from field: int64 points_to_earn = 10;
+   */
+  pointsToEarn: bigint;
 };
 
 /**
@@ -265,6 +325,7 @@ export declare type Return = Message<"nakamise.order.v1.Return"> & {
 
   /**
    * 検品で決まった返金の額。商品の代金に、店舗の責任ですべてを返すときだけ送料を加える。
+   * そのうちカードに返す額。
    *
    * @generated from field: int64 refund_yen = 8;
    */
@@ -274,6 +335,13 @@ export declare type Return = Message<"nakamise.order.v1.Return"> & {
    * @generated from field: google.protobuf.Timestamp requested_at = 9;
    */
   requestedAt?: Timestamp | undefined;
+
+  /**
+   * そのうちポイントで返す数。
+   *
+   * @generated from field: int64 refund_points = 10;
+   */
+  refundPoints: bigint;
 };
 
 /**
@@ -368,6 +436,8 @@ export declare type OrderLine = Message<"nakamise.order.v1.OrderLine"> & {
   quantity: bigint;
 
   /**
+   * unit_price_yen × quantity。値引きの前の額。
+   *
    * @generated from field: int64 amount_yen = 8;
    */
   amountYen: bigint;
@@ -376,6 +446,13 @@ export declare type OrderLine = Message<"nakamise.order.v1.OrderLine"> & {
    * @generated from field: nakamise.catalog.v1.TaxCategory tax_category = 9;
    */
   taxCategory: TaxCategory;
+
+  /**
+   * 店舗が負担する値引きのうち、この明細の分。
+   *
+   * @generated from field: int64 discount_yen = 10;
+   */
+  discountYen: bigint;
 };
 
 /**
@@ -463,6 +540,9 @@ export declare type SellerOrder = Message<"nakamise.order.v1.SellerOrder"> & {
   shippingFeeYen: bigint;
 
   /**
+   * 店舗の売上。items_total_yen + shipping_fee_yen - discount_yen。
+   * このうち mall_discount_yen と points を除いた額を、お客さまがカードで支払う。
+   *
    * @generated from field: int64 total_yen = 8;
    */
   totalYen: bigint;
@@ -516,6 +596,27 @@ export declare type SellerOrder = Message<"nakamise.order.v1.SellerOrder"> & {
    * @generated from field: bool returnable = 16;
    */
   returnable: boolean;
+
+  /**
+   * 店舗が負担するクーポンの値引き。
+   *
+   * @generated from field: int64 discount_yen = 17;
+   */
+  discountYen: bigint;
+
+  /**
+   * モールが負担するクーポンの値引き。
+   *
+   * @generated from field: int64 mall_discount_yen = 18;
+   */
+  mallDiscountYen: bigint;
+
+  /**
+   * 使ったポイント。
+   *
+   * @generated from field: int64 points = 19;
+   */
+  points: bigint;
 };
 
 /**
@@ -558,6 +659,8 @@ export declare type Order = Message<"nakamise.order.v1.Order"> & {
   sellerOrders: SellerOrder[];
 
   /**
+   * カードで支払う額。
+   *
    * @generated from field: int64 total_yen = 6;
    */
   totalYen: bigint;
@@ -578,6 +681,13 @@ export declare type Order = Message<"nakamise.order.v1.Order"> & {
    * @generated from field: string buyer_subject = 9;
    */
   buyerSubject: string;
+
+  /**
+   * 使ったクーポンの名前。なければ空。
+   *
+   * @generated from field: string coupon_name = 10;
+   */
+  couponName: string;
 };
 
 /**
@@ -625,6 +735,19 @@ export declare const ShopOrderSchema: GenMessage<ShopOrder>;
  * @generated from message nakamise.order.v1.GetCartRequest
  */
 export declare type GetCartRequest = Message<"nakamise.order.v1.GetCartRequest"> & {
+  /**
+   * 使いたいクーポンのコード。なければ空。会員だけが使える。
+   *
+   * @generated from field: string coupon_code = 1;
+   */
+  couponCode: string;
+
+  /**
+   * 使いたいポイント。
+   *
+   * @generated from field: int64 points = 2;
+   */
+  points: bigint;
 };
 
 /**
@@ -732,6 +855,16 @@ export declare type PlaceOrderRequest = Message<"nakamise.order.v1.PlaceOrderReq
    * @generated from field: string idempotency_key = 6;
    */
   idempotencyKey: string;
+
+  /**
+   * @generated from field: string coupon_code = 7;
+   */
+  couponCode: string;
+
+  /**
+   * @generated from field: int64 points = 8;
+   */
+  points: bigint;
 };
 
 /**
@@ -1350,6 +1483,42 @@ export enum CartIssue {
 export declare const CartIssueSchema: GenEnum<CartIssue>;
 
 /**
+ * @generated from enum nakamise.order.v1.CouponIssue
+ */
+export enum CouponIssue {
+  /**
+   * @generated from enum value: COUPON_ISSUE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * コードが違うか、使える期間ではない。
+   *
+   * @generated from enum value: COUPON_ISSUE_NOT_FOUND = 1;
+   */
+  NOT_FOUND = 1,
+
+  /**
+   * 買い上げの額が足りないか、対象の店舗の商品がない。
+   *
+   * @generated from enum value: COUPON_ISSUE_MIN_PURCHASE = 2;
+   */
+  MIN_PURCHASE = 2,
+
+  /**
+   * 使える回数の上限に達した。
+   *
+   * @generated from enum value: COUPON_ISSUE_USED_UP = 3;
+   */
+  USED_UP = 3,
+}
+
+/**
+ * Describes the enum nakamise.order.v1.CouponIssue.
+ */
+export declare const CouponIssueSchema: GenEnum<CouponIssue>;
+
+/**
  * @generated from enum nakamise.order.v1.OrderStatus
  */
 export enum OrderStatus {
@@ -1417,6 +1586,13 @@ export enum OrderFailureReason {
    * @generated from enum value: ORDER_FAILURE_REASON_OUT_OF_STOCK = 4;
    */
   OUT_OF_STOCK = 4,
+
+  /**
+   * クーポンかポイントを使えなくなった。
+   *
+   * @generated from enum value: ORDER_FAILURE_REASON_DISCOUNT_UNAVAILABLE = 5;
+   */
+  DISCOUNT_UNAVAILABLE = 5,
 }
 
 /**

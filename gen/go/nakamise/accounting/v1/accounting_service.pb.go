@@ -36,6 +36,8 @@ const (
 	Account_ACCOUNT_COMMISSION_REVENUE Account = 3
 	// 販売手数料に含まれる、預かった消費税。
 	Account_ACCOUNT_CONSUMPTION_TAX Account = 4
+	// モールが負担した、クーポンの値引きとポイントの費用。
+	Account_ACCOUNT_PROMOTION_EXPENSE Account = 5
 )
 
 // Enum value maps for Account.
@@ -46,6 +48,7 @@ var (
 		2: "ACCOUNT_SHOP_DEPOSIT",
 		3: "ACCOUNT_COMMISSION_REVENUE",
 		4: "ACCOUNT_CONSUMPTION_TAX",
+		5: "ACCOUNT_PROMOTION_EXPENSE",
 	}
 	Account_value = map[string]int32{
 		"ACCOUNT_UNSPECIFIED":         0,
@@ -53,6 +56,7 @@ var (
 		"ACCOUNT_SHOP_DEPOSIT":        2,
 		"ACCOUNT_COMMISSION_REVENUE":  3,
 		"ACCOUNT_CONSUMPTION_TAX":     4,
+		"ACCOUNT_PROMOTION_EXPENSE":   5,
 	}
 )
 
@@ -91,6 +95,10 @@ const (
 	JournalKind_JOURNAL_KIND_REFUND      JournalKind = 2
 	JournalKind_JOURNAL_KIND_COMMISSION  JournalKind = 3
 	JournalKind_JOURNAL_KIND_PAYOUT      JournalKind = 4
+	// モールが負担するクーポンとポイント。
+	JournalKind_JOURNAL_KIND_PROMOTION JournalKind = 5
+	// 取消と返品で、モールの負担がなくなった分。
+	JournalKind_JOURNAL_KIND_PROMOTION_REVERSAL JournalKind = 6
 )
 
 // Enum value maps for JournalKind.
@@ -101,13 +109,17 @@ var (
 		2: "JOURNAL_KIND_REFUND",
 		3: "JOURNAL_KIND_COMMISSION",
 		4: "JOURNAL_KIND_PAYOUT",
+		5: "JOURNAL_KIND_PROMOTION",
+		6: "JOURNAL_KIND_PROMOTION_REVERSAL",
 	}
 	JournalKind_value = map[string]int32{
-		"JOURNAL_KIND_UNSPECIFIED": 0,
-		"JOURNAL_KIND_SALE":        1,
-		"JOURNAL_KIND_REFUND":      2,
-		"JOURNAL_KIND_COMMISSION":  3,
-		"JOURNAL_KIND_PAYOUT":      4,
+		"JOURNAL_KIND_UNSPECIFIED":        0,
+		"JOURNAL_KIND_SALE":               1,
+		"JOURNAL_KIND_REFUND":             2,
+		"JOURNAL_KIND_COMMISSION":         3,
+		"JOURNAL_KIND_PAYOUT":             4,
+		"JOURNAL_KIND_PROMOTION":          5,
+		"JOURNAL_KIND_PROMOTION_REVERSAL": 6,
 	}
 )
 
@@ -379,7 +391,13 @@ type Invoice struct {
 	// 発送した時刻。取引の日になる。
 	IssuedAt *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=issued_at,json=issuedAt,proto3" json:"issued_at,omitempty"`
 	// 返品による返金。古い順。
-	Credits       []*CreditNote `protobuf:"bytes,13,rep,name=credits,proto3" json:"credits,omitempty"`
+	Credits []*CreditNote `protobuf:"bytes,13,rep,name=credits,proto3" json:"credits,omitempty"`
+	// 店舗のクーポンの値引き。total_yen は引いた後の額。
+	DiscountYen int64 `protobuf:"varint,14,opt,name=discount_yen,json=discountYen,proto3" json:"discount_yen,omitempty"`
+	// total_yen のうち、モールのクーポンで支払った額。
+	MallDiscountYen int64 `protobuf:"varint,15,opt,name=mall_discount_yen,json=mallDiscountYen,proto3" json:"mall_discount_yen,omitempty"`
+	// total_yen のうち、ポイントで支払った額。
+	Points        int64 `protobuf:"varint,16,opt,name=points,proto3" json:"points,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -503,6 +521,27 @@ func (x *Invoice) GetCredits() []*CreditNote {
 		return x.Credits
 	}
 	return nil
+}
+
+func (x *Invoice) GetDiscountYen() int64 {
+	if x != nil {
+		return x.DiscountYen
+	}
+	return 0
+}
+
+func (x *Invoice) GetMallDiscountYen() int64 {
+	if x != nil {
+		return x.MallDiscountYen
+	}
+	return 0
+}
+
+func (x *Invoice) GetPoints() int64 {
+	if x != nil {
+		return x.Points
+	}
+	return 0
 }
 
 // 返品で返した額の明細。
@@ -791,6 +830,7 @@ type GetBalancesResponse struct {
 	ShopDepositYen        int64                  `protobuf:"varint,2,opt,name=shop_deposit_yen,json=shopDepositYen,proto3" json:"shop_deposit_yen,omitempty"`
 	CommissionRevenueYen  int64                  `protobuf:"varint,3,opt,name=commission_revenue_yen,json=commissionRevenueYen,proto3" json:"commission_revenue_yen,omitempty"`
 	ConsumptionTaxYen     int64                  `protobuf:"varint,4,opt,name=consumption_tax_yen,json=consumptionTaxYen,proto3" json:"consumption_tax_yen,omitempty"`
+	PromotionExpenseYen   int64                  `protobuf:"varint,6,opt,name=promotion_expense_yen,json=promotionExpenseYen,proto3" json:"promotion_expense_yen,omitempty"`
 	// 店舗ごとの預り金。0 の店舗は含めない。
 	Shops         []*ShopDeposit `protobuf:"bytes,5,rep,name=shops,proto3" json:"shops,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -851,6 +891,13 @@ func (x *GetBalancesResponse) GetCommissionRevenueYen() int64 {
 func (x *GetBalancesResponse) GetConsumptionTaxYen() int64 {
 	if x != nil {
 		return x.ConsumptionTaxYen
+	}
+	return 0
+}
+
+func (x *GetBalancesResponse) GetPromotionExpenseYen() int64 {
+	if x != nil {
+		return x.PromotionExpenseYen
 	}
 	return 0
 }
@@ -1175,7 +1222,7 @@ const file_nakamise_accounting_v1_accounting_service_proto_rawDesc = "" +
 	"\vShopDeposit\x12\x17\n" +
 	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12\x1f\n" +
 	"\vdeposit_yen\x18\x02 \x01(\x03R\n" +
-	"depositYen\"\x9a\x04\n" +
+	"depositYen\"\x81\x05\n" +
 	"\aInvoice\x12\x16\n" +
 	"\x06number\x18\x01 \x01(\tR\x06number\x12&\n" +
 	"\x0fseller_order_id\x18\x02 \x01(\tR\rsellerOrderId\x12!\n" +
@@ -1191,7 +1238,10 @@ const file_nakamise_accounting_v1_accounting_service_proto_rawDesc = "" +
 	" \x01(\x03R\btotalYen\x123\n" +
 	"\x05taxes\x18\v \x03(\v2\x1d.nakamise.order.v1.TaxSummaryR\x05taxes\x127\n" +
 	"\tissued_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\bissuedAt\x12<\n" +
-	"\acredits\x18\r \x03(\v2\".nakamise.accounting.v1.CreditNoteR\acredits\"\xce\x01\n" +
+	"\acredits\x18\r \x03(\v2\".nakamise.accounting.v1.CreditNoteR\acredits\x12!\n" +
+	"\fdiscount_yen\x18\x0e \x01(\x03R\vdiscountYen\x12*\n" +
+	"\x11mall_discount_yen\x18\x0f \x01(\x03R\x0fmallDiscountYen\x12\x16\n" +
+	"\x06points\x18\x10 \x01(\x03R\x06points\"\xce\x01\n" +
 	"\n" +
 	"CreditNote\x12\x16\n" +
 	"\x06number\x18\x01 \x01(\tR\x06number\x12\x1b\n" +
@@ -1211,12 +1261,13 @@ const file_nakamise_accounting_v1_accounting_service_proto_rawDesc = "" +
 	"\x0fseller_order_id\x18\x01 \x01(\tR\rsellerOrderId\"O\n" +
 	"\x12GetInvoiceResponse\x129\n" +
 	"\ainvoice\x18\x01 \x01(\v2\x1f.nakamise.accounting.v1.InvoiceR\ainvoice\"\x14\n" +
-	"\x12GetBalancesRequest\"\x98\x02\n" +
+	"\x12GetBalancesRequest\"\xcc\x02\n" +
 	"\x13GetBalancesResponse\x126\n" +
 	"\x17provider_receivable_yen\x18\x01 \x01(\x03R\x15providerReceivableYen\x12(\n" +
 	"\x10shop_deposit_yen\x18\x02 \x01(\x03R\x0eshopDepositYen\x124\n" +
 	"\x16commission_revenue_yen\x18\x03 \x01(\x03R\x14commissionRevenueYen\x12.\n" +
-	"\x13consumption_tax_yen\x18\x04 \x01(\x03R\x11consumptionTaxYen\x129\n" +
+	"\x13consumption_tax_yen\x18\x04 \x01(\x03R\x11consumptionTaxYen\x122\n" +
+	"\x15promotion_expense_yen\x18\x06 \x01(\x03R\x13promotionExpenseYen\x129\n" +
 	"\x05shops\x18\x05 \x03(\v2#.nakamise.accounting.v1.ShopDepositR\x05shops\"f\n" +
 	"\x12ListJournalRequest\x12\x14\n" +
 	"\x05month\x18\x01 \x01(\tR\x05month\x12\x1b\n" +
@@ -1234,19 +1285,22 @@ const file_nakamise_accounting_v1_accounting_service_proto_rawDesc = "" +
 	"\x19ListDiscrepanciesResponse\x12I\n" +
 	"\rdiscrepancies\x18\x01 \x03(\v2#.nakamise.accounting.v1.DiscrepancyR\rdiscrepancies\x129\n" +
 	"\n" +
-	"checked_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tcheckedAt*\x9a\x01\n" +
+	"checked_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tcheckedAt*\xb9\x01\n" +
 	"\aAccount\x12\x17\n" +
 	"\x13ACCOUNT_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bACCOUNT_PROVIDER_RECEIVABLE\x10\x01\x12\x18\n" +
 	"\x14ACCOUNT_SHOP_DEPOSIT\x10\x02\x12\x1e\n" +
 	"\x1aACCOUNT_COMMISSION_REVENUE\x10\x03\x12\x1b\n" +
-	"\x17ACCOUNT_CONSUMPTION_TAX\x10\x04*\x91\x01\n" +
+	"\x17ACCOUNT_CONSUMPTION_TAX\x10\x04\x12\x1d\n" +
+	"\x19ACCOUNT_PROMOTION_EXPENSE\x10\x05*\xd2\x01\n" +
 	"\vJournalKind\x12\x1c\n" +
 	"\x18JOURNAL_KIND_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11JOURNAL_KIND_SALE\x10\x01\x12\x17\n" +
 	"\x13JOURNAL_KIND_REFUND\x10\x02\x12\x1b\n" +
 	"\x17JOURNAL_KIND_COMMISSION\x10\x03\x12\x17\n" +
-	"\x13JOURNAL_KIND_PAYOUT\x10\x04*\x9d\x02\n" +
+	"\x13JOURNAL_KIND_PAYOUT\x10\x04\x12\x1a\n" +
+	"\x16JOURNAL_KIND_PROMOTION\x10\x05\x12#\n" +
+	"\x1fJOURNAL_KIND_PROMOTION_REVERSAL\x10\x06*\x9d\x02\n" +
 	"\x0fDiscrepancyKind\x12 \n" +
 	"\x1cDISCREPANCY_KIND_UNSPECIFIED\x10\x00\x12(\n" +
 	"$DISCREPANCY_KIND_MISSING_AT_PROVIDER\x10\x01\x12(\n" +

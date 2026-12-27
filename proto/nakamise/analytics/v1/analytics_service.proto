@@ -1,0 +1,89 @@
+syntax = "proto3";
+
+package nakamise.analytics.v1;
+
+// 売上とお客さまの動きを集計する。イベントから作るので、少し遅れて反映される。
+service AnalyticsService {
+  // 1店舗の集計。その店舗と運営スタッフが使う。
+  rpc GetShopReport(GetShopReportRequest) returns (GetShopReportResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // モール全体の集計。運営スタッフだけが使う。
+  rpc GetMallReport(GetMallReportRequest) returns (GetMallReportResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+// 日本時間の期間。どちらの日も含む。例: 2026-12-01。最長で 366 日。
+message Period {
+  string from = 1;
+  string to = 2;
+}
+
+message Totals {
+  // 成立した店舗別注文の数。後から取り消したものも含む。
+  int64 orders = 1;
+  // 売れた商品の数。
+  int64 units = 2;
+  // 売上。税込み、送料込みで、店舗の値引きを引いた額。
+  int64 sales_yen = 3;
+  // 期間中に取り消した額と、返品された額。
+  int64 refund_yen = 4;
+  int64 buyers = 5;
+  // buyers のうち、前にも買ったことのある人。店舗の集計では、その店舗で買ったことのある人。
+  int64 repeat_buyers = 6;
+  // モールが負担したクーポンとポイント。
+  int64 mall_discount_yen = 7;
+}
+
+message Day {
+  string date = 1;
+  int64 orders = 2;
+  int64 sales_yen = 3;
+  int64 refund_yen = 4;
+}
+
+message ProductSales {
+  string product_id = 1;
+  string product_name = 2;
+  string shop_id = 3;
+  int64 units = 4;
+  // 送料を除き、店舗の値引きを引いた額。
+  int64 sales_yen = 5;
+}
+
+message ShopSales {
+  string shop_id = 1;
+  string shop_name = 2;
+  int64 orders = 3;
+  int64 sales_yen = 4;
+  int64 refund_yen = 5;
+}
+
+message GetShopReportRequest {
+  string shop_id = 1;
+  Period period = 2;
+}
+
+message GetShopReportResponse {
+  Totals totals = 1;
+  // すぐ前の、同じ長さの期間。
+  Totals previous = 2;
+  // 期間のすべての日。古い順。
+  repeated Day days = 3;
+  // 売上の多い順に10件。
+  repeated ProductSales products = 4;
+}
+
+message GetMallReportRequest {
+  Period period = 1;
+}
+
+message GetMallReportResponse {
+  Totals totals = 1;
+  Totals previous = 2;
+  repeated Day days = 3;
+  repeated ProductSales products = 4;
+  // 売上の多い順に20件。
+  repeated ShopSales shops = 5;
+}

@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package nakamise.search.v1;
+
+// 全店舗の商品を探す。価格と在庫は目安で、注文するときに確かめ直す。誰でも使える。
+service SearchService {
+  // 公開中で、店舗が営業中の商品だけを返す。
+  rpc SearchProducts(SearchProductsRequest) returns (SearchProductsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 一緒に買われている商品と、同じカテゴリの人気の商品を返す。
+  rpc ListRelatedProducts(ListRelatedProductsRequest) returns (ListRelatedProductsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+enum SortOrder {
+  // 言葉があれば合っている順、なければ新しい順。
+  SORT_ORDER_UNSPECIFIED = 0;
+  SORT_ORDER_NEWEST = 1;
+  SORT_ORDER_PRICE_ASC = 2;
+  SORT_ORDER_PRICE_DESC = 3;
+  // 直近90日に売れた数の順。
+  SORT_ORDER_POPULAR = 4;
+  SORT_ORDER_RATING = 5;
+}
+
+message ProductHit {
+  string product_id = 1;
+  string shop_id = 2;
+  string shop_name = 3;
+  string name = 4;
+  string category_id = 5;
+  // 1枚目の画像。なければ空。
+  string image_url = 6;
+  // 販売中のSKUの、いちばん安い価格と高い価格。
+  int64 min_price_yen = 7;
+  int64 max_price_yen = 8;
+  bool in_stock = 9;
+  int64 review_count = 10;
+  // 評価の平均。10倍した整数で、45 は 4.5。レビューがなければ 0。
+  int32 rating_x10 = 11;
+}
+
+message CategoryCount {
+  string category_id = 1;
+  int64 count = 2;
+}
+
+message SearchProductsRequest {
+  // 空白で区切ると、すべてを含む商品を探す。商品名、説明、店舗名、カテゴリ名が対象。
+  string query = 1;
+  // 下のカテゴリの商品も含める。
+  string category_id = 2;
+  string shop_id = 3;
+  // 0 なら絞らない。
+  int64 min_price_yen = 4;
+  int64 max_price_yen = 5;
+  bool in_stock_only = 6;
+  // 評価の平均の下限。10倍した整数。0 なら絞らない。
+  int32 min_rating_x10 = 7;
+  SortOrder sort = 8;
+  // 返す件数。0 のときは 24、上限は 100。
+  int32 page_size = 9;
+  string page_token = 10;
+}
+
+message SearchProductsResponse {
+  repeated ProductHit products = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+  int64 total = 3;
+  // category_id で絞る前の、カテゴリごとの件数。
+  repeated CategoryCount categories = 4;
+}
+
+message ListRelatedProductsRequest {
+  string product_id = 1;
+  // 返す件数。0 のときは 8、上限は 20。
+  int32 limit = 2;
+}
+
+message ListRelatedProductsResponse {
+  repeated ProductHit products = 1;
+}

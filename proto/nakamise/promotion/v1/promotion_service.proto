@@ -1,0 +1,229 @@
+syntax = "proto3";
+
+package nakamise.promotion.v1;
+
+import "google/protobuf/timestamp.proto";
+import "nakamise/order/v1/order_service.proto";
+
+// クーポンとポイントを扱い、注文の値引きを計算する。1ポイントは1円。
+service PromotionService {
+  // いま使えるクーポンのうち、一覧に載せるものを返す。モールのものと、指定した店舗のものを返す。誰でも使える。
+  rpc ListAvailableCoupons(ListAvailableCouponsRequest) returns (ListAvailableCouponsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // 以下は会員本人が使う。
+  rpc GetPoints(GetPointsRequest) returns (GetPointsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // ポイントの増減を新しい順に返す。
+  rpc ListPointEntries(ListPointEntriesRequest) returns (ListPointEntriesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // 以下は店舗と運営が使う。店舗のクーポンは店舗が、モールのクーポン（shop_id が空）は運営の役割 admin が扱う。
+  rpc CreateCoupon(CreateCouponRequest) returns (CreateCouponResponse);
+  rpc ListCoupons(ListCouponsRequest) returns (ListCouponsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // これから先は使えなくする。元に戻せない。
+  rpc StopCoupon(StopCouponRequest) returns (StopCouponResponse);
+
+  // 以下は order だけが使う。
+  // 値引きを計算する。何も保存しない。
+  rpc QuoteDiscount(QuoteDiscountRequest) returns (QuoteDiscountResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // クーポンとポイントを、注文のために押さえる。同じ注文で何度呼んでも1回だけ行う。
+  // 使えなければ FAILED_PRECONDITION を返す。
+  rpc HoldDiscount(HoldDiscountRequest) returns (HoldDiscountResponse);
+  // 押さえた期限をなくす。期限が過ぎて戻していれば FAILED_PRECONDITION を返す。
+  rpc ConfirmDiscount(ConfirmDiscountRequest) returns (ConfirmDiscountResponse);
+  // 注文が成立しなかったので戻す。押さえていなければ何もしない。
+  rpc ReleaseDiscount(ReleaseDiscountRequest) returns (ReleaseDiscountResponse);
+}
+
+message Coupon {
+  string id = 1;
+  // モールのクーポンでは空。値引きは、出したほうが負担する。
+  string shop_id = 2;
+  CouponContent content = 3;
+  bool stopped = 4;
+  // 使われた回数。取り消した注文の分は含めない。
+  int64 used_count = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message CouponContent {
+  // お客さまが入力する4から20文字の英大文字と数字。小文字は大文字に直す。
+  string code = 1;
+  string name = 2;
+  // 値引きの決め方。amount_yen か percent のどちらかを入れる。
+  int64 amount_yen = 3;
+  // 1 から 90。
+  int32 percent = 4;
+  // percent のときの、値引きの上限。0 なら上限なし。
+  int64 max_discount_yen = 5;
+  // 対象の商品の合計（税込み、送料を除く）がこの額以上なら使える。値引きの後に100円以上が残る額にする。
+  int64 min_purchase_yen = 6;
+  google.protobuf.Timestamp starts_at = 7;
+  google.protobuf.Timestamp ends_at = 8;
+  // 全体で使える回数。0 なら限らない。
+  int64 usage_limit = 9;
+  // 会員1人が使える回数。1 以上。
+  int64 per_member_limit = 10;
+  // 一覧に載せる。false なら、コードを知っている人だけが使える。
+  bool listed = 11;
+}
+
+enum PointEntryKind {
+  POINT_ENTRY_KIND_UNSPECIFIED = 0;
+  // 買い物でもらった。
+  POINT_ENTRY_KIND_EARNED = 1;
+  POINT_ENTRY_KIND_USED = 2;
+  // 取消や返品で戻った。
+  POINT_ENTRY_KIND_RETURNED = 3;
+  POINT_ENTRY_KIND_EXPIRED = 4;
+  // もらった後の返品で減った。
+  POINT_ENTRY_KIND_CORRECTED = 5;
+}
+
+message PointEntry {
+  string id = 1;
+  PointEntryKind kind = 2;
+  // 減るときは負の数。
+  int64 points = 3;
+  // もとになった注文。期限切れでは空。
+  string order_id = 4;
+  google.protobuf.Timestamp occurred_at = 5;
+}
+
+message ListAvailableCouponsRequest {
+  // 最大50件。
+  repeated string shop_ids = 1;
+}
+
+message ListAvailableCouponsResponse {
+  repeated Coupon coupons = 1;
+}
+
+message GetPointsRequest {}
+
+message GetPointsResponse {
+  int64 balance = 1;
+  // 次に期限が来る分。なければ 0。
+  int64 expiring_points = 2;
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+message ListPointEntriesRequest {
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListPointEntriesResponse {
+  repeated PointEntry entries = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+message CreateCouponRequest {
+  string shop_id = 1;
+  CouponContent content = 2;
+}
+
+message CreateCouponResponse {
+  Coupon coupon = 1;
+}
+
+message ListCouponsRequest {
+  string shop_id = 1;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListCouponsResponse {
+  repeated Coupon coupons = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+message StopCouponRequest {
+  string shop_id = 1;
+  string coupon_id = 2;
+}
+
+message StopCouponResponse {
+  Coupon coupon = 1;
+}
+
+// 値引きを計算する注文の中身。
+message DiscountInput {
+  string buyer_subject = 1;
+  // なければ空。
+  string coupon_code = 2;
+  // 使いたいポイント。
+  int64 points = 3;
+  repeated DiscountShop shops = 4;
+}
+
+message DiscountShop {
+  string shop_id = 1;
+  // 商品の合計。税込み。
+  int64 items_total_yen = 2;
+  int64 shipping_fee_yen = 3;
+}
+
+message Discount {
+  // 使えるクーポンの名前。なければ空。
+  string coupon_name = 1;
+  nakamise.order.v1.CouponIssue coupon_issue = 2;
+  // 値引きのある店舗だけが入る。
+  repeated ShopDiscount shops = 3;
+  // 以下は、この注文についての会員のポイント。
+  int64 points_balance = 4;
+  int64 max_points = 5;
+  int64 points_to_earn = 6;
+}
+
+message ShopDiscount {
+  string shop_id = 1;
+  // 店舗が負担する値引き。
+  int64 discount_yen = 2;
+  // モールが負担する値引き。
+  int64 mall_discount_yen = 3;
+  int64 points = 4;
+}
+
+message QuoteDiscountRequest {
+  DiscountInput input = 1;
+}
+
+message QuoteDiscountResponse {
+  Discount discount = 1;
+}
+
+message HoldDiscountRequest {
+  string order_id = 1;
+  DiscountInput input = 2;
+  // 押さえておく長さ。過ぎると自動で戻す。
+  int32 ttl_seconds = 3;
+}
+
+message HoldDiscountResponse {
+  Discount discount = 1;
+}
+
+message ConfirmDiscountRequest {
+  string order_id = 1;
+}
+
+message ConfirmDiscountResponse {}
+
+message ReleaseDiscountRequest {
+  string order_id = 1;
+}
+
+message ReleaseDiscountResponse {}

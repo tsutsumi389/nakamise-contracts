@@ -14,6 +14,7 @@ message OrderConfirmed {
   string payment_id = 4;
   string reservation_id = 5;
   repeated SellerOrder seller_orders = 6;
+  // カードで支払った額。
   int64 total_yen = 7;
 }
 
@@ -24,8 +25,13 @@ message SellerOrderCanceled {
   string seller_order_id = 2;
   string payment_id = 3;
   string reservation_id = 4;
+  // カードに返す額。0 のこともある。
   int64 refund_yen = 5;
   CanceledBy canceled_by = 6;
+  // お客さまに戻すポイント。
+  int64 points = 7;
+  // モールが負担していたクーポンの値引き。
+  int64 mall_discount_yen = 8;
 }
 
 // お客さまが返品を申し込んだときに出る。返品のイベントも、店舗は封筒の shop_id で表す。
@@ -55,8 +61,13 @@ message ReturnCompleted {
   string order_id = 2;
   string seller_order_id = 3;
   string payment_id = 4;
-  // 返品を受け入れなかったときは 0。
+  // カードに返す額。0 のこともある。
   int64 refund_yen = 5;
-  // refund_yen の、税率ごとの内訳。
+  // 返品した商品の額の、税率ごとの内訳。商品の額は、refund_yen、points、mall_discount_yen の合計。
+  // 返品を受け入れなかったときは空。
   repeated TaxSummary taxes = 6;
+  // お客さまに戻すポイント。
+  int64 points = 7;
+  // 返品した商品について、モールが負担していたクーポンの値引き。お客さまには返さない。
+  int64 mall_discount_yen = 8;
 }

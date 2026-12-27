@@ -1,0 +1,318 @@
+syntax = "proto3";
+
+package nakamise.support.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// お客さまと店舗の連絡、運営への相談と通報、商品のレビューを扱う。
+service SupportService {
+  // 会員が、商品か注文について店舗に問い合わせる。
+  rpc StartThread(StartThreadRequest) returns (StartThreadResponse);
+  // 会員には本人の、店舗には shop_id の、運営には相談された問い合わせだけを返す。新しい連絡の順。
+  rpc ListThreads(ListThreadsRequest) returns (ListThreadsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc GetThread(GetThreadRequest) returns (GetThreadResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 相手からの連絡を読んだことにする。
+  rpc MarkThreadRead(MarkThreadReadRequest) returns (MarkThreadReadResponse);
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse);
+  // 会員か店舗が、運営に間に入ってもらう。それまでのやり取りも運営に見せる。
+  rpc EscalateThread(EscalateThreadRequest) returns (EscalateThreadResponse);
+  // 運営の役割 support か admin が、相談を終える。
+  rpc ResolveThread(ResolveThreadRequest) returns (ResolveThreadResponse);
+
+  // 会員が、問題のある商品を運営に知らせる。店舗には知らせない。
+  rpc ReportProduct(ReportProductRequest) returns (ReportProductResponse);
+  // 以下の2つは、運営の役割 support、product_reviewer、admin が使う。
+  rpc ListReports(ListReportsRequest) returns (ListReportsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc ResolveReport(ResolveReportRequest) returns (ResolveReportResponse);
+
+  // 会員が、届いた商品をレビューする。1つの店舗別注文の1つの商品に1回だけ書ける。
+  rpc PostReview(PostReviewRequest) returns (PostReviewResponse);
+  // 商品のレビューを新しい順に返す。誰でも使える。
+  rpc ListReviews(ListReviewsRequest) returns (ListReviewsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 会員本人が、店舗別注文について書いたレビューを返す。
+  rpc ListMyReviews(ListMyReviewsRequest) returns (ListMyReviewsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 店舗には shop_id の、運営にはすべての店舗のレビューを返す。運営は shop_id を空にできる。
+  rpc ListShopReviews(ListShopReviewsRequest) returns (ListShopReviewsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 店舗が返事を書く。もう一度書くと置き換える。
+  rpc ReplyReview(ReplyReviewRequest) returns (ReplyReviewResponse);
+  // 運営の役割 support か admin が、問題のあるレビューを隠す。元に戻せない。
+  rpc HideReview(HideReviewRequest) returns (HideReviewResponse);
+}
+
+enum Party {
+  PARTY_UNSPECIFIED = 0;
+  PARTY_BUYER = 1;
+  PARTY_SHOP = 2;
+  PARTY_STAFF = 3;
+}
+
+enum ThreadStatus {
+  THREAD_STATUS_UNSPECIFIED = 0;
+  // お客さまと店舗でやり取りしている。
+  THREAD_STATUS_OPEN = 1;
+  // 運営が間に入っている。
+  THREAD_STATUS_ESCALATED = 2;
+  // 運営が相談を終えた。続けて連絡でき、もう一度相談もできる。
+  THREAD_STATUS_RESOLVED = 3;
+}
+
+message Thread {
+  string id = 1;
+  string shop_id = 2;
+  string shop_name = 3;
+  // 商品への問い合わせでだけ入る。
+  string product_id = 4;
+  string product_name = 5;
+  // 注文への問い合わせでだけ入る。
+  string order_id = 6;
+  string seller_order_id = 7;
+  string order_number = 8;
+  string subject = 9;
+  ThreadStatus status = 10;
+  google.protobuf.Timestamp last_message_at = 11;
+  // 最後に連絡した人。
+  Party last_sender = 12;
+  // 呼び出した人が、まだ読んでいない連絡があるとき true。
+  bool unread = 13;
+}
+
+message Message {
+  string id = 1;
+  Party sender = 2;
+  string body = 3;
+  google.protobuf.Timestamp sent_at = 4;
+}
+
+message StartThreadRequest {
+  // 商品への問い合わせで入れる。
+  string product_id = 1;
+  // 注文への問い合わせで、2つとも入れる。
+  string order_id = 2;
+  string seller_order_id = 3;
+  // 1から100文字。
+  string subject = 4;
+  // 1から2000文字。
+  string body = 5;
+  // 同じ鍵で送り直すと、最初の問い合わせを返す。
+  string idempotency_key = 6;
+}
+
+message StartThreadResponse {
+  Thread thread = 1;
+}
+
+message ListThreadsRequest {
+  // 店舗が使うときに入れる。
+  string shop_id = 1;
+  // UNSPECIFIED ならすべて。
+  ThreadStatus status = 2;
+  // 読んでいない連絡があるものだけを返す。
+  bool unread_only = 3;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 4;
+  string page_token = 5;
+}
+
+message ListThreadsResponse {
+  repeated Thread threads = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+message GetThreadRequest {
+  string thread_id = 1;
+}
+
+message GetThreadResponse {
+  Thread thread = 1;
+  // 古い順。
+  repeated Message messages = 2;
+}
+
+message MarkThreadReadRequest {
+  string thread_id = 1;
+}
+
+message MarkThreadReadResponse {}
+
+message SendMessageRequest {
+  string thread_id = 1;
+  string body = 2;
+  // 同じ鍵で送り直しても1回だけ送る。
+  string idempotency_key = 3;
+}
+
+message SendMessageResponse {}
+
+message EscalateThreadRequest {
+  string thread_id = 1;
+  // 相談したいこと。相手にも見える連絡として残す。1から2000文字。
+  string body = 2;
+}
+
+message EscalateThreadResponse {
+  Thread thread = 1;
+}
+
+message ResolveThreadRequest {
+  string thread_id = 1;
+  // 運営の判断。お客さまと店舗に見せる。1から2000文字。
+  string body = 2;
+}
+
+message ResolveThreadResponse {
+  Thread thread = 1;
+}
+
+enum ReportReason {
+  REPORT_REASON_UNSPECIFIED = 0;
+  // 危険な商品、売ってはいけない商品。
+  REPORT_REASON_DANGEROUS = 1;
+  // 偽物や、権利を侵している疑い。
+  REPORT_REASON_COUNTERFEIT = 2;
+  // 説明が事実と違う。
+  REPORT_REASON_MISLEADING = 3;
+  REPORT_REASON_OTHER = 4;
+}
+
+message Report {
+  string id = 1;
+  string shop_id = 2;
+  string product_id = 3;
+  string product_name = 4;
+  ReportReason reason = 5;
+  string detail = 6;
+  google.protobuf.Timestamp reported_at = 7;
+  bool resolved = 8;
+  // 運営の対応の記録。
+  string note = 9;
+}
+
+message ReportProductRequest {
+  string product_id = 1;
+  ReportReason reason = 2;
+  // 1から1000文字。
+  string detail = 3;
+}
+
+message ReportProductResponse {}
+
+message ListReportsRequest {
+  // true なら、対応が済んだものを返す。
+  bool resolved = 1;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListReportsResponse {
+  repeated Report reports = 1;
+  string next_page_token = 2;
+}
+
+message ResolveReportRequest {
+  string report_id = 1;
+  // 1から1000文字。
+  string note = 2;
+}
+
+message ResolveReportResponse {}
+
+message Review {
+  string id = 1;
+  string shop_id = 2;
+  string product_id = 3;
+  string product_name = 4;
+  // 1 から 5。
+  int32 rating = 5;
+  // 空のこともある。
+  string body = 6;
+  google.protobuf.Timestamp posted_at = 7;
+  // 店舗の返事。なければ空。
+  string reply = 8;
+  // 運営が隠した。店舗と運営と本人にだけ返す。
+  bool hidden = 9;
+}
+
+message PostReviewRequest {
+  string order_id = 1;
+  string seller_order_id = 2;
+  string product_id = 3;
+  int32 rating = 4;
+  // 2000文字まで。空でもよい。
+  string body = 5;
+}
+
+message PostReviewResponse {
+  Review review = 1;
+}
+
+message ListReviewsRequest {
+  string product_id = 1;
+  // 返す件数。0 のときは 20、上限は 100。
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListReviewsResponse {
+  repeated Review reviews = 1;
+  string next_page_token = 2;
+  int64 count = 3;
+  // 評価の平均。10倍した整数。レビューがなければ 0。
+  int32 rating_x10 = 4;
+}
+
+message ListMyReviewsRequest {
+  repeated string seller_order_ids = 1;
+}
+
+message ListMyReviewsResponse {
+  repeated MyReview reviews = 1;
+}
+
+message MyReview {
+  string seller_order_id = 1;
+  Review review = 2;
+}
+
+message ListShopReviewsRequest {
+  string shop_id = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListShopReviewsResponse {
+  repeated Review reviews = 1;
+  string next_page_token = 2;
+}
+
+message ReplyReviewRequest {
+  string shop_id = 1;
+  string review_id = 2;
+  // 1から1000文字。
+  string reply = 3;
+}
+
+message ReplyReviewResponse {
+  Review review = 1;
+}
+
+message HideReviewRequest {
+  string review_id = 1;
+  // 記録に残す。1から200文字。
+  string reason = 2;
+}
+
+message HideReviewResponse {}

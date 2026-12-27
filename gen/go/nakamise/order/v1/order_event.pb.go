@@ -32,7 +32,8 @@ type OrderConfirmed struct {
 	PaymentId     string         `protobuf:"bytes,4,opt,name=payment_id,json=paymentId,proto3" json:"payment_id,omitempty"`
 	ReservationId string         `protobuf:"bytes,5,opt,name=reservation_id,json=reservationId,proto3" json:"reservation_id,omitempty"`
 	SellerOrders  []*SellerOrder `protobuf:"bytes,6,rep,name=seller_orders,json=sellerOrders,proto3" json:"seller_orders,omitempty"`
-	TotalYen      int64          `protobuf:"varint,7,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
+	// カードで支払った額。
+	TotalYen      int64 `protobuf:"varint,7,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -124,10 +125,15 @@ type SellerOrderCanceled struct {
 	SellerOrderId string                 `protobuf:"bytes,2,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
 	PaymentId     string                 `protobuf:"bytes,3,opt,name=payment_id,json=paymentId,proto3" json:"payment_id,omitempty"`
 	ReservationId string                 `protobuf:"bytes,4,opt,name=reservation_id,json=reservationId,proto3" json:"reservation_id,omitempty"`
-	RefundYen     int64                  `protobuf:"varint,5,opt,name=refund_yen,json=refundYen,proto3" json:"refund_yen,omitempty"`
-	CanceledBy    CanceledBy             `protobuf:"varint,6,opt,name=canceled_by,json=canceledBy,proto3,enum=nakamise.order.v1.CanceledBy" json:"canceled_by,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// カードに返す額。0 のこともある。
+	RefundYen  int64      `protobuf:"varint,5,opt,name=refund_yen,json=refundYen,proto3" json:"refund_yen,omitempty"`
+	CanceledBy CanceledBy `protobuf:"varint,6,opt,name=canceled_by,json=canceledBy,proto3,enum=nakamise.order.v1.CanceledBy" json:"canceled_by,omitempty"`
+	// お客さまに戻すポイント。
+	Points int64 `protobuf:"varint,7,opt,name=points,proto3" json:"points,omitempty"`
+	// モールが負担していたクーポンの値引き。
+	MallDiscountYen int64 `protobuf:"varint,8,opt,name=mall_discount_yen,json=mallDiscountYen,proto3" json:"mall_discount_yen,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *SellerOrderCanceled) Reset() {
@@ -200,6 +206,20 @@ func (x *SellerOrderCanceled) GetCanceledBy() CanceledBy {
 		return x.CanceledBy
 	}
 	return CanceledBy_CANCELED_BY_UNSPECIFIED
+}
+
+func (x *SellerOrderCanceled) GetPoints() int64 {
+	if x != nil {
+		return x.Points
+	}
+	return 0
+}
+
+func (x *SellerOrderCanceled) GetMallDiscountYen() int64 {
+	if x != nil {
+		return x.MallDiscountYen
+	}
+	return 0
 }
 
 // お客さまが返品を申し込んだときに出る。返品のイベントも、店舗は封筒の shop_id で表す。
@@ -399,12 +419,17 @@ type ReturnCompleted struct {
 	OrderId       string                 `protobuf:"bytes,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
 	SellerOrderId string                 `protobuf:"bytes,3,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
 	PaymentId     string                 `protobuf:"bytes,4,opt,name=payment_id,json=paymentId,proto3" json:"payment_id,omitempty"`
-	// 返品を受け入れなかったときは 0。
+	// カードに返す額。0 のこともある。
 	RefundYen int64 `protobuf:"varint,5,opt,name=refund_yen,json=refundYen,proto3" json:"refund_yen,omitempty"`
-	// refund_yen の、税率ごとの内訳。
-	Taxes         []*TaxSummary `protobuf:"bytes,6,rep,name=taxes,proto3" json:"taxes,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// 返品した商品の額の、税率ごとの内訳。商品の額は、refund_yen、points、mall_discount_yen の合計。
+	// 返品を受け入れなかったときは空。
+	Taxes []*TaxSummary `protobuf:"bytes,6,rep,name=taxes,proto3" json:"taxes,omitempty"`
+	// お客さまに戻すポイント。
+	Points int64 `protobuf:"varint,7,opt,name=points,proto3" json:"points,omitempty"`
+	// 返品した商品について、モールが負担していたクーポンの値引き。お客さまには返さない。
+	MallDiscountYen int64 `protobuf:"varint,8,opt,name=mall_discount_yen,json=mallDiscountYen,proto3" json:"mall_discount_yen,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ReturnCompleted) Reset() {
@@ -479,6 +504,20 @@ func (x *ReturnCompleted) GetTaxes() []*TaxSummary {
 	return nil
 }
 
+func (x *ReturnCompleted) GetPoints() int64 {
+	if x != nil {
+		return x.Points
+	}
+	return 0
+}
+
+func (x *ReturnCompleted) GetMallDiscountYen() int64 {
+	if x != nil {
+		return x.MallDiscountYen
+	}
+	return 0
+}
+
 var File_nakamise_order_v1_order_event_proto protoreflect.FileDescriptor
 
 const file_nakamise_order_v1_order_event_proto_rawDesc = "" +
@@ -492,7 +531,7 @@ const file_nakamise_order_v1_order_event_proto_rawDesc = "" +
 	"payment_id\x18\x04 \x01(\tR\tpaymentId\x12%\n" +
 	"\x0ereservation_id\x18\x05 \x01(\tR\rreservationId\x12C\n" +
 	"\rseller_orders\x18\x06 \x03(\v2\x1e.nakamise.order.v1.SellerOrderR\fsellerOrders\x12\x1b\n" +
-	"\ttotal_yen\x18\a \x01(\x03R\btotalYen\"\xfd\x01\n" +
+	"\ttotal_yen\x18\a \x01(\x03R\btotalYen\"\xc1\x02\n" +
 	"\x13SellerOrderCanceled\x12\x19\n" +
 	"\border_id\x18\x01 \x01(\tR\aorderId\x12&\n" +
 	"\x0fseller_order_id\x18\x02 \x01(\tR\rsellerOrderId\x12\x1d\n" +
@@ -502,7 +541,9 @@ const file_nakamise_order_v1_order_event_proto_rawDesc = "" +
 	"\n" +
 	"refund_yen\x18\x05 \x01(\x03R\trefundYen\x12>\n" +
 	"\vcanceled_by\x18\x06 \x01(\x0e2\x1d.nakamise.order.v1.CanceledByR\n" +
-	"canceledBy\"q\n" +
+	"canceledBy\x12\x16\n" +
+	"\x06points\x18\a \x01(\x03R\x06points\x12*\n" +
+	"\x11mall_discount_yen\x18\b \x01(\x03R\x0fmallDiscountYen\"q\n" +
 	"\x0fReturnRequested\x12\x1b\n" +
 	"\treturn_id\x18\x01 \x01(\tR\breturnId\x12\x19\n" +
 	"\border_id\x18\x02 \x01(\tR\aorderId\x12&\n" +
@@ -515,7 +556,7 @@ const file_nakamise_order_v1_order_event_proto_rawDesc = "" +
 	"\x0eReturnRejected\x12\x1b\n" +
 	"\treturn_id\x18\x01 \x01(\tR\breturnId\x12\x19\n" +
 	"\border_id\x18\x02 \x01(\tR\aorderId\x12&\n" +
-	"\x0fseller_order_id\x18\x03 \x01(\tR\rsellerOrderId\"\xe4\x01\n" +
+	"\x0fseller_order_id\x18\x03 \x01(\tR\rsellerOrderId\"\xa8\x02\n" +
 	"\x0fReturnCompleted\x12\x1b\n" +
 	"\treturn_id\x18\x01 \x01(\tR\breturnId\x12\x19\n" +
 	"\border_id\x18\x02 \x01(\tR\aorderId\x12&\n" +
@@ -524,7 +565,9 @@ const file_nakamise_order_v1_order_event_proto_rawDesc = "" +
 	"payment_id\x18\x04 \x01(\tR\tpaymentId\x12\x1d\n" +
 	"\n" +
 	"refund_yen\x18\x05 \x01(\x03R\trefundYen\x123\n" +
-	"\x05taxes\x18\x06 \x03(\v2\x1d.nakamise.order.v1.TaxSummaryR\x05taxesB\xda\x01\n" +
+	"\x05taxes\x18\x06 \x03(\v2\x1d.nakamise.order.v1.TaxSummaryR\x05taxes\x12\x16\n" +
+	"\x06points\x18\a \x01(\x03R\x06points\x12*\n" +
+	"\x11mall_discount_yen\x18\b \x01(\x03R\x0fmallDiscountYenB\xda\x01\n" +
 	"\x15com.nakamise.order.v1B\x0fOrderEventProtoP\x01ZJgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/order/v1;orderv1\xa2\x02\x03NOX\xaa\x02\x11Nakamise.Order.V1\xca\x02\x11Nakamise\\Order\\V1\xe2\x02\x1dNakamise\\Order\\V1\\GPBMetadata\xea\x02\x13Nakamise::Order::V1b\x06proto3"
 
 var (

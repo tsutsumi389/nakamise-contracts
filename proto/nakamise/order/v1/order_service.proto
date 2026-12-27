@@ -82,14 +82,42 @@ message CartShop {
   // 以下の金額は、issue のある明細を除いて計算する。
   int64 items_total_yen = 4;
   int64 shipping_fee_yen = 5;
+  // items_total_yen + shipping_fee_yen - discount_yen。
   int64 total_yen = 6;
+  // 店舗が負担するクーポンの値引き。
+  int64 discount_yen = 7;
 }
 
 message Cart {
   repeated CartShop shops = 1;
+  // カードで支払う額。店舗ごとの total_yen の合計から、mall_discount_yen と points を引いた額。
   int64 total_yen = 2;
   // 空でなく、すべての明細を注文できるとき true。
   bool orderable = 3;
+  // モールが負担するクーポンの値引き。
+  int64 mall_discount_yen = 4;
+  // 使うポイント。1ポイントは1円。使える数を超える分は減らす。
+  int64 points = 5;
+  // 使えるクーポンの名前。指定がないか、使えないときは空。
+  string coupon_name = 6;
+  // 指定したクーポンを使えない理由。
+  CouponIssue coupon_issue = 7;
+  // 以下は、会員だけに入る。
+  int64 points_balance = 8;
+  // この注文で使えるポイントの上限。
+  int64 max_points = 9;
+  // この注文でもらえるポイント。
+  int64 points_to_earn = 10;
+}
+
+enum CouponIssue {
+  COUPON_ISSUE_UNSPECIFIED = 0;
+  // コードが違うか、使える期間ではない。
+  COUPON_ISSUE_NOT_FOUND = 1;
+  // 買い上げの額が足りないか、対象の店舗の商品がない。
+  COUPON_ISSUE_MIN_PURCHASE = 2;
+  // 使える回数の上限に達した。
+  COUPON_ISSUE_USED_UP = 3;
 }
 
 message ShippingAddress {
@@ -123,6 +151,8 @@ enum OrderFailureReason {
   ORDER_FAILURE_REASON_EXPIRED = 3;
   // 支払いを待つ間に在庫がなくなった。
   ORDER_FAILURE_REASON_OUT_OF_STOCK = 4;
+  // クーポンかポイントを使えなくなった。
+  ORDER_FAILURE_REASON_DISCOUNT_UNAVAILABLE = 5;
 }
 
 enum SellerOrderStatus {
@@ -187,8 +217,11 @@ message Return {
   // 店舗からお客さまへ。断る理由か、検品で気付いたこと。
   string shop_note = 7;
   // 検品で決まった返金の額。商品の代金に、店舗の責任ですべてを返すときだけ送料を加える。
+  // そのうちカードに返す額。
   int64 refund_yen = 8;
   google.protobuf.Timestamp requested_at = 9;
+  // そのうちポイントで返す数。
+  int64 refund_points = 10;
 }
 
 // 発送の様子。
@@ -212,8 +245,11 @@ message OrderLine {
   string image_url = 5;
   int64 unit_price_yen = 6;
   int64 quantity = 7;
+  // unit_price_yen × quantity。値引きの前の額。
   int64 amount_yen = 8;
   nakamise.catalog.v1.TaxCategory tax_category = 9;
+  // 店舗が負担する値引きのうち、この明細の分。
+  int64 discount_yen = 10;
 }
 
 // 税率ごとの内訳。端数の処理は、店舗別注文と税率の組ごとに1回だけ行う。
@@ -235,6 +271,8 @@ message SellerOrder {
   repeated OrderLine lines = 5;
   int64 items_total_yen = 6;
   int64 shipping_fee_yen = 7;
+  // 店舗の売上。items_total_yen + shipping_fee_yen - discount_yen。
+  // このうち mall_discount_yen と points を除いた額を、お客さまがカードで支払う。
   int64 total_yen = 8;
   repeated TaxSummary taxes = 9;
   CanceledBy canceled_by = 10;
@@ -249,6 +287,12 @@ message SellerOrder {
   bool cancelable = 15;
   // お客さまが、いま返品を申し込めるとき true。
   bool returnable = 16;
+  // 店舗が負担するクーポンの値引き。
+  int64 discount_yen = 17;
+  // モールが負担するクーポンの値引き。
+  int64 mall_discount_yen = 18;
+  // 使ったポイント。
+  int64 points = 19;
 }
 
 message Order {
@@ -259,11 +303,14 @@ message Order {
   // status が FAILED のときだけ入る。
   OrderFailureReason failure_reason = 4;
   repeated SellerOrder seller_orders = 5;
+  // カードで支払う額。
   int64 total_yen = 6;
   ShippingAddress shipping_address = 7;
   google.protobuf.Timestamp placed_at = 8;
   // 注文した人のID。他のサービスにだけ返す。
   string buyer_subject = 9;
+  // 使ったクーポンの名前。なければ空。
+  string coupon_name = 10;
 }
 
 // 店舗に見せる注文。自分の店舗の分と、発送に要る届け先だけを含む。
@@ -275,7 +322,12 @@ message ShopOrder {
   google.protobuf.Timestamp placed_at = 4;
 }
 
-message GetCartRequest {}
+message GetCartRequest {
+  // 使いたいクーポンのコード。なければ空。会員だけが使える。
+  string coupon_code = 1;
+  // 使いたいポイント。
+  int64 points = 2;
+}
 
 message GetCartResponse {
   Cart cart = 1;
@@ -304,6 +356,8 @@ message PlaceOrderRequest {
   string return_url = 5;
   // 同じ鍵で送り直すと、二重に注文せず最初の注文を返す。
   string idempotency_key = 6;
+  string coupon_code = 7;
+  int64 points = 8;
 }
 
 message PlaceOrderLine {

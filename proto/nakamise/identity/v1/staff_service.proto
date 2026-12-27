@@ -18,7 +18,7 @@ message Staff {
   string email = 1;
   // 1度もログインしていなければ空。
   string name = 2;
-  // admin、shop_reviewer、product_reviewer、accountant。
+  // admin、shop_reviewer、product_reviewer、accountant、support。
   repeated string roles = 3;
   // 1度もログインしていなければ空。
   google.protobuf.Timestamp last_login_at = 4;

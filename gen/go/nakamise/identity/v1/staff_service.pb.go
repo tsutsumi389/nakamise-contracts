@@ -27,7 +27,7 @@ type Staff struct {
 	Email string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
 	// 1度もログインしていなければ空。
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	// admin、shop_reviewer、product_reviewer、accountant。
+	// admin、shop_reviewer、product_reviewer、accountant、support。
 	Roles []string `protobuf:"bytes,3,rep,name=roles,proto3" json:"roles,omitempty"`
 	// 1度もログインしていなければ空。
 	LastLoginAt   *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=last_login_at,json=lastLoginAt,proto3" json:"last_login_at,omitempty"`

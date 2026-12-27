@@ -78,6 +78,61 @@ func (CartIssue) EnumDescriptor() ([]byte, []int) {
 	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{0}
 }
 
+type CouponIssue int32
+
+const (
+	CouponIssue_COUPON_ISSUE_UNSPECIFIED CouponIssue = 0
+	// コードが違うか、使える期間ではない。
+	CouponIssue_COUPON_ISSUE_NOT_FOUND CouponIssue = 1
+	// 買い上げの額が足りないか、対象の店舗の商品がない。
+	CouponIssue_COUPON_ISSUE_MIN_PURCHASE CouponIssue = 2
+	// 使える回数の上限に達した。
+	CouponIssue_COUPON_ISSUE_USED_UP CouponIssue = 3
+)
+
+// Enum value maps for CouponIssue.
+var (
+	CouponIssue_name = map[int32]string{
+		0: "COUPON_ISSUE_UNSPECIFIED",
+		1: "COUPON_ISSUE_NOT_FOUND",
+		2: "COUPON_ISSUE_MIN_PURCHASE",
+		3: "COUPON_ISSUE_USED_UP",
+	}
+	CouponIssue_value = map[string]int32{
+		"COUPON_ISSUE_UNSPECIFIED":  0,
+		"COUPON_ISSUE_NOT_FOUND":    1,
+		"COUPON_ISSUE_MIN_PURCHASE": 2,
+		"COUPON_ISSUE_USED_UP":      3,
+	}
+)
+
+func (x CouponIssue) Enum() *CouponIssue {
+	p := new(CouponIssue)
+	*p = x
+	return p
+}
+
+func (x CouponIssue) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CouponIssue) Descriptor() protoreflect.EnumDescriptor {
+	return file_nakamise_order_v1_order_service_proto_enumTypes[1].Descriptor()
+}
+
+func (CouponIssue) Type() protoreflect.EnumType {
+	return &file_nakamise_order_v1_order_service_proto_enumTypes[1]
+}
+
+func (x CouponIssue) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CouponIssue.Descriptor instead.
+func (CouponIssue) EnumDescriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{1}
+}
+
 type OrderStatus int32
 
 const (
@@ -117,11 +172,11 @@ func (x OrderStatus) String() string {
 }
 
 func (OrderStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_nakamise_order_v1_order_service_proto_enumTypes[1].Descriptor()
+	return file_nakamise_order_v1_order_service_proto_enumTypes[2].Descriptor()
 }
 
 func (OrderStatus) Type() protoreflect.EnumType {
-	return &file_nakamise_order_v1_order_service_proto_enumTypes[1]
+	return &file_nakamise_order_v1_order_service_proto_enumTypes[2]
 }
 
 func (x OrderStatus) Number() protoreflect.EnumNumber {
@@ -130,7 +185,7 @@ func (x OrderStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OrderStatus.Descriptor instead.
 func (OrderStatus) EnumDescriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{1}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{2}
 }
 
 type OrderFailureReason int32
@@ -143,6 +198,8 @@ const (
 	OrderFailureReason_ORDER_FAILURE_REASON_EXPIRED OrderFailureReason = 3
 	// 支払いを待つ間に在庫がなくなった。
 	OrderFailureReason_ORDER_FAILURE_REASON_OUT_OF_STOCK OrderFailureReason = 4
+	// クーポンかポイントを使えなくなった。
+	OrderFailureReason_ORDER_FAILURE_REASON_DISCOUNT_UNAVAILABLE OrderFailureReason = 5
 )
 
 // Enum value maps for OrderFailureReason.
@@ -153,6 +210,7 @@ var (
 		2: "ORDER_FAILURE_REASON_AUTHENTICATION_FAILED",
 		3: "ORDER_FAILURE_REASON_EXPIRED",
 		4: "ORDER_FAILURE_REASON_OUT_OF_STOCK",
+		5: "ORDER_FAILURE_REASON_DISCOUNT_UNAVAILABLE",
 	}
 	OrderFailureReason_value = map[string]int32{
 		"ORDER_FAILURE_REASON_UNSPECIFIED":           0,
@@ -160,6 +218,7 @@ var (
 		"ORDER_FAILURE_REASON_AUTHENTICATION_FAILED": 2,
 		"ORDER_FAILURE_REASON_EXPIRED":               3,
 		"ORDER_FAILURE_REASON_OUT_OF_STOCK":          4,
+		"ORDER_FAILURE_REASON_DISCOUNT_UNAVAILABLE":  5,
 	}
 )
 
@@ -174,11 +233,11 @@ func (x OrderFailureReason) String() string {
 }
 
 func (OrderFailureReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_nakamise_order_v1_order_service_proto_enumTypes[2].Descriptor()
+	return file_nakamise_order_v1_order_service_proto_enumTypes[3].Descriptor()
 }
 
 func (OrderFailureReason) Type() protoreflect.EnumType {
-	return &file_nakamise_order_v1_order_service_proto_enumTypes[2]
+	return &file_nakamise_order_v1_order_service_proto_enumTypes[3]
 }
 
 func (x OrderFailureReason) Number() protoreflect.EnumNumber {
@@ -187,7 +246,7 @@ func (x OrderFailureReason) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use OrderFailureReason.Descriptor instead.
 func (OrderFailureReason) EnumDescriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{2}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{3}
 }
 
 type SellerOrderStatus int32
@@ -238,11 +297,11 @@ func (x SellerOrderStatus) String() string {
 }
 
 func (SellerOrderStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_nakamise_order_v1_order_service_proto_enumTypes[3].Descriptor()
+	return file_nakamise_order_v1_order_service_proto_enumTypes[4].Descriptor()
 }
 
 func (SellerOrderStatus) Type() protoreflect.EnumType {
-	return &file_nakamise_order_v1_order_service_proto_enumTypes[3]
+	return &file_nakamise_order_v1_order_service_proto_enumTypes[4]
 }
 
 func (x SellerOrderStatus) Number() protoreflect.EnumNumber {
@@ -251,7 +310,7 @@ func (x SellerOrderStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SellerOrderStatus.Descriptor instead.
 func (SellerOrderStatus) EnumDescriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{3}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{4}
 }
 
 type CanceledBy int32
@@ -290,11 +349,11 @@ func (x CanceledBy) String() string {
 }
 
 func (CanceledBy) Descriptor() protoreflect.EnumDescriptor {
-	return file_nakamise_order_v1_order_service_proto_enumTypes[4].Descriptor()
+	return file_nakamise_order_v1_order_service_proto_enumTypes[5].Descriptor()
 }
 
 func (CanceledBy) Type() protoreflect.EnumType {
-	return &file_nakamise_order_v1_order_service_proto_enumTypes[4]
+	return &file_nakamise_order_v1_order_service_proto_enumTypes[5]
 }
 
 func (x CanceledBy) Number() protoreflect.EnumNumber {
@@ -303,7 +362,7 @@ func (x CanceledBy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CanceledBy.Descriptor instead.
 func (CanceledBy) EnumDescriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{4}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{5}
 }
 
 type ReturnStatus int32
@@ -355,11 +414,11 @@ func (x ReturnStatus) String() string {
 }
 
 func (ReturnStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_nakamise_order_v1_order_service_proto_enumTypes[5].Descriptor()
+	return file_nakamise_order_v1_order_service_proto_enumTypes[6].Descriptor()
 }
 
 func (ReturnStatus) Type() protoreflect.EnumType {
-	return &file_nakamise_order_v1_order_service_proto_enumTypes[5]
+	return &file_nakamise_order_v1_order_service_proto_enumTypes[6]
 }
 
 func (x ReturnStatus) Number() protoreflect.EnumNumber {
@@ -368,7 +427,7 @@ func (x ReturnStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ReturnStatus.Descriptor instead.
 func (ReturnStatus) EnumDescriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{5}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{6}
 }
 
 type ReturnReason int32
@@ -410,11 +469,11 @@ func (x ReturnReason) String() string {
 }
 
 func (ReturnReason) Descriptor() protoreflect.EnumDescriptor {
-	return file_nakamise_order_v1_order_service_proto_enumTypes[6].Descriptor()
+	return file_nakamise_order_v1_order_service_proto_enumTypes[7].Descriptor()
 }
 
 func (ReturnReason) Type() protoreflect.EnumType {
-	return &file_nakamise_order_v1_order_service_proto_enumTypes[6]
+	return &file_nakamise_order_v1_order_service_proto_enumTypes[7]
 }
 
 func (x ReturnReason) Number() protoreflect.EnumNumber {
@@ -423,7 +482,7 @@ func (x ReturnReason) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ReturnReason.Descriptor instead.
 func (ReturnReason) EnumDescriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{6}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{7}
 }
 
 type CartLine struct {
@@ -544,9 +603,12 @@ type CartShop struct {
 	// 以下の金額は、issue のある明細を除いて計算する。
 	ItemsTotalYen  int64 `protobuf:"varint,4,opt,name=items_total_yen,json=itemsTotalYen,proto3" json:"items_total_yen,omitempty"`
 	ShippingFeeYen int64 `protobuf:"varint,5,opt,name=shipping_fee_yen,json=shippingFeeYen,proto3" json:"shipping_fee_yen,omitempty"`
-	TotalYen       int64 `protobuf:"varint,6,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// items_total_yen + shipping_fee_yen - discount_yen。
+	TotalYen int64 `protobuf:"varint,6,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
+	// 店舗が負担するクーポンの値引き。
+	DiscountYen   int64 `protobuf:"varint,7,opt,name=discount_yen,json=discountYen,proto3" json:"discount_yen,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CartShop) Reset() {
@@ -621,12 +683,34 @@ func (x *CartShop) GetTotalYen() int64 {
 	return 0
 }
 
+func (x *CartShop) GetDiscountYen() int64 {
+	if x != nil {
+		return x.DiscountYen
+	}
+	return 0
+}
+
 type Cart struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Shops    []*CartShop            `protobuf:"bytes,1,rep,name=shops,proto3" json:"shops,omitempty"`
-	TotalYen int64                  `protobuf:"varint,2,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Shops []*CartShop            `protobuf:"bytes,1,rep,name=shops,proto3" json:"shops,omitempty"`
+	// カードで支払う額。店舗ごとの total_yen の合計から、mall_discount_yen と points を引いた額。
+	TotalYen int64 `protobuf:"varint,2,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
 	// 空でなく、すべての明細を注文できるとき true。
-	Orderable     bool `protobuf:"varint,3,opt,name=orderable,proto3" json:"orderable,omitempty"`
+	Orderable bool `protobuf:"varint,3,opt,name=orderable,proto3" json:"orderable,omitempty"`
+	// モールが負担するクーポンの値引き。
+	MallDiscountYen int64 `protobuf:"varint,4,opt,name=mall_discount_yen,json=mallDiscountYen,proto3" json:"mall_discount_yen,omitempty"`
+	// 使うポイント。1ポイントは1円。使える数を超える分は減らす。
+	Points int64 `protobuf:"varint,5,opt,name=points,proto3" json:"points,omitempty"`
+	// 使えるクーポンの名前。指定がないか、使えないときは空。
+	CouponName string `protobuf:"bytes,6,opt,name=coupon_name,json=couponName,proto3" json:"coupon_name,omitempty"`
+	// 指定したクーポンを使えない理由。
+	CouponIssue CouponIssue `protobuf:"varint,7,opt,name=coupon_issue,json=couponIssue,proto3,enum=nakamise.order.v1.CouponIssue" json:"coupon_issue,omitempty"`
+	// 以下は、会員だけに入る。
+	PointsBalance int64 `protobuf:"varint,8,opt,name=points_balance,json=pointsBalance,proto3" json:"points_balance,omitempty"`
+	// この注文で使えるポイントの上限。
+	MaxPoints int64 `protobuf:"varint,9,opt,name=max_points,json=maxPoints,proto3" json:"max_points,omitempty"`
+	// この注文でもらえるポイント。
+	PointsToEarn  int64 `protobuf:"varint,10,opt,name=points_to_earn,json=pointsToEarn,proto3" json:"points_to_earn,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -680,6 +764,55 @@ func (x *Cart) GetOrderable() bool {
 		return x.Orderable
 	}
 	return false
+}
+
+func (x *Cart) GetMallDiscountYen() int64 {
+	if x != nil {
+		return x.MallDiscountYen
+	}
+	return 0
+}
+
+func (x *Cart) GetPoints() int64 {
+	if x != nil {
+		return x.Points
+	}
+	return 0
+}
+
+func (x *Cart) GetCouponName() string {
+	if x != nil {
+		return x.CouponName
+	}
+	return ""
+}
+
+func (x *Cart) GetCouponIssue() CouponIssue {
+	if x != nil {
+		return x.CouponIssue
+	}
+	return CouponIssue_COUPON_ISSUE_UNSPECIFIED
+}
+
+func (x *Cart) GetPointsBalance() int64 {
+	if x != nil {
+		return x.PointsBalance
+	}
+	return 0
+}
+
+func (x *Cart) GetMaxPoints() int64 {
+	if x != nil {
+		return x.MaxPoints
+	}
+	return 0
+}
+
+func (x *Cart) GetPointsToEarn() int64 {
+	if x != nil {
+		return x.PointsToEarn
+	}
+	return 0
 }
 
 type ShippingAddress struct {
@@ -843,8 +976,11 @@ type Return struct {
 	// 店舗からお客さまへ。断る理由か、検品で気付いたこと。
 	ShopNote string `protobuf:"bytes,7,opt,name=shop_note,json=shopNote,proto3" json:"shop_note,omitempty"`
 	// 検品で決まった返金の額。商品の代金に、店舗の責任ですべてを返すときだけ送料を加える。
-	RefundYen     int64                  `protobuf:"varint,8,opt,name=refund_yen,json=refundYen,proto3" json:"refund_yen,omitempty"`
-	RequestedAt   *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=requested_at,json=requestedAt,proto3" json:"requested_at,omitempty"`
+	// そのうちカードに返す額。
+	RefundYen   int64                  `protobuf:"varint,8,opt,name=refund_yen,json=refundYen,proto3" json:"refund_yen,omitempty"`
+	RequestedAt *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=requested_at,json=requestedAt,proto3" json:"requested_at,omitempty"`
+	// そのうちポイントで返す数。
+	RefundPoints  int64 `protobuf:"varint,10,opt,name=refund_points,json=refundPoints,proto3" json:"refund_points,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -942,6 +1078,13 @@ func (x *Return) GetRequestedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Return) GetRefundPoints() int64 {
+	if x != nil {
+		return x.RefundPoints
+	}
+	return 0
+}
+
 // 発送の様子。
 type Delivery struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -1024,16 +1167,19 @@ func (x *Delivery) GetDeliveredAt() *timestamppb.Timestamp {
 
 // 注文したときの内容の写し。後から商品が変わっても変えない。
 type OrderLine struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	SkuId         string                 `protobuf:"bytes,1,opt,name=sku_id,json=skuId,proto3" json:"sku_id,omitempty"`
-	ProductId     string                 `protobuf:"bytes,2,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
-	ProductName   string                 `protobuf:"bytes,3,opt,name=product_name,json=productName,proto3" json:"product_name,omitempty"`
-	SkuName       string                 `protobuf:"bytes,4,opt,name=sku_name,json=skuName,proto3" json:"sku_name,omitempty"`
-	ImageUrl      string                 `protobuf:"bytes,5,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
-	UnitPriceYen  int64                  `protobuf:"varint,6,opt,name=unit_price_yen,json=unitPriceYen,proto3" json:"unit_price_yen,omitempty"`
-	Quantity      int64                  `protobuf:"varint,7,opt,name=quantity,proto3" json:"quantity,omitempty"`
-	AmountYen     int64                  `protobuf:"varint,8,opt,name=amount_yen,json=amountYen,proto3" json:"amount_yen,omitempty"`
-	TaxCategory   v1.TaxCategory         `protobuf:"varint,9,opt,name=tax_category,json=taxCategory,proto3,enum=nakamise.catalog.v1.TaxCategory" json:"tax_category,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SkuId        string                 `protobuf:"bytes,1,opt,name=sku_id,json=skuId,proto3" json:"sku_id,omitempty"`
+	ProductId    string                 `protobuf:"bytes,2,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	ProductName  string                 `protobuf:"bytes,3,opt,name=product_name,json=productName,proto3" json:"product_name,omitempty"`
+	SkuName      string                 `protobuf:"bytes,4,opt,name=sku_name,json=skuName,proto3" json:"sku_name,omitempty"`
+	ImageUrl     string                 `protobuf:"bytes,5,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	UnitPriceYen int64                  `protobuf:"varint,6,opt,name=unit_price_yen,json=unitPriceYen,proto3" json:"unit_price_yen,omitempty"`
+	Quantity     int64                  `protobuf:"varint,7,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	// unit_price_yen × quantity。値引きの前の額。
+	AmountYen   int64          `protobuf:"varint,8,opt,name=amount_yen,json=amountYen,proto3" json:"amount_yen,omitempty"`
+	TaxCategory v1.TaxCategory `protobuf:"varint,9,opt,name=tax_category,json=taxCategory,proto3,enum=nakamise.catalog.v1.TaxCategory" json:"tax_category,omitempty"`
+	// 店舗が負担する値引きのうち、この明細の分。
+	DiscountYen   int64 `protobuf:"varint,10,opt,name=discount_yen,json=discountYen,proto3" json:"discount_yen,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1131,6 +1277,13 @@ func (x *OrderLine) GetTaxCategory() v1.TaxCategory {
 	return v1.TaxCategory(0)
 }
 
+func (x *OrderLine) GetDiscountYen() int64 {
+	if x != nil {
+		return x.DiscountYen
+	}
+	return 0
+}
+
 // 税率ごとの内訳。端数の処理は、店舗別注文と税率の組ごとに1回だけ行う。
 type TaxSummary struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
@@ -1212,10 +1365,12 @@ type SellerOrder struct {
 	Lines          []*OrderLine           `protobuf:"bytes,5,rep,name=lines,proto3" json:"lines,omitempty"`
 	ItemsTotalYen  int64                  `protobuf:"varint,6,opt,name=items_total_yen,json=itemsTotalYen,proto3" json:"items_total_yen,omitempty"`
 	ShippingFeeYen int64                  `protobuf:"varint,7,opt,name=shipping_fee_yen,json=shippingFeeYen,proto3" json:"shipping_fee_yen,omitempty"`
-	TotalYen       int64                  `protobuf:"varint,8,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
-	Taxes          []*TaxSummary          `protobuf:"bytes,9,rep,name=taxes,proto3" json:"taxes,omitempty"`
-	CanceledBy     CanceledBy             `protobuf:"varint,10,opt,name=canceled_by,json=canceledBy,proto3,enum=nakamise.order.v1.CanceledBy" json:"canceled_by,omitempty"`
-	CancelReason   string                 `protobuf:"bytes,11,opt,name=cancel_reason,json=cancelReason,proto3" json:"cancel_reason,omitempty"`
+	// 店舗の売上。items_total_yen + shipping_fee_yen - discount_yen。
+	// このうち mall_discount_yen と points を除いた額を、お客さまがカードで支払う。
+	TotalYen     int64         `protobuf:"varint,8,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
+	Taxes        []*TaxSummary `protobuf:"bytes,9,rep,name=taxes,proto3" json:"taxes,omitempty"`
+	CanceledBy   CanceledBy    `protobuf:"varint,10,opt,name=canceled_by,json=canceledBy,proto3,enum=nakamise.order.v1.CanceledBy" json:"canceled_by,omitempty"`
+	CancelReason string        `protobuf:"bytes,11,opt,name=cancel_reason,json=cancelReason,proto3" json:"cancel_reason,omitempty"`
 	// 返金が済んだ額。
 	RefundedYen int64 `protobuf:"varint,12,opt,name=refunded_yen,json=refundedYen,proto3" json:"refunded_yen,omitempty"`
 	// 発送するまで空。
@@ -1225,7 +1380,13 @@ type SellerOrder struct {
 	// お客さまが、いま取り消せるとき true。
 	Cancelable bool `protobuf:"varint,15,opt,name=cancelable,proto3" json:"cancelable,omitempty"`
 	// お客さまが、いま返品を申し込めるとき true。
-	Returnable    bool `protobuf:"varint,16,opt,name=returnable,proto3" json:"returnable,omitempty"`
+	Returnable bool `protobuf:"varint,16,opt,name=returnable,proto3" json:"returnable,omitempty"`
+	// 店舗が負担するクーポンの値引き。
+	DiscountYen int64 `protobuf:"varint,17,opt,name=discount_yen,json=discountYen,proto3" json:"discount_yen,omitempty"`
+	// モールが負担するクーポンの値引き。
+	MallDiscountYen int64 `protobuf:"varint,18,opt,name=mall_discount_yen,json=mallDiscountYen,proto3" json:"mall_discount_yen,omitempty"`
+	// 使ったポイント。
+	Points        int64 `protobuf:"varint,19,opt,name=points,proto3" json:"points,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1372,6 +1533,27 @@ func (x *SellerOrder) GetReturnable() bool {
 	return false
 }
 
+func (x *SellerOrder) GetDiscountYen() int64 {
+	if x != nil {
+		return x.DiscountYen
+	}
+	return 0
+}
+
+func (x *SellerOrder) GetMallDiscountYen() int64 {
+	if x != nil {
+		return x.MallDiscountYen
+	}
+	return 0
+}
+
+func (x *SellerOrder) GetPoints() int64 {
+	if x != nil {
+		return x.Points
+	}
+	return 0
+}
+
 type Order struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1379,13 +1561,16 @@ type Order struct {
 	Number string      `protobuf:"bytes,2,opt,name=number,proto3" json:"number,omitempty"`
 	Status OrderStatus `protobuf:"varint,3,opt,name=status,proto3,enum=nakamise.order.v1.OrderStatus" json:"status,omitempty"`
 	// status が FAILED のときだけ入る。
-	FailureReason   OrderFailureReason     `protobuf:"varint,4,opt,name=failure_reason,json=failureReason,proto3,enum=nakamise.order.v1.OrderFailureReason" json:"failure_reason,omitempty"`
-	SellerOrders    []*SellerOrder         `protobuf:"bytes,5,rep,name=seller_orders,json=sellerOrders,proto3" json:"seller_orders,omitempty"`
+	FailureReason OrderFailureReason `protobuf:"varint,4,opt,name=failure_reason,json=failureReason,proto3,enum=nakamise.order.v1.OrderFailureReason" json:"failure_reason,omitempty"`
+	SellerOrders  []*SellerOrder     `protobuf:"bytes,5,rep,name=seller_orders,json=sellerOrders,proto3" json:"seller_orders,omitempty"`
+	// カードで支払う額。
 	TotalYen        int64                  `protobuf:"varint,6,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
 	ShippingAddress *ShippingAddress       `protobuf:"bytes,7,opt,name=shipping_address,json=shippingAddress,proto3" json:"shipping_address,omitempty"`
 	PlacedAt        *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=placed_at,json=placedAt,proto3" json:"placed_at,omitempty"`
 	// 注文した人のID。他のサービスにだけ返す。
-	BuyerSubject  string `protobuf:"bytes,9,opt,name=buyer_subject,json=buyerSubject,proto3" json:"buyer_subject,omitempty"`
+	BuyerSubject string `protobuf:"bytes,9,opt,name=buyer_subject,json=buyerSubject,proto3" json:"buyer_subject,omitempty"`
+	// 使ったクーポンの名前。なければ空。
+	CouponName    string `protobuf:"bytes,10,opt,name=coupon_name,json=couponName,proto3" json:"coupon_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1483,6 +1668,13 @@ func (x *Order) GetBuyerSubject() string {
 	return ""
 }
 
+func (x *Order) GetCouponName() string {
+	if x != nil {
+		return x.CouponName
+	}
+	return ""
+}
+
 // 店舗に見せる注文。自分の店舗の分と、発送に要る届け先だけを含む。
 type ShopOrder struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
@@ -1554,7 +1746,11 @@ func (x *ShopOrder) GetPlacedAt() *timestamppb.Timestamp {
 }
 
 type GetCartRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 使いたいクーポンのコード。なければ空。会員だけが使える。
+	CouponCode string `protobuf:"bytes,1,opt,name=coupon_code,json=couponCode,proto3" json:"coupon_code,omitempty"`
+	// 使いたいポイント。
+	Points        int64 `protobuf:"varint,2,opt,name=points,proto3" json:"points,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1587,6 +1783,20 @@ func (x *GetCartRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetCartRequest.ProtoReflect.Descriptor instead.
 func (*GetCartRequest) Descriptor() ([]byte, []int) {
 	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *GetCartRequest) GetCouponCode() string {
+	if x != nil {
+		return x.CouponCode
+	}
+	return ""
+}
+
+func (x *GetCartRequest) GetPoints() int64 {
+	if x != nil {
+		return x.Points
+	}
+	return 0
 }
 
 type GetCartResponse struct {
@@ -1744,6 +1954,8 @@ type PlaceOrderRequest struct {
 	ReturnUrl string `protobuf:"bytes,5,opt,name=return_url,json=returnUrl,proto3" json:"return_url,omitempty"`
 	// 同じ鍵で送り直すと、二重に注文せず最初の注文を返す。
 	IdempotencyKey string `protobuf:"bytes,6,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	CouponCode     string `protobuf:"bytes,7,opt,name=coupon_code,json=couponCode,proto3" json:"coupon_code,omitempty"`
+	Points         int64  `protobuf:"varint,8,opt,name=points,proto3" json:"points,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1818,6 +2030,20 @@ func (x *PlaceOrderRequest) GetIdempotencyKey() string {
 		return x.IdempotencyKey
 	}
 	return ""
+}
+
+func (x *PlaceOrderRequest) GetCouponCode() string {
+	if x != nil {
+		return x.CouponCode
+	}
+	return ""
+}
+
+func (x *PlaceOrderRequest) GetPoints() int64 {
+	if x != nil {
+		return x.Points
+	}
+	return 0
 }
 
 type PlaceOrderLine struct {
@@ -3194,18 +3420,29 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\x0eunit_price_yen\x18\x06 \x01(\x03R\funitPriceYen\x12\x1a\n" +
 	"\bquantity\x18\a \x01(\x03R\bquantity\x122\n" +
 	"\x05issue\x18\b \x01(\x0e2\x1c.nakamise.order.v1.CartIssueR\x05issue\x12\x1c\n" +
-	"\tavailable\x18\t \x01(\x03R\tavailable\"\xe2\x01\n" +
+	"\tavailable\x18\t \x01(\x03R\tavailable\"\x85\x02\n" +
 	"\bCartShop\x12\x17\n" +
 	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12\x1b\n" +
 	"\tshop_name\x18\x02 \x01(\tR\bshopName\x121\n" +
 	"\x05lines\x18\x03 \x03(\v2\x1b.nakamise.order.v1.CartLineR\x05lines\x12&\n" +
 	"\x0fitems_total_yen\x18\x04 \x01(\x03R\ritemsTotalYen\x12(\n" +
 	"\x10shipping_fee_yen\x18\x05 \x01(\x03R\x0eshippingFeeYen\x12\x1b\n" +
-	"\ttotal_yen\x18\x06 \x01(\x03R\btotalYen\"t\n" +
+	"\ttotal_yen\x18\x06 \x01(\x03R\btotalYen\x12!\n" +
+	"\fdiscount_yen\x18\a \x01(\x03R\vdiscountYen\"\x88\x03\n" +
 	"\x04Cart\x121\n" +
 	"\x05shops\x18\x01 \x03(\v2\x1b.nakamise.order.v1.CartShopR\x05shops\x12\x1b\n" +
 	"\ttotal_yen\x18\x02 \x01(\x03R\btotalYen\x12\x1c\n" +
-	"\torderable\x18\x03 \x01(\bR\torderable\"\xe6\x01\n" +
+	"\torderable\x18\x03 \x01(\bR\torderable\x12*\n" +
+	"\x11mall_discount_yen\x18\x04 \x01(\x03R\x0fmallDiscountYen\x12\x16\n" +
+	"\x06points\x18\x05 \x01(\x03R\x06points\x12\x1f\n" +
+	"\vcoupon_name\x18\x06 \x01(\tR\n" +
+	"couponName\x12A\n" +
+	"\fcoupon_issue\x18\a \x01(\x0e2\x1e.nakamise.order.v1.CouponIssueR\vcouponIssue\x12%\n" +
+	"\x0epoints_balance\x18\b \x01(\x03R\rpointsBalance\x12\x1d\n" +
+	"\n" +
+	"max_points\x18\t \x01(\x03R\tmaxPoints\x12$\n" +
+	"\x0epoints_to_earn\x18\n" +
+	" \x01(\x03R\fpointsToEarn\"\xe6\x01\n" +
 	"\x0fShippingAddress\x12%\n" +
 	"\x0erecipient_name\x18\x01 \x01(\tR\rrecipientName\x12\x1f\n" +
 	"\vpostal_code\x18\x02 \x01(\tR\n" +
@@ -3220,7 +3457,7 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"ReturnLine\x12\x15\n" +
 	"\x06sku_id\x18\x01 \x01(\tR\x05skuId\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\x03R\bquantity\x12+\n" +
-	"\x11accepted_quantity\x18\x03 \x01(\x03R\x10acceptedQuantity\"\xfa\x02\n" +
+	"\x11accepted_quantity\x18\x03 \x01(\x03R\x10acceptedQuantity\"\x9f\x03\n" +
 	"\x06Return\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
 	"\x0fseller_order_id\x18\x02 \x01(\tR\rsellerOrderId\x127\n" +
@@ -3231,14 +3468,16 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\tshop_note\x18\a \x01(\tR\bshopNote\x12\x1d\n" +
 	"\n" +
 	"refund_yen\x18\b \x01(\x03R\trefundYen\x12=\n" +
-	"\frequested_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\vrequestedAt\"\xf3\x01\n" +
+	"\frequested_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\vrequestedAt\x12#\n" +
+	"\rrefund_points\x18\n" +
+	" \x01(\x03R\frefundPoints\"\xf3\x01\n" +
 	"\bDelivery\x12!\n" +
 	"\fcarrier_name\x18\x01 \x01(\tR\vcarrierName\x12'\n" +
 	"\x0ftracking_number\x18\x02 \x01(\tR\x0etrackingNumber\x12!\n" +
 	"\ftracking_url\x18\x03 \x01(\tR\vtrackingUrl\x129\n" +
 	"\n" +
 	"shipped_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tshippedAt\x12=\n" +
-	"\fdelivered_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vdeliveredAt\"\xc2\x02\n" +
+	"\fdelivered_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vdeliveredAt\"\xe5\x02\n" +
 	"\tOrderLine\x12\x15\n" +
 	"\x06sku_id\x18\x01 \x01(\tR\x05skuId\x12\x1d\n" +
 	"\n" +
@@ -3250,14 +3489,16 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\bquantity\x18\a \x01(\x03R\bquantity\x12\x1d\n" +
 	"\n" +
 	"amount_yen\x18\b \x01(\x03R\tamountYen\x12C\n" +
-	"\ftax_category\x18\t \x01(\x0e2 .nakamise.catalog.v1.TaxCategoryR\vtaxCategory\"\xa6\x01\n" +
+	"\ftax_category\x18\t \x01(\x0e2 .nakamise.catalog.v1.TaxCategoryR\vtaxCategory\x12!\n" +
+	"\fdiscount_yen\x18\n" +
+	" \x01(\x03R\vdiscountYen\"\xa6\x01\n" +
 	"\n" +
 	"TaxSummary\x12C\n" +
 	"\ftax_category\x18\x01 \x01(\x0e2 .nakamise.catalog.v1.TaxCategoryR\vtaxCategory\x12\x19\n" +
 	"\brate_bps\x18\x02 \x01(\x05R\arateBps\x12\x1f\n" +
 	"\vtaxable_yen\x18\x03 \x01(\x03R\n" +
 	"taxableYen\x12\x17\n" +
-	"\atax_yen\x18\x04 \x01(\x03R\x06taxYen\"\x9f\x05\n" +
+	"\atax_yen\x18\x04 \x01(\x03R\x06taxYen\"\x86\x06\n" +
 	"\vSellerOrder\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\ashop_id\x18\x02 \x01(\tR\x06shopId\x12\x1b\n" +
@@ -3280,7 +3521,10 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"cancelable\x12\x1e\n" +
 	"\n" +
 	"returnable\x18\x10 \x01(\bR\n" +
-	"returnable\"\xc4\x03\n" +
+	"returnable\x12!\n" +
+	"\fdiscount_yen\x18\x11 \x01(\x03R\vdiscountYen\x12*\n" +
+	"\x11mall_discount_yen\x18\x12 \x01(\x03R\x0fmallDiscountYen\x12\x16\n" +
+	"\x06points\x18\x13 \x01(\x03R\x06points\"\xe5\x03\n" +
 	"\x05Order\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06number\x18\x02 \x01(\tR\x06number\x126\n" +
@@ -3290,20 +3534,26 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\ttotal_yen\x18\x06 \x01(\x03R\btotalYen\x12M\n" +
 	"\x10shipping_address\x18\a \x01(\v2\".nakamise.order.v1.ShippingAddressR\x0fshippingAddress\x127\n" +
 	"\tplaced_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\bplacedAt\x12#\n" +
-	"\rbuyer_subject\x18\t \x01(\tR\fbuyerSubject\"\xf9\x01\n" +
+	"\rbuyer_subject\x18\t \x01(\tR\fbuyerSubject\x12\x1f\n" +
+	"\vcoupon_name\x18\n" +
+	" \x01(\tR\n" +
+	"couponName\"\xf9\x01\n" +
 	"\tShopOrder\x12!\n" +
 	"\forder_number\x18\x01 \x01(\tR\vorderNumber\x12A\n" +
 	"\fseller_order\x18\x02 \x01(\v2\x1e.nakamise.order.v1.SellerOrderR\vsellerOrder\x12M\n" +
 	"\x10shipping_address\x18\x03 \x01(\v2\".nakamise.order.v1.ShippingAddressR\x0fshippingAddress\x127\n" +
-	"\tplaced_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\bplacedAt\"\x10\n" +
-	"\x0eGetCartRequest\">\n" +
+	"\tplaced_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\bplacedAt\"I\n" +
+	"\x0eGetCartRequest\x12\x1f\n" +
+	"\vcoupon_code\x18\x01 \x01(\tR\n" +
+	"couponCode\x12\x16\n" +
+	"\x06points\x18\x02 \x01(\x03R\x06points\">\n" +
 	"\x0fGetCartResponse\x12+\n" +
 	"\x04cart\x18\x01 \x01(\v2\x17.nakamise.order.v1.CartR\x04cart\"G\n" +
 	"\x12SetCartItemRequest\x12\x15\n" +
 	"\x06sku_id\x18\x01 \x01(\tR\x05skuId\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\x03R\bquantity\"B\n" +
 	"\x13SetCartItemResponse\x12+\n" +
-	"\x04cart\x18\x01 \x01(\v2\x17.nakamise.order.v1.CartR\x04cart\"\xc3\x02\n" +
+	"\x04cart\x18\x01 \x01(\v2\x17.nakamise.order.v1.CartR\x04cart\"\xfc\x02\n" +
 	"\x11PlaceOrderRequest\x127\n" +
 	"\x05lines\x18\x01 \x03(\v2!.nakamise.order.v1.PlaceOrderLineR\x05lines\x12,\n" +
 	"\x12expected_total_yen\x18\x02 \x01(\x03R\x10expectedTotalYen\x12M\n" +
@@ -3311,7 +3561,10 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\x14payment_method_token\x18\x04 \x01(\tR\x12paymentMethodToken\x12\x1d\n" +
 	"\n" +
 	"return_url\x18\x05 \x01(\tR\treturnUrl\x12'\n" +
-	"\x0fidempotency_key\x18\x06 \x01(\tR\x0eidempotencyKey\"C\n" +
+	"\x0fidempotency_key\x18\x06 \x01(\tR\x0eidempotencyKey\x12\x1f\n" +
+	"\vcoupon_code\x18\a \x01(\tR\n" +
+	"couponCode\x12\x16\n" +
+	"\x06points\x18\b \x01(\x03R\x06points\"C\n" +
 	"\x0ePlaceOrderLine\x12\x15\n" +
 	"\x06sku_id\x18\x01 \x01(\tR\x05skuId\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\x03R\bquantity\"\x9f\x01\n" +
@@ -3399,18 +3652,24 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\x16CART_ISSUE_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aCART_ISSUE_NOT_PURCHASABLE\x10\x01\x12\x1b\n" +
 	"\x17CART_ISSUE_OUT_OF_STOCK\x10\x02\x12!\n" +
-	"\x1dCART_ISSUE_INSUFFICIENT_STOCK\x10\x03*\x83\x01\n" +
+	"\x1dCART_ISSUE_INSUFFICIENT_STOCK\x10\x03*\x80\x01\n" +
+	"\vCouponIssue\x12\x1c\n" +
+	"\x18COUPON_ISSUE_UNSPECIFIED\x10\x00\x12\x1a\n" +
+	"\x16COUPON_ISSUE_NOT_FOUND\x10\x01\x12\x1d\n" +
+	"\x19COUPON_ISSUE_MIN_PURCHASE\x10\x02\x12\x18\n" +
+	"\x14COUPON_ISSUE_USED_UP\x10\x03*\x83\x01\n" +
 	"\vOrderStatus\x12\x1c\n" +
 	"\x18ORDER_STATUS_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dORDER_STATUS_AWAITING_PAYMENT\x10\x01\x12\x1a\n" +
 	"\x16ORDER_STATUS_CONFIRMED\x10\x02\x12\x17\n" +
-	"\x13ORDER_STATUS_FAILED\x10\x03*\xde\x01\n" +
+	"\x13ORDER_STATUS_FAILED\x10\x03*\x8d\x02\n" +
 	"\x12OrderFailureReason\x12$\n" +
 	" ORDER_FAILURE_REASON_UNSPECIFIED\x10\x00\x12)\n" +
 	"%ORDER_FAILURE_REASON_PAYMENT_DECLINED\x10\x01\x12.\n" +
 	"*ORDER_FAILURE_REASON_AUTHENTICATION_FAILED\x10\x02\x12 \n" +
 	"\x1cORDER_FAILURE_REASON_EXPIRED\x10\x03\x12%\n" +
-	"!ORDER_FAILURE_REASON_OUT_OF_STOCK\x10\x04*\x85\x02\n" +
+	"!ORDER_FAILURE_REASON_OUT_OF_STOCK\x10\x04\x12-\n" +
+	")ORDER_FAILURE_REASON_DISCOUNT_UNAVAILABLE\x10\x05*\x85\x02\n" +
 	"\x11SellerOrderStatus\x12#\n" +
 	"\x1fSELLER_ORDER_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bSELLER_ORDER_STATUS_PENDING\x10\x01\x12!\n" +
@@ -3470,142 +3729,144 @@ func file_nakamise_order_v1_order_service_proto_rawDescGZIP() []byte {
 	return file_nakamise_order_v1_order_service_proto_rawDescData
 }
 
-var file_nakamise_order_v1_order_service_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
+var file_nakamise_order_v1_order_service_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
 var file_nakamise_order_v1_order_service_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
 var file_nakamise_order_v1_order_service_proto_goTypes = []any{
 	(CartIssue)(0),                    // 0: nakamise.order.v1.CartIssue
-	(OrderStatus)(0),                  // 1: nakamise.order.v1.OrderStatus
-	(OrderFailureReason)(0),           // 2: nakamise.order.v1.OrderFailureReason
-	(SellerOrderStatus)(0),            // 3: nakamise.order.v1.SellerOrderStatus
-	(CanceledBy)(0),                   // 4: nakamise.order.v1.CanceledBy
-	(ReturnStatus)(0),                 // 5: nakamise.order.v1.ReturnStatus
-	(ReturnReason)(0),                 // 6: nakamise.order.v1.ReturnReason
-	(*CartLine)(nil),                  // 7: nakamise.order.v1.CartLine
-	(*CartShop)(nil),                  // 8: nakamise.order.v1.CartShop
-	(*Cart)(nil),                      // 9: nakamise.order.v1.Cart
-	(*ShippingAddress)(nil),           // 10: nakamise.order.v1.ShippingAddress
-	(*ReturnLine)(nil),                // 11: nakamise.order.v1.ReturnLine
-	(*Return)(nil),                    // 12: nakamise.order.v1.Return
-	(*Delivery)(nil),                  // 13: nakamise.order.v1.Delivery
-	(*OrderLine)(nil),                 // 14: nakamise.order.v1.OrderLine
-	(*TaxSummary)(nil),                // 15: nakamise.order.v1.TaxSummary
-	(*SellerOrder)(nil),               // 16: nakamise.order.v1.SellerOrder
-	(*Order)(nil),                     // 17: nakamise.order.v1.Order
-	(*ShopOrder)(nil),                 // 18: nakamise.order.v1.ShopOrder
-	(*GetCartRequest)(nil),            // 19: nakamise.order.v1.GetCartRequest
-	(*GetCartResponse)(nil),           // 20: nakamise.order.v1.GetCartResponse
-	(*SetCartItemRequest)(nil),        // 21: nakamise.order.v1.SetCartItemRequest
-	(*SetCartItemResponse)(nil),       // 22: nakamise.order.v1.SetCartItemResponse
-	(*PlaceOrderRequest)(nil),         // 23: nakamise.order.v1.PlaceOrderRequest
-	(*PlaceOrderLine)(nil),            // 24: nakamise.order.v1.PlaceOrderLine
-	(*PlaceOrderResponse)(nil),        // 25: nakamise.order.v1.PlaceOrderResponse
-	(*ResumeOrderRequest)(nil),        // 26: nakamise.order.v1.ResumeOrderRequest
-	(*ResumeOrderResponse)(nil),       // 27: nakamise.order.v1.ResumeOrderResponse
-	(*GetOrderRequest)(nil),           // 28: nakamise.order.v1.GetOrderRequest
-	(*GetOrderResponse)(nil),          // 29: nakamise.order.v1.GetOrderResponse
-	(*ListOrdersRequest)(nil),         // 30: nakamise.order.v1.ListOrdersRequest
-	(*ListOrdersResponse)(nil),        // 31: nakamise.order.v1.ListOrdersResponse
-	(*CancelSellerOrderRequest)(nil),  // 32: nakamise.order.v1.CancelSellerOrderRequest
-	(*CancelSellerOrderResponse)(nil), // 33: nakamise.order.v1.CancelSellerOrderResponse
-	(*GetShopOrderRequest)(nil),       // 34: nakamise.order.v1.GetShopOrderRequest
-	(*GetShopOrderResponse)(nil),      // 35: nakamise.order.v1.GetShopOrderResponse
-	(*ListShopOrdersRequest)(nil),     // 36: nakamise.order.v1.ListShopOrdersRequest
-	(*ListShopOrdersResponse)(nil),    // 37: nakamise.order.v1.ListShopOrdersResponse
-	(*CancelShopOrderRequest)(nil),    // 38: nakamise.order.v1.CancelShopOrderRequest
-	(*CancelShopOrderResponse)(nil),   // 39: nakamise.order.v1.CancelShopOrderResponse
-	(*RequestReturnRequest)(nil),      // 40: nakamise.order.v1.RequestReturnRequest
-	(*RequestReturnLine)(nil),         // 41: nakamise.order.v1.RequestReturnLine
-	(*RequestReturnResponse)(nil),     // 42: nakamise.order.v1.RequestReturnResponse
-	(*ShopReturn)(nil),                // 43: nakamise.order.v1.ShopReturn
-	(*ListShopReturnsRequest)(nil),    // 44: nakamise.order.v1.ListShopReturnsRequest
-	(*ListShopReturnsResponse)(nil),   // 45: nakamise.order.v1.ListShopReturnsResponse
-	(*ApproveReturnRequest)(nil),      // 46: nakamise.order.v1.ApproveReturnRequest
-	(*ApproveReturnResponse)(nil),     // 47: nakamise.order.v1.ApproveReturnResponse
-	(*RejectReturnRequest)(nil),       // 48: nakamise.order.v1.RejectReturnRequest
-	(*RejectReturnResponse)(nil),      // 49: nakamise.order.v1.RejectReturnResponse
-	(*timestamppb.Timestamp)(nil),     // 50: google.protobuf.Timestamp
-	(v1.TaxCategory)(0),               // 51: nakamise.catalog.v1.TaxCategory
+	(CouponIssue)(0),                  // 1: nakamise.order.v1.CouponIssue
+	(OrderStatus)(0),                  // 2: nakamise.order.v1.OrderStatus
+	(OrderFailureReason)(0),           // 3: nakamise.order.v1.OrderFailureReason
+	(SellerOrderStatus)(0),            // 4: nakamise.order.v1.SellerOrderStatus
+	(CanceledBy)(0),                   // 5: nakamise.order.v1.CanceledBy
+	(ReturnStatus)(0),                 // 6: nakamise.order.v1.ReturnStatus
+	(ReturnReason)(0),                 // 7: nakamise.order.v1.ReturnReason
+	(*CartLine)(nil),                  // 8: nakamise.order.v1.CartLine
+	(*CartShop)(nil),                  // 9: nakamise.order.v1.CartShop
+	(*Cart)(nil),                      // 10: nakamise.order.v1.Cart
+	(*ShippingAddress)(nil),           // 11: nakamise.order.v1.ShippingAddress
+	(*ReturnLine)(nil),                // 12: nakamise.order.v1.ReturnLine
+	(*Return)(nil),                    // 13: nakamise.order.v1.Return
+	(*Delivery)(nil),                  // 14: nakamise.order.v1.Delivery
+	(*OrderLine)(nil),                 // 15: nakamise.order.v1.OrderLine
+	(*TaxSummary)(nil),                // 16: nakamise.order.v1.TaxSummary
+	(*SellerOrder)(nil),               // 17: nakamise.order.v1.SellerOrder
+	(*Order)(nil),                     // 18: nakamise.order.v1.Order
+	(*ShopOrder)(nil),                 // 19: nakamise.order.v1.ShopOrder
+	(*GetCartRequest)(nil),            // 20: nakamise.order.v1.GetCartRequest
+	(*GetCartResponse)(nil),           // 21: nakamise.order.v1.GetCartResponse
+	(*SetCartItemRequest)(nil),        // 22: nakamise.order.v1.SetCartItemRequest
+	(*SetCartItemResponse)(nil),       // 23: nakamise.order.v1.SetCartItemResponse
+	(*PlaceOrderRequest)(nil),         // 24: nakamise.order.v1.PlaceOrderRequest
+	(*PlaceOrderLine)(nil),            // 25: nakamise.order.v1.PlaceOrderLine
+	(*PlaceOrderResponse)(nil),        // 26: nakamise.order.v1.PlaceOrderResponse
+	(*ResumeOrderRequest)(nil),        // 27: nakamise.order.v1.ResumeOrderRequest
+	(*ResumeOrderResponse)(nil),       // 28: nakamise.order.v1.ResumeOrderResponse
+	(*GetOrderRequest)(nil),           // 29: nakamise.order.v1.GetOrderRequest
+	(*GetOrderResponse)(nil),          // 30: nakamise.order.v1.GetOrderResponse
+	(*ListOrdersRequest)(nil),         // 31: nakamise.order.v1.ListOrdersRequest
+	(*ListOrdersResponse)(nil),        // 32: nakamise.order.v1.ListOrdersResponse
+	(*CancelSellerOrderRequest)(nil),  // 33: nakamise.order.v1.CancelSellerOrderRequest
+	(*CancelSellerOrderResponse)(nil), // 34: nakamise.order.v1.CancelSellerOrderResponse
+	(*GetShopOrderRequest)(nil),       // 35: nakamise.order.v1.GetShopOrderRequest
+	(*GetShopOrderResponse)(nil),      // 36: nakamise.order.v1.GetShopOrderResponse
+	(*ListShopOrdersRequest)(nil),     // 37: nakamise.order.v1.ListShopOrdersRequest
+	(*ListShopOrdersResponse)(nil),    // 38: nakamise.order.v1.ListShopOrdersResponse
+	(*CancelShopOrderRequest)(nil),    // 39: nakamise.order.v1.CancelShopOrderRequest
+	(*CancelShopOrderResponse)(nil),   // 40: nakamise.order.v1.CancelShopOrderResponse
+	(*RequestReturnRequest)(nil),      // 41: nakamise.order.v1.RequestReturnRequest
+	(*RequestReturnLine)(nil),         // 42: nakamise.order.v1.RequestReturnLine
+	(*RequestReturnResponse)(nil),     // 43: nakamise.order.v1.RequestReturnResponse
+	(*ShopReturn)(nil),                // 44: nakamise.order.v1.ShopReturn
+	(*ListShopReturnsRequest)(nil),    // 45: nakamise.order.v1.ListShopReturnsRequest
+	(*ListShopReturnsResponse)(nil),   // 46: nakamise.order.v1.ListShopReturnsResponse
+	(*ApproveReturnRequest)(nil),      // 47: nakamise.order.v1.ApproveReturnRequest
+	(*ApproveReturnResponse)(nil),     // 48: nakamise.order.v1.ApproveReturnResponse
+	(*RejectReturnRequest)(nil),       // 49: nakamise.order.v1.RejectReturnRequest
+	(*RejectReturnResponse)(nil),      // 50: nakamise.order.v1.RejectReturnResponse
+	(*timestamppb.Timestamp)(nil),     // 51: google.protobuf.Timestamp
+	(v1.TaxCategory)(0),               // 52: nakamise.catalog.v1.TaxCategory
 }
 var file_nakamise_order_v1_order_service_proto_depIdxs = []int32{
 	0,  // 0: nakamise.order.v1.CartLine.issue:type_name -> nakamise.order.v1.CartIssue
-	7,  // 1: nakamise.order.v1.CartShop.lines:type_name -> nakamise.order.v1.CartLine
-	8,  // 2: nakamise.order.v1.Cart.shops:type_name -> nakamise.order.v1.CartShop
-	5,  // 3: nakamise.order.v1.Return.status:type_name -> nakamise.order.v1.ReturnStatus
-	6,  // 4: nakamise.order.v1.Return.reason:type_name -> nakamise.order.v1.ReturnReason
-	11, // 5: nakamise.order.v1.Return.lines:type_name -> nakamise.order.v1.ReturnLine
-	50, // 6: nakamise.order.v1.Return.requested_at:type_name -> google.protobuf.Timestamp
-	50, // 7: nakamise.order.v1.Delivery.shipped_at:type_name -> google.protobuf.Timestamp
-	50, // 8: nakamise.order.v1.Delivery.delivered_at:type_name -> google.protobuf.Timestamp
-	51, // 9: nakamise.order.v1.OrderLine.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
-	51, // 10: nakamise.order.v1.TaxSummary.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
-	3,  // 11: nakamise.order.v1.SellerOrder.status:type_name -> nakamise.order.v1.SellerOrderStatus
-	14, // 12: nakamise.order.v1.SellerOrder.lines:type_name -> nakamise.order.v1.OrderLine
-	15, // 13: nakamise.order.v1.SellerOrder.taxes:type_name -> nakamise.order.v1.TaxSummary
-	4,  // 14: nakamise.order.v1.SellerOrder.canceled_by:type_name -> nakamise.order.v1.CanceledBy
-	13, // 15: nakamise.order.v1.SellerOrder.delivery:type_name -> nakamise.order.v1.Delivery
-	12, // 16: nakamise.order.v1.SellerOrder.returns:type_name -> nakamise.order.v1.Return
-	1,  // 17: nakamise.order.v1.Order.status:type_name -> nakamise.order.v1.OrderStatus
-	2,  // 18: nakamise.order.v1.Order.failure_reason:type_name -> nakamise.order.v1.OrderFailureReason
-	16, // 19: nakamise.order.v1.Order.seller_orders:type_name -> nakamise.order.v1.SellerOrder
-	10, // 20: nakamise.order.v1.Order.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
-	50, // 21: nakamise.order.v1.Order.placed_at:type_name -> google.protobuf.Timestamp
-	16, // 22: nakamise.order.v1.ShopOrder.seller_order:type_name -> nakamise.order.v1.SellerOrder
-	10, // 23: nakamise.order.v1.ShopOrder.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
-	50, // 24: nakamise.order.v1.ShopOrder.placed_at:type_name -> google.protobuf.Timestamp
-	9,  // 25: nakamise.order.v1.GetCartResponse.cart:type_name -> nakamise.order.v1.Cart
-	9,  // 26: nakamise.order.v1.SetCartItemResponse.cart:type_name -> nakamise.order.v1.Cart
-	24, // 27: nakamise.order.v1.PlaceOrderRequest.lines:type_name -> nakamise.order.v1.PlaceOrderLine
-	10, // 28: nakamise.order.v1.PlaceOrderRequest.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
-	17, // 29: nakamise.order.v1.PlaceOrderResponse.order:type_name -> nakamise.order.v1.Order
-	9,  // 30: nakamise.order.v1.PlaceOrderResponse.changed_cart:type_name -> nakamise.order.v1.Cart
-	17, // 31: nakamise.order.v1.ResumeOrderResponse.order:type_name -> nakamise.order.v1.Order
-	17, // 32: nakamise.order.v1.GetOrderResponse.order:type_name -> nakamise.order.v1.Order
-	17, // 33: nakamise.order.v1.ListOrdersResponse.orders:type_name -> nakamise.order.v1.Order
-	17, // 34: nakamise.order.v1.CancelSellerOrderResponse.order:type_name -> nakamise.order.v1.Order
-	18, // 35: nakamise.order.v1.GetShopOrderResponse.order:type_name -> nakamise.order.v1.ShopOrder
-	3,  // 36: nakamise.order.v1.ListShopOrdersRequest.status:type_name -> nakamise.order.v1.SellerOrderStatus
-	18, // 37: nakamise.order.v1.ListShopOrdersResponse.orders:type_name -> nakamise.order.v1.ShopOrder
-	18, // 38: nakamise.order.v1.CancelShopOrderResponse.order:type_name -> nakamise.order.v1.ShopOrder
-	41, // 39: nakamise.order.v1.RequestReturnRequest.lines:type_name -> nakamise.order.v1.RequestReturnLine
-	6,  // 40: nakamise.order.v1.RequestReturnRequest.reason:type_name -> nakamise.order.v1.ReturnReason
-	17, // 41: nakamise.order.v1.RequestReturnResponse.order:type_name -> nakamise.order.v1.Order
-	12, // 42: nakamise.order.v1.ShopReturn.return:type_name -> nakamise.order.v1.Return
-	16, // 43: nakamise.order.v1.ShopReturn.seller_order:type_name -> nakamise.order.v1.SellerOrder
-	5,  // 44: nakamise.order.v1.ListShopReturnsRequest.status:type_name -> nakamise.order.v1.ReturnStatus
-	43, // 45: nakamise.order.v1.ListShopReturnsResponse.returns:type_name -> nakamise.order.v1.ShopReturn
-	19, // 46: nakamise.order.v1.OrderService.GetCart:input_type -> nakamise.order.v1.GetCartRequest
-	21, // 47: nakamise.order.v1.OrderService.SetCartItem:input_type -> nakamise.order.v1.SetCartItemRequest
-	23, // 48: nakamise.order.v1.OrderService.PlaceOrder:input_type -> nakamise.order.v1.PlaceOrderRequest
-	26, // 49: nakamise.order.v1.OrderService.ResumeOrder:input_type -> nakamise.order.v1.ResumeOrderRequest
-	28, // 50: nakamise.order.v1.OrderService.GetOrder:input_type -> nakamise.order.v1.GetOrderRequest
-	30, // 51: nakamise.order.v1.OrderService.ListOrders:input_type -> nakamise.order.v1.ListOrdersRequest
-	32, // 52: nakamise.order.v1.OrderService.CancelSellerOrder:input_type -> nakamise.order.v1.CancelSellerOrderRequest
-	40, // 53: nakamise.order.v1.OrderService.RequestReturn:input_type -> nakamise.order.v1.RequestReturnRequest
-	34, // 54: nakamise.order.v1.OrderService.GetShopOrder:input_type -> nakamise.order.v1.GetShopOrderRequest
-	36, // 55: nakamise.order.v1.OrderService.ListShopOrders:input_type -> nakamise.order.v1.ListShopOrdersRequest
-	38, // 56: nakamise.order.v1.OrderService.CancelShopOrder:input_type -> nakamise.order.v1.CancelShopOrderRequest
-	44, // 57: nakamise.order.v1.OrderService.ListShopReturns:input_type -> nakamise.order.v1.ListShopReturnsRequest
-	46, // 58: nakamise.order.v1.OrderService.ApproveReturn:input_type -> nakamise.order.v1.ApproveReturnRequest
-	48, // 59: nakamise.order.v1.OrderService.RejectReturn:input_type -> nakamise.order.v1.RejectReturnRequest
-	20, // 60: nakamise.order.v1.OrderService.GetCart:output_type -> nakamise.order.v1.GetCartResponse
-	22, // 61: nakamise.order.v1.OrderService.SetCartItem:output_type -> nakamise.order.v1.SetCartItemResponse
-	25, // 62: nakamise.order.v1.OrderService.PlaceOrder:output_type -> nakamise.order.v1.PlaceOrderResponse
-	27, // 63: nakamise.order.v1.OrderService.ResumeOrder:output_type -> nakamise.order.v1.ResumeOrderResponse
-	29, // 64: nakamise.order.v1.OrderService.GetOrder:output_type -> nakamise.order.v1.GetOrderResponse
-	31, // 65: nakamise.order.v1.OrderService.ListOrders:output_type -> nakamise.order.v1.ListOrdersResponse
-	33, // 66: nakamise.order.v1.OrderService.CancelSellerOrder:output_type -> nakamise.order.v1.CancelSellerOrderResponse
-	42, // 67: nakamise.order.v1.OrderService.RequestReturn:output_type -> nakamise.order.v1.RequestReturnResponse
-	35, // 68: nakamise.order.v1.OrderService.GetShopOrder:output_type -> nakamise.order.v1.GetShopOrderResponse
-	37, // 69: nakamise.order.v1.OrderService.ListShopOrders:output_type -> nakamise.order.v1.ListShopOrdersResponse
-	39, // 70: nakamise.order.v1.OrderService.CancelShopOrder:output_type -> nakamise.order.v1.CancelShopOrderResponse
-	45, // 71: nakamise.order.v1.OrderService.ListShopReturns:output_type -> nakamise.order.v1.ListShopReturnsResponse
-	47, // 72: nakamise.order.v1.OrderService.ApproveReturn:output_type -> nakamise.order.v1.ApproveReturnResponse
-	49, // 73: nakamise.order.v1.OrderService.RejectReturn:output_type -> nakamise.order.v1.RejectReturnResponse
-	60, // [60:74] is the sub-list for method output_type
-	46, // [46:60] is the sub-list for method input_type
-	46, // [46:46] is the sub-list for extension type_name
-	46, // [46:46] is the sub-list for extension extendee
-	0,  // [0:46] is the sub-list for field type_name
+	8,  // 1: nakamise.order.v1.CartShop.lines:type_name -> nakamise.order.v1.CartLine
+	9,  // 2: nakamise.order.v1.Cart.shops:type_name -> nakamise.order.v1.CartShop
+	1,  // 3: nakamise.order.v1.Cart.coupon_issue:type_name -> nakamise.order.v1.CouponIssue
+	6,  // 4: nakamise.order.v1.Return.status:type_name -> nakamise.order.v1.ReturnStatus
+	7,  // 5: nakamise.order.v1.Return.reason:type_name -> nakamise.order.v1.ReturnReason
+	12, // 6: nakamise.order.v1.Return.lines:type_name -> nakamise.order.v1.ReturnLine
+	51, // 7: nakamise.order.v1.Return.requested_at:type_name -> google.protobuf.Timestamp
+	51, // 8: nakamise.order.v1.Delivery.shipped_at:type_name -> google.protobuf.Timestamp
+	51, // 9: nakamise.order.v1.Delivery.delivered_at:type_name -> google.protobuf.Timestamp
+	52, // 10: nakamise.order.v1.OrderLine.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
+	52, // 11: nakamise.order.v1.TaxSummary.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
+	4,  // 12: nakamise.order.v1.SellerOrder.status:type_name -> nakamise.order.v1.SellerOrderStatus
+	15, // 13: nakamise.order.v1.SellerOrder.lines:type_name -> nakamise.order.v1.OrderLine
+	16, // 14: nakamise.order.v1.SellerOrder.taxes:type_name -> nakamise.order.v1.TaxSummary
+	5,  // 15: nakamise.order.v1.SellerOrder.canceled_by:type_name -> nakamise.order.v1.CanceledBy
+	14, // 16: nakamise.order.v1.SellerOrder.delivery:type_name -> nakamise.order.v1.Delivery
+	13, // 17: nakamise.order.v1.SellerOrder.returns:type_name -> nakamise.order.v1.Return
+	2,  // 18: nakamise.order.v1.Order.status:type_name -> nakamise.order.v1.OrderStatus
+	3,  // 19: nakamise.order.v1.Order.failure_reason:type_name -> nakamise.order.v1.OrderFailureReason
+	17, // 20: nakamise.order.v1.Order.seller_orders:type_name -> nakamise.order.v1.SellerOrder
+	11, // 21: nakamise.order.v1.Order.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
+	51, // 22: nakamise.order.v1.Order.placed_at:type_name -> google.protobuf.Timestamp
+	17, // 23: nakamise.order.v1.ShopOrder.seller_order:type_name -> nakamise.order.v1.SellerOrder
+	11, // 24: nakamise.order.v1.ShopOrder.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
+	51, // 25: nakamise.order.v1.ShopOrder.placed_at:type_name -> google.protobuf.Timestamp
+	10, // 26: nakamise.order.v1.GetCartResponse.cart:type_name -> nakamise.order.v1.Cart
+	10, // 27: nakamise.order.v1.SetCartItemResponse.cart:type_name -> nakamise.order.v1.Cart
+	25, // 28: nakamise.order.v1.PlaceOrderRequest.lines:type_name -> nakamise.order.v1.PlaceOrderLine
+	11, // 29: nakamise.order.v1.PlaceOrderRequest.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
+	18, // 30: nakamise.order.v1.PlaceOrderResponse.order:type_name -> nakamise.order.v1.Order
+	10, // 31: nakamise.order.v1.PlaceOrderResponse.changed_cart:type_name -> nakamise.order.v1.Cart
+	18, // 32: nakamise.order.v1.ResumeOrderResponse.order:type_name -> nakamise.order.v1.Order
+	18, // 33: nakamise.order.v1.GetOrderResponse.order:type_name -> nakamise.order.v1.Order
+	18, // 34: nakamise.order.v1.ListOrdersResponse.orders:type_name -> nakamise.order.v1.Order
+	18, // 35: nakamise.order.v1.CancelSellerOrderResponse.order:type_name -> nakamise.order.v1.Order
+	19, // 36: nakamise.order.v1.GetShopOrderResponse.order:type_name -> nakamise.order.v1.ShopOrder
+	4,  // 37: nakamise.order.v1.ListShopOrdersRequest.status:type_name -> nakamise.order.v1.SellerOrderStatus
+	19, // 38: nakamise.order.v1.ListShopOrdersResponse.orders:type_name -> nakamise.order.v1.ShopOrder
+	19, // 39: nakamise.order.v1.CancelShopOrderResponse.order:type_name -> nakamise.order.v1.ShopOrder
+	42, // 40: nakamise.order.v1.RequestReturnRequest.lines:type_name -> nakamise.order.v1.RequestReturnLine
+	7,  // 41: nakamise.order.v1.RequestReturnRequest.reason:type_name -> nakamise.order.v1.ReturnReason
+	18, // 42: nakamise.order.v1.RequestReturnResponse.order:type_name -> nakamise.order.v1.Order
+	13, // 43: nakamise.order.v1.ShopReturn.return:type_name -> nakamise.order.v1.Return
+	17, // 44: nakamise.order.v1.ShopReturn.seller_order:type_name -> nakamise.order.v1.SellerOrder
+	6,  // 45: nakamise.order.v1.ListShopReturnsRequest.status:type_name -> nakamise.order.v1.ReturnStatus
+	44, // 46: nakamise.order.v1.ListShopReturnsResponse.returns:type_name -> nakamise.order.v1.ShopReturn
+	20, // 47: nakamise.order.v1.OrderService.GetCart:input_type -> nakamise.order.v1.GetCartRequest
+	22, // 48: nakamise.order.v1.OrderService.SetCartItem:input_type -> nakamise.order.v1.SetCartItemRequest
+	24, // 49: nakamise.order.v1.OrderService.PlaceOrder:input_type -> nakamise.order.v1.PlaceOrderRequest
+	27, // 50: nakamise.order.v1.OrderService.ResumeOrder:input_type -> nakamise.order.v1.ResumeOrderRequest
+	29, // 51: nakamise.order.v1.OrderService.GetOrder:input_type -> nakamise.order.v1.GetOrderRequest
+	31, // 52: nakamise.order.v1.OrderService.ListOrders:input_type -> nakamise.order.v1.ListOrdersRequest
+	33, // 53: nakamise.order.v1.OrderService.CancelSellerOrder:input_type -> nakamise.order.v1.CancelSellerOrderRequest
+	41, // 54: nakamise.order.v1.OrderService.RequestReturn:input_type -> nakamise.order.v1.RequestReturnRequest
+	35, // 55: nakamise.order.v1.OrderService.GetShopOrder:input_type -> nakamise.order.v1.GetShopOrderRequest
+	37, // 56: nakamise.order.v1.OrderService.ListShopOrders:input_type -> nakamise.order.v1.ListShopOrdersRequest
+	39, // 57: nakamise.order.v1.OrderService.CancelShopOrder:input_type -> nakamise.order.v1.CancelShopOrderRequest
+	45, // 58: nakamise.order.v1.OrderService.ListShopReturns:input_type -> nakamise.order.v1.ListShopReturnsRequest
+	47, // 59: nakamise.order.v1.OrderService.ApproveReturn:input_type -> nakamise.order.v1.ApproveReturnRequest
+	49, // 60: nakamise.order.v1.OrderService.RejectReturn:input_type -> nakamise.order.v1.RejectReturnRequest
+	21, // 61: nakamise.order.v1.OrderService.GetCart:output_type -> nakamise.order.v1.GetCartResponse
+	23, // 62: nakamise.order.v1.OrderService.SetCartItem:output_type -> nakamise.order.v1.SetCartItemResponse
+	26, // 63: nakamise.order.v1.OrderService.PlaceOrder:output_type -> nakamise.order.v1.PlaceOrderResponse
+	28, // 64: nakamise.order.v1.OrderService.ResumeOrder:output_type -> nakamise.order.v1.ResumeOrderResponse
+	30, // 65: nakamise.order.v1.OrderService.GetOrder:output_type -> nakamise.order.v1.GetOrderResponse
+	32, // 66: nakamise.order.v1.OrderService.ListOrders:output_type -> nakamise.order.v1.ListOrdersResponse
+	34, // 67: nakamise.order.v1.OrderService.CancelSellerOrder:output_type -> nakamise.order.v1.CancelSellerOrderResponse
+	43, // 68: nakamise.order.v1.OrderService.RequestReturn:output_type -> nakamise.order.v1.RequestReturnResponse
+	36, // 69: nakamise.order.v1.OrderService.GetShopOrder:output_type -> nakamise.order.v1.GetShopOrderResponse
+	38, // 70: nakamise.order.v1.OrderService.ListShopOrders:output_type -> nakamise.order.v1.ListShopOrdersResponse
+	40, // 71: nakamise.order.v1.OrderService.CancelShopOrder:output_type -> nakamise.order.v1.CancelShopOrderResponse
+	46, // 72: nakamise.order.v1.OrderService.ListShopReturns:output_type -> nakamise.order.v1.ListShopReturnsResponse
+	48, // 73: nakamise.order.v1.OrderService.ApproveReturn:output_type -> nakamise.order.v1.ApproveReturnResponse
+	50, // 74: nakamise.order.v1.OrderService.RejectReturn:output_type -> nakamise.order.v1.RejectReturnResponse
+	61, // [61:75] is the sub-list for method output_type
+	47, // [47:61] is the sub-list for method input_type
+	47, // [47:47] is the sub-list for extension type_name
+	47, // [47:47] is the sub-list for extension extendee
+	0,  // [0:47] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_order_v1_order_service_proto_init() }
@@ -3618,7 +3879,7 @@ func file_nakamise_order_v1_order_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_order_v1_order_service_proto_rawDesc), len(file_nakamise_order_v1_order_service_proto_rawDesc)),
-			NumEnums:      7,
+			NumEnums:      8,
 			NumMessages:   43,
 			NumExtensions: 0,
 			NumServices:   1,

@@ -51,6 +51,8 @@ export declare type OrderConfirmed = Message<"nakamise.order.v1.OrderConfirmed">
   sellerOrders: SellerOrder[];
 
   /**
+   * カードで支払った額。
+   *
    * @generated from field: int64 total_yen = 7;
    */
   totalYen: bigint;
@@ -90,6 +92,8 @@ export declare type SellerOrderCanceled = Message<"nakamise.order.v1.SellerOrder
   reservationId: string;
 
   /**
+   * カードに返す額。0 のこともある。
+   *
    * @generated from field: int64 refund_yen = 5;
    */
   refundYen: bigint;
@@ -98,6 +102,20 @@ export declare type SellerOrderCanceled = Message<"nakamise.order.v1.SellerOrder
    * @generated from field: nakamise.order.v1.CanceledBy canceled_by = 6;
    */
   canceledBy: CanceledBy;
+
+  /**
+   * お客さまに戻すポイント。
+   *
+   * @generated from field: int64 points = 7;
+   */
+  points: bigint;
+
+  /**
+   * モールが負担していたクーポンの値引き。
+   *
+   * @generated from field: int64 mall_discount_yen = 8;
+   */
+  mallDiscountYen: bigint;
 };
 
 /**
@@ -220,18 +238,33 @@ export declare type ReturnCompleted = Message<"nakamise.order.v1.ReturnCompleted
   paymentId: string;
 
   /**
-   * 返品を受け入れなかったときは 0。
+   * カードに返す額。0 のこともある。
    *
    * @generated from field: int64 refund_yen = 5;
    */
   refundYen: bigint;
 
   /**
-   * refund_yen の、税率ごとの内訳。
+   * 返品した商品の額の、税率ごとの内訳。商品の額は、refund_yen、points、mall_discount_yen の合計。
+   * 返品を受け入れなかったときは空。
    *
    * @generated from field: repeated nakamise.order.v1.TaxSummary taxes = 6;
    */
   taxes: TaxSummary[];
+
+  /**
+   * お客さまに戻すポイント。
+   *
+   * @generated from field: int64 points = 7;
+   */
+  points: bigint;
+
+  /**
+   * 返品した商品について、モールが負担していたクーポンの値引き。お客さまには返さない。
+   *
+   * @generated from field: int64 mall_discount_yen = 8;
+   */
+  mallDiscountYen: bigint;
 };
 
 /**

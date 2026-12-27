@@ -168,6 +168,27 @@ export declare type Invoice = Message<"nakamise.accounting.v1.Invoice"> & {
    * @generated from field: repeated nakamise.accounting.v1.CreditNote credits = 13;
    */
   credits: CreditNote[];
+
+  /**
+   * 店舗のクーポンの値引き。total_yen は引いた後の額。
+   *
+   * @generated from field: int64 discount_yen = 14;
+   */
+  discountYen: bigint;
+
+  /**
+   * total_yen のうち、モールのクーポンで支払った額。
+   *
+   * @generated from field: int64 mall_discount_yen = 15;
+   */
+  mallDiscountYen: bigint;
+
+  /**
+   * total_yen のうち、ポイントで支払った額。
+   *
+   * @generated from field: int64 points = 16;
+   */
+  points: bigint;
 };
 
 /**
@@ -323,6 +344,11 @@ export declare type GetBalancesResponse = Message<"nakamise.accounting.v1.GetBal
    * @generated from field: int64 consumption_tax_yen = 4;
    */
   consumptionTaxYen: bigint;
+
+  /**
+   * @generated from field: int64 promotion_expense_yen = 6;
+   */
+  promotionExpenseYen: bigint;
 
   /**
    * 店舗ごとの預り金。0 の店舗は含めない。
@@ -500,6 +526,13 @@ export enum Account {
    * @generated from enum value: ACCOUNT_CONSUMPTION_TAX = 4;
    */
   CONSUMPTION_TAX = 4,
+
+  /**
+   * モールが負担した、クーポンの値引きとポイントの費用。
+   *
+   * @generated from enum value: ACCOUNT_PROMOTION_EXPENSE = 5;
+   */
+  PROMOTION_EXPENSE = 5,
 }
 
 /**
@@ -535,6 +568,20 @@ export enum JournalKind {
    * @generated from enum value: JOURNAL_KIND_PAYOUT = 4;
    */
   PAYOUT = 4,
+
+  /**
+   * モールが負担するクーポンとポイント。
+   *
+   * @generated from enum value: JOURNAL_KIND_PROMOTION = 5;
+   */
+  PROMOTION = 5,
+
+  /**
+   * 取消と返品で、モールの負担がなくなった分。
+   *
+   * @generated from enum value: JOURNAL_KIND_PROMOTION_REVERSAL = 6;
+   */
+  PROMOTION_REVERSAL = 6,
 }
 
 /**
