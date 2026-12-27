@@ -1,0 +1,157 @@
+syntax = "proto3";
+
+package nakamise.settlement.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 出店者への支払額を計算する。配達が済み、返品を受け付ける期間が過ぎた店舗別注文を、店舗ごとに毎月締める。
+// 支払額 = 売上（送料込み） - 返金 - 販売手数料 + 前回からの繰り越し。送金は payment が行う。
+service SettlementService {
+  // 次の3つは、店舗と運営スタッフが使う。
+  rpc GetBalance(GetBalanceRequest) returns (GetBalanceResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 新しい順に返す。
+  rpc ListSettlements(ListSettlementsRequest) returns (ListSettlementsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc GetSettlement(GetSettlementRequest) returns (GetSettlementResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // 以下は、運営の役割 accountant か admin が使う。
+  // 毎月の締めを待たずに、いま対象になっている分を締める。対象がなければ何もしない。
+  rpc CloseSettlements(CloseSettlementsRequest) returns (CloseSettlementsResponse);
+  // 支払額を認めて、送金を始める。すでに認めていれば何もしない。
+  rpc ApproveSettlement(ApproveSettlementRequest) returns (ApproveSettlementResponse);
+  // 断られた送金を、もう一度行う。
+  rpc RetryPayout(RetryPayoutRequest) returns (RetryPayoutResponse);
+}
+
+enum SettlementStatus {
+  SETTLEMENT_STATUS_UNSPECIFIED = 0;
+  // 締めた。運営が支払いを認めるのを待っている。
+  SETTLEMENT_STATUS_CLOSED = 1;
+  // 送金を進めている。
+  SETTLEMENT_STATUS_PAYING = 2;
+  SETTLEMENT_STATUS_PAID = 3;
+  // 送金を断られた。運営の対応が要る。
+  SETTLEMENT_STATUS_FAILED = 4;
+  // 支払う額がなく、残りを次回に繰り越した。
+  SETTLEMENT_STATUS_CARRIED_OVER = 5;
+}
+
+enum SettlementLineKind {
+  SETTLEMENT_LINE_KIND_UNSPECIFIED = 0;
+  SETTLEMENT_LINE_KIND_SALE = 1;
+  // 返品による返金。
+  SETTLEMENT_LINE_KIND_REFUND = 2;
+}
+
+message SettlementLine {
+  SettlementLineKind kind = 1;
+  string seller_order_id = 2;
+  string order_number = 3;
+  // 税込みの額。送料を含む。返金では負の数。
+  int64 amount_yen = 4;
+  // 税込みの販売手数料。返金では負の数で、もらいすぎた分を戻す。
+  int64 commission_yen = 5;
+  // 計算に使った手数料率。注文したときのもの。1万分の1単位。
+  int32 commission_rate_bps = 6;
+  // 注文の成立か、返金の決定の時刻。
+  google.protobuf.Timestamp occurred_at = 7;
+}
+
+message Settlement {
+  string id = 1;
+  string shop_id = 2;
+  SettlementStatus status = 3;
+  // この時刻までに対象になった分を締めた。
+  google.protobuf.Timestamp cutoff_at = 4;
+  int64 sales_yen = 5;
+  // 正の数。
+  int64 refund_yen = 6;
+  // 税込み。戻した分のほうが多いと、負の数になる。
+  int64 commission_yen = 7;
+  // commission_yen に含まれる消費税。1回の締めで1回だけ切り捨てる。
+  int64 commission_tax_yen = 8;
+  // 前回からの繰り越し。0 か負の数。
+  int64 carried_in_yen = 9;
+  // 支払う額。
+  int64 payout_yen = 10;
+  // 次回への繰り越し。0 か負の数。
+  int64 carried_out_yen = 11;
+  google.protobuf.Timestamp paid_at = 12;
+}
+
+// 手数料の請求書を出す、モールの運営者。
+message Operator {
+  string name = 1;
+  // 適格請求書発行事業者の登録番号。未登録なら空。
+  string registration_number = 2;
+}
+
+message GetBalanceRequest {
+  string shop_id = 1;
+}
+
+message GetBalanceResponse {
+  // 配達か、返品を受け付ける期間の終わりを待っている額。手数料を引いた後。
+  int64 waiting_yen = 1;
+  // 次に締めると対象になる額。手数料、返金、繰り越しを引いた後で、負の数にもなる。
+  int64 ready_yen = 2;
+  // 締めたが、まだ支払っていない額。
+  int64 unpaid_yen = 3;
+}
+
+message ListSettlementsRequest {
+  // 空なら、すべての店舗。運営スタッフだけが空にできる。
+  string shop_id = 1;
+  // UNSPECIFIED ならすべて。
+  SettlementStatus status = 2;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message ListSettlementsResponse {
+  repeated Settlement settlements = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+message GetSettlementRequest {
+  string shop_id = 1;
+  string settlement_id = 2;
+}
+
+message GetSettlementResponse {
+  Settlement settlement = 1;
+  repeated SettlementLine lines = 2;
+  Operator operator = 3;
+}
+
+message CloseSettlementsRequest {}
+
+message CloseSettlementsResponse {
+  // 締めた店舗の数。
+  int32 closed = 1;
+}
+
+message ApproveSettlementRequest {
+  string shop_id = 1;
+  string settlement_id = 2;
+}
+
+message ApproveSettlementResponse {
+  Settlement settlement = 1;
+}
+
+message RetryPayoutRequest {
+  string shop_id = 1;
+  string settlement_id = 2;
+}
+
+message RetryPayoutResponse {
+  Settlement settlement = 1;
+}

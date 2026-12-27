@@ -312,6 +312,89 @@ export declare type GetPaymentResponse = Message<"nakamise.payment.v1.GetPayment
 export declare const GetPaymentResponseSchema: GenMessage<GetPaymentResponse>;
 
 /**
+ * 動いたお金の1件。
+ *
+ * @generated from message nakamise.payment.v1.Movement
+ */
+export declare type Movement = Message<"nakamise.payment.v1.Movement"> & {
+  /**
+   * @generated from field: nakamise.payment.v1.MovementKind kind = 1;
+   */
+  kind: MovementKind;
+
+  /**
+   * 決済、返金、送金のID。
+   *
+   * @generated from field: string id = 2;
+   */
+  id: string;
+
+  /**
+   * こちらの記録の額。記録がなければ 0。
+   *
+   * @generated from field: int64 recorded_yen = 3;
+   */
+  recordedYen: bigint;
+
+  /**
+   * 決済代行会社の記録の額。記録がなければ 0。
+   *
+   * @generated from field: int64 provider_yen = 4;
+   */
+  providerYen: bigint;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp occurred_at = 5;
+   */
+  occurredAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message nakamise.payment.v1.Movement.
+ * Use `create(MovementSchema)` to create a new message.
+ */
+export declare const MovementSchema: GenMessage<Movement>;
+
+/**
+ * @generated from message nakamise.payment.v1.ListMovementsRequest
+ */
+export declare type ListMovementsRequest = Message<"nakamise.payment.v1.ListMovementsRequest"> & {
+  /**
+   * from 以上、to 未満。期間は31日まで。
+   *
+   * @generated from field: google.protobuf.Timestamp from = 1;
+   */
+  from?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp to = 2;
+   */
+  to?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message nakamise.payment.v1.ListMovementsRequest.
+ * Use `create(ListMovementsRequestSchema)` to create a new message.
+ */
+export declare const ListMovementsRequestSchema: GenMessage<ListMovementsRequest>;
+
+/**
+ * @generated from message nakamise.payment.v1.ListMovementsResponse
+ */
+export declare type ListMovementsResponse = Message<"nakamise.payment.v1.ListMovementsResponse"> & {
+  /**
+   * @generated from field: repeated nakamise.payment.v1.Movement movements = 1;
+   */
+  movements: Movement[];
+};
+
+/**
+ * Describes the message nakamise.payment.v1.ListMovementsResponse.
+ * Use `create(ListMovementsResponseSchema)` to create a new message.
+ */
+export declare const ListMovementsResponseSchema: GenMessage<ListMovementsResponse>;
+
+/**
  * @generated from enum nakamise.payment.v1.PaymentStatus
  */
 export enum PaymentStatus {
@@ -433,8 +516,43 @@ export enum RefundStatus {
 export declare const RefundStatusSchema: GenEnum<RefundStatus>;
 
 /**
+ * @generated from enum nakamise.payment.v1.MovementKind
+ */
+export enum MovementKind {
+  /**
+   * @generated from enum value: MOVEMENT_KIND_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * 売上の確定。
+   *
+   * @generated from enum value: MOVEMENT_KIND_CHARGE = 1;
+   */
+  CHARGE = 1,
+
+  /**
+   * @generated from enum value: MOVEMENT_KIND_REFUND = 2;
+   */
+  REFUND = 2,
+
+  /**
+   * 出店者への送金。
+   *
+   * @generated from enum value: MOVEMENT_KIND_PAYOUT = 3;
+   */
+  PAYOUT = 3,
+}
+
+/**
+ * Describes the enum nakamise.payment.v1.MovementKind.
+ */
+export declare const MovementKindSchema: GenEnum<MovementKind>;
+
+/**
  * 決済代行会社とのやり取りを扱う。カード番号は受け取らず、代行会社の画面部品が発行したトークンだけを使う。
  * 他のサービスだけが使える。GetPayment は運営スタッフも使える。
+ * 出店者への送金は、settlement の PayoutRequested を受けて行う。
  *
  * @generated from service nakamise.payment.v1.PaymentService
  */
@@ -487,6 +605,16 @@ export declare const PaymentService: GenService<{
     methodKind: "unary";
     input: typeof GetPaymentRequestSchema;
     output: typeof GetPaymentResponseSchema;
+  },
+  /**
+   * 期間の中で動いたお金を、決済代行会社の記録と突き合わせて返す。
+   *
+   * @generated from rpc nakamise.payment.v1.PaymentService.ListMovements
+   */
+  listMovements: {
+    methodKind: "unary";
+    input: typeof ListMovementsRequestSchema;
+    output: typeof ListMovementsResponseSchema;
   },
 }>;
 

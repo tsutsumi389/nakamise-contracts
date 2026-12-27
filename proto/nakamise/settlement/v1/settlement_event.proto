@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package nakamise.settlement.v1;
+
+// どのイベントも、店舗のIDは封筒の shop_id に入る。金額の意味は Settlement と同じ。
+
+// 店舗の売上を締めたときに出る。accounting は、手数料を収入に記録する。
+message SettlementClosed {
+  string settlement_id = 1;
+  int64 sales_yen = 2;
+  int64 refund_yen = 3;
+  int64 commission_yen = 4;
+  int64 commission_tax_yen = 5;
+  int64 carried_in_yen = 6;
+  int64 payout_yen = 7;
+  int64 carried_out_yen = 8;
+}
+
+// 運営が支払いを認めたか、やり直しを頼んだときに出る。payment は amount_yen を店舗へ送金する。
+message PayoutRequested {
+  string settlement_id = 1;
+  // 1から始まる。同じ番号では1回だけ送金する。
+  int32 attempt = 2;
+  int64 amount_yen = 3;
+}

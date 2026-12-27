@@ -36,6 +36,8 @@ service SellerService {
   }
   rpc ApproveShop(ApproveShopRequest) returns (ApproveShopResponse);
   rpc RejectShop(RejectShopRequest) returns (RejectShopResponse);
+  // 販売手数料率を変える。これから成立する注文に使い、成立した注文には影響しない。
+  rpc SetCommissionRate(SetCommissionRateRequest) returns (SetCommissionRateResponse);
 }
 
 enum ShopStatus {
@@ -195,5 +197,15 @@ message RejectShopRequest {
 }
 
 message RejectShopResponse {
+  Shop shop = 1;
+}
+
+message SetCommissionRateRequest {
+  string shop_id = 1;
+  // 1万分の1単位。1000 は 10%。
+  int32 commission_rate_bps = 2;
+}
+
+message SetCommissionRateResponse {
   Shop shop = 1;
 }

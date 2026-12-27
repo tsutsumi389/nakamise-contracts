@@ -48,6 +48,9 @@ const (
 	// PaymentServiceGetPaymentProcedure is the fully-qualified name of the PaymentService's GetPayment
 	// RPC.
 	PaymentServiceGetPaymentProcedure = "/nakamise.payment.v1.PaymentService/GetPayment"
+	// PaymentServiceListMovementsProcedure is the fully-qualified name of the PaymentService's
+	// ListMovements RPC.
+	PaymentServiceListMovementsProcedure = "/nakamise.payment.v1.PaymentService/ListMovements"
 )
 
 // PaymentServiceClient is a client for the nakamise.payment.v1.PaymentService service.
@@ -62,6 +65,8 @@ type PaymentServiceClient interface {
 	// 売上を確定する前の決済を取り消す。確定した後は返金を使う。
 	CancelPayment(context.Context, *connect.Request[v1.CancelPaymentRequest]) (*connect.Response[v1.CancelPaymentResponse], error)
 	GetPayment(context.Context, *connect.Request[v1.GetPaymentRequest]) (*connect.Response[v1.GetPaymentResponse], error)
+	// 期間の中で動いたお金を、決済代行会社の記録と突き合わせて返す。
+	ListMovements(context.Context, *connect.Request[v1.ListMovementsRequest]) (*connect.Response[v1.ListMovementsResponse], error)
 }
 
 // NewPaymentServiceClient constructs a client for the nakamise.payment.v1.PaymentService service.
@@ -106,6 +111,13 @@ func NewPaymentServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 			connect.WithClientOptions(opts...),
 		),
+		listMovements: connect.NewClient[v1.ListMovementsRequest, v1.ListMovementsResponse](
+			httpClient,
+			baseURL+PaymentServiceListMovementsProcedure,
+			connect.WithSchema(paymentServiceMethods.ByName("ListMovements")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -116,6 +128,7 @@ type paymentServiceClient struct {
 	capturePayment   *connect.Client[v1.CapturePaymentRequest, v1.CapturePaymentResponse]
 	cancelPayment    *connect.Client[v1.CancelPaymentRequest, v1.CancelPaymentResponse]
 	getPayment       *connect.Client[v1.GetPaymentRequest, v1.GetPaymentResponse]
+	listMovements    *connect.Client[v1.ListMovementsRequest, v1.ListMovementsResponse]
 }
 
 // AuthorizePayment calls nakamise.payment.v1.PaymentService.AuthorizePayment.
@@ -143,6 +156,11 @@ func (c *paymentServiceClient) GetPayment(ctx context.Context, req *connect.Requ
 	return c.getPayment.CallUnary(ctx, req)
 }
 
+// ListMovements calls nakamise.payment.v1.PaymentService.ListMovements.
+func (c *paymentServiceClient) ListMovements(ctx context.Context, req *connect.Request[v1.ListMovementsRequest]) (*connect.Response[v1.ListMovementsResponse], error) {
+	return c.listMovements.CallUnary(ctx, req)
+}
+
 // PaymentServiceHandler is an implementation of the nakamise.payment.v1.PaymentService service.
 type PaymentServiceHandler interface {
 	// 与信を取る。売上はまだ確定しない。
@@ -155,6 +173,8 @@ type PaymentServiceHandler interface {
 	// 売上を確定する前の決済を取り消す。確定した後は返金を使う。
 	CancelPayment(context.Context, *connect.Request[v1.CancelPaymentRequest]) (*connect.Response[v1.CancelPaymentResponse], error)
 	GetPayment(context.Context, *connect.Request[v1.GetPaymentRequest]) (*connect.Response[v1.GetPaymentResponse], error)
+	// 期間の中で動いたお金を、決済代行会社の記録と突き合わせて返す。
+	ListMovements(context.Context, *connect.Request[v1.ListMovementsRequest]) (*connect.Response[v1.ListMovementsResponse], error)
 }
 
 // NewPaymentServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -195,6 +215,13 @@ func NewPaymentServiceHandler(svc PaymentServiceHandler, opts ...connect.Handler
 		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 		connect.WithHandlerOptions(opts...),
 	)
+	paymentServiceListMovementsHandler := connect.NewUnaryHandler(
+		PaymentServiceListMovementsProcedure,
+		svc.ListMovements,
+		connect.WithSchema(paymentServiceMethods.ByName("ListMovements")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/nakamise.payment.v1.PaymentService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case PaymentServiceAuthorizePaymentProcedure:
@@ -207,6 +234,8 @@ func NewPaymentServiceHandler(svc PaymentServiceHandler, opts ...connect.Handler
 			paymentServiceCancelPaymentHandler.ServeHTTP(w, r)
 		case PaymentServiceGetPaymentProcedure:
 			paymentServiceGetPaymentHandler.ServeHTTP(w, r)
+		case PaymentServiceListMovementsProcedure:
+			paymentServiceListMovementsHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -234,4 +263,8 @@ func (UnimplementedPaymentServiceHandler) CancelPayment(context.Context, *connec
 
 func (UnimplementedPaymentServiceHandler) GetPayment(context.Context, *connect.Request[v1.GetPaymentRequest]) (*connect.Response[v1.GetPaymentResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.payment.v1.PaymentService.GetPayment is not implemented"))
+}
+
+func (UnimplementedPaymentServiceHandler) ListMovements(context.Context, *connect.Request[v1.ListMovementsRequest]) (*connect.Response[v1.ListMovementsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.payment.v1.PaymentService.ListMovements is not implemented"))
 }

@@ -603,6 +603,45 @@ export declare type RejectShopResponse = Message<"nakamise.seller.v1.RejectShopR
 export declare const RejectShopResponseSchema: GenMessage<RejectShopResponse>;
 
 /**
+ * @generated from message nakamise.seller.v1.SetCommissionRateRequest
+ */
+export declare type SetCommissionRateRequest = Message<"nakamise.seller.v1.SetCommissionRateRequest"> & {
+  /**
+   * @generated from field: string shop_id = 1;
+   */
+  shopId: string;
+
+  /**
+   * 1万分の1単位。1000 は 10%。
+   *
+   * @generated from field: int32 commission_rate_bps = 2;
+   */
+  commissionRateBps: number;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.SetCommissionRateRequest.
+ * Use `create(SetCommissionRateRequestSchema)` to create a new message.
+ */
+export declare const SetCommissionRateRequestSchema: GenMessage<SetCommissionRateRequest>;
+
+/**
+ * @generated from message nakamise.seller.v1.SetCommissionRateResponse
+ */
+export declare type SetCommissionRateResponse = Message<"nakamise.seller.v1.SetCommissionRateResponse"> & {
+  /**
+   * @generated from field: nakamise.seller.v1.Shop shop = 1;
+   */
+  shop?: Shop | undefined;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.SetCommissionRateResponse.
+ * Use `create(SetCommissionRateResponseSchema)` to create a new message.
+ */
+export declare const SetCommissionRateResponseSchema: GenMessage<SetCommissionRateResponse>;
+
+/**
  * @generated from enum nakamise.seller.v1.ShopStatus
  */
 export enum ShopStatus {
@@ -771,6 +810,16 @@ export declare const SellerService: GenService<{
     methodKind: "unary";
     input: typeof RejectShopRequestSchema;
     output: typeof RejectShopResponseSchema;
+  },
+  /**
+   * 販売手数料率を変える。これから成立する注文に使い、成立した注文には影響しない。
+   *
+   * @generated from rpc nakamise.seller.v1.SellerService.SetCommissionRate
+   */
+  setCommissionRate: {
+    methodKind: "unary";
+    input: typeof SetCommissionRateRequestSchema;
+    output: typeof SetCommissionRateResponseSchema;
   },
 }>;
 

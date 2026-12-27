@@ -1,0 +1,181 @@
+syntax = "proto3";
+
+package nakamise.accounting.v1;
+
+import "google/protobuf/timestamp.proto";
+import "nakamise/order/v1/order_service.proto";
+
+// モールの会計の記録と、お客さまへの請求書を扱う。
+service AccountingService {
+  // 店舗別注文の請求書を返す。発送すると発行され、それまでは NOT_FOUND になる。
+  // 注文した本人、その店舗、運営スタッフが使う。
+  rpc GetInvoice(GetInvoiceRequest) returns (GetInvoiceResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // 以下は、運営の役割 accountant か admin が使う。
+  // いまの残高を、勘定科目ごとに返す。
+  rpc GetBalances(GetBalancesRequest) returns (GetBalancesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 1か月分の仕訳を新しい順に返す。
+  rpc ListJournal(ListJournalRequest) returns (ListJournalResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 1か月分の仕訳を、会計ソフトに取り込める CSV にする。
+  rpc ExportJournal(ExportJournalRequest) returns (ExportJournalResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 決済代行会社、payment、会計の記録を突き合わせて見つかった、直近7日の違いを返す。
+  rpc ListDiscrepancies(ListDiscrepanciesRequest) returns (ListDiscrepanciesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+// 勘定科目。
+enum Account {
+  ACCOUNT_UNSPECIFIED = 0;
+  // 決済代行会社が持っている、モールへの未収のお金。
+  ACCOUNT_PROVIDER_RECEIVABLE = 1;
+  // 出店者に渡すために預かっているお金。店舗ごとに持つ。
+  ACCOUNT_SHOP_DEPOSIT = 2;
+  // 販売手数料の収入。税抜き。
+  ACCOUNT_COMMISSION_REVENUE = 3;
+  // 販売手数料に含まれる、預かった消費税。
+  ACCOUNT_CONSUMPTION_TAX = 4;
+}
+
+enum JournalKind {
+  JOURNAL_KIND_UNSPECIFIED = 0;
+  JOURNAL_KIND_SALE = 1;
+  JOURNAL_KIND_REFUND = 2;
+  JOURNAL_KIND_COMMISSION = 3;
+  JOURNAL_KIND_PAYOUT = 4;
+}
+
+// 仕訳の1行。借方と貸方に同じ額を入れる。
+message JournalEntry {
+  string id = 1;
+  JournalKind kind = 2;
+  Account debit = 3;
+  Account credit = 4;
+  // 1 以上。
+  int64 amount_yen = 5;
+  string shop_id = 6;
+  // もとになった取引のID。売上では店舗別注文、返金では返金、手数料では締め、支払いでは送金のID。
+  string reference = 7;
+  google.protobuf.Timestamp occurred_at = 8;
+}
+
+message ShopDeposit {
+  string shop_id = 1;
+  // 負の数なら、預かった額より多く支払っている。
+  int64 deposit_yen = 2;
+}
+
+message Invoice {
+  string number = 1;
+  string seller_order_id = 2;
+  string order_number = 3;
+  // 発行したときの、販売業者の情報の写し。
+  string shop_name = 4;
+  string legal_name = 5;
+  string address = 6;
+  // 適格請求書発行事業者の登録番号。未登録なら空で、適格請求書にはならない。
+  string registration_number = 7;
+  repeated nakamise.order.v1.OrderLine lines = 8;
+  int64 shipping_fee_yen = 9;
+  int64 total_yen = 10;
+  repeated nakamise.order.v1.TaxSummary taxes = 11;
+  // 発送した時刻。取引の日になる。
+  google.protobuf.Timestamp issued_at = 12;
+  // 返品による返金。古い順。
+  repeated CreditNote credits = 13;
+}
+
+// 返品で返した額の明細。
+message CreditNote {
+  string number = 1;
+  string return_id = 2;
+  int64 amount_yen = 3;
+  repeated nakamise.order.v1.TaxSummary taxes = 4;
+  google.protobuf.Timestamp issued_at = 5;
+}
+
+enum DiscrepancyKind {
+  DISCREPANCY_KIND_UNSPECIFIED = 0;
+  // 決済代行会社に、こちらの記録に合う取引がない。
+  DISCREPANCY_KIND_MISSING_AT_PROVIDER = 1;
+  // 決済代行会社にある取引が、こちらの記録にない。
+  DISCREPANCY_KIND_UNKNOWN_AT_PROVIDER = 2;
+  // 決済代行会社と、こちらの記録の額が違う。
+  DISCREPANCY_KIND_PROVIDER_AMOUNT = 3;
+  // 会計の記録がない。
+  DISCREPANCY_KIND_NOT_IN_JOURNAL = 4;
+  // 会計の記録と額が違う。
+  DISCREPANCY_KIND_JOURNAL_AMOUNT = 5;
+  // 会計の記録にあるのに、payment の記録にない。
+  DISCREPANCY_KIND_ONLY_IN_JOURNAL = 6;
+}
+
+message Discrepancy {
+  DiscrepancyKind kind = 1;
+  // 決済、返金、送金のID。
+  string reference = 2;
+  // payment の記録の額。記録がなければ 0。
+  int64 recorded_yen = 3;
+  // 突き合わせた相手の額。記録がなければ 0。
+  int64 other_yen = 4;
+  google.protobuf.Timestamp occurred_at = 5;
+}
+
+message GetInvoiceRequest {
+  string seller_order_id = 1;
+}
+
+message GetInvoiceResponse {
+  Invoice invoice = 1;
+}
+
+message GetBalancesRequest {}
+
+message GetBalancesResponse {
+  int64 provider_receivable_yen = 1;
+  int64 shop_deposit_yen = 2;
+  int64 commission_revenue_yen = 3;
+  int64 consumption_tax_yen = 4;
+  // 店舗ごとの預り金。0 の店舗は含めない。
+  repeated ShopDeposit shops = 5;
+}
+
+message ListJournalRequest {
+  // 日本時間の月。例: 2026-12
+  string month = 1;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListJournalResponse {
+  repeated JournalEntry entries = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+message ExportJournalRequest {
+  // 日本時間の月。例: 2026-12
+  string month = 1;
+}
+
+message ExportJournalResponse {
+  // 1行目は見出し。文字コードは UTF-8。
+  string csv = 1;
+}
+
+message ListDiscrepanciesRequest {}
+
+message ListDiscrepanciesResponse {
+  repeated Discrepancy discrepancies = 1;
+  // 最後に突き合わせた時刻。まだなら空。
+  google.protobuf.Timestamp checked_at = 2;
+}

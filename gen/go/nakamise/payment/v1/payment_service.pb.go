@@ -195,6 +195,60 @@ func (RefundStatus) EnumDescriptor() ([]byte, []int) {
 	return file_nakamise_payment_v1_payment_service_proto_rawDescGZIP(), []int{2}
 }
 
+type MovementKind int32
+
+const (
+	MovementKind_MOVEMENT_KIND_UNSPECIFIED MovementKind = 0
+	// 売上の確定。
+	MovementKind_MOVEMENT_KIND_CHARGE MovementKind = 1
+	MovementKind_MOVEMENT_KIND_REFUND MovementKind = 2
+	// 出店者への送金。
+	MovementKind_MOVEMENT_KIND_PAYOUT MovementKind = 3
+)
+
+// Enum value maps for MovementKind.
+var (
+	MovementKind_name = map[int32]string{
+		0: "MOVEMENT_KIND_UNSPECIFIED",
+		1: "MOVEMENT_KIND_CHARGE",
+		2: "MOVEMENT_KIND_REFUND",
+		3: "MOVEMENT_KIND_PAYOUT",
+	}
+	MovementKind_value = map[string]int32{
+		"MOVEMENT_KIND_UNSPECIFIED": 0,
+		"MOVEMENT_KIND_CHARGE":      1,
+		"MOVEMENT_KIND_REFUND":      2,
+		"MOVEMENT_KIND_PAYOUT":      3,
+	}
+)
+
+func (x MovementKind) Enum() *MovementKind {
+	p := new(MovementKind)
+	*p = x
+	return p
+}
+
+func (x MovementKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MovementKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_nakamise_payment_v1_payment_service_proto_enumTypes[3].Descriptor()
+}
+
+func (MovementKind) Type() protoreflect.EnumType {
+	return &file_nakamise_payment_v1_payment_service_proto_enumTypes[3]
+}
+
+func (x MovementKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MovementKind.Descriptor instead.
+func (MovementKind) EnumDescriptor() ([]byte, []int) {
+	return file_nakamise_payment_v1_payment_service_proto_rawDescGZIP(), []int{3}
+}
+
 type Refund struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Id     string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -876,6 +930,183 @@ func (x *GetPaymentResponse) GetPayment() *Payment {
 	return nil
 }
 
+// 動いたお金の1件。
+type Movement struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Kind  MovementKind           `protobuf:"varint,1,opt,name=kind,proto3,enum=nakamise.payment.v1.MovementKind" json:"kind,omitempty"`
+	// 決済、返金、送金のID。
+	Id string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	// こちらの記録の額。記録がなければ 0。
+	RecordedYen int64 `protobuf:"varint,3,opt,name=recorded_yen,json=recordedYen,proto3" json:"recorded_yen,omitempty"`
+	// 決済代行会社の記録の額。記録がなければ 0。
+	ProviderYen   int64                  `protobuf:"varint,4,opt,name=provider_yen,json=providerYen,proto3" json:"provider_yen,omitempty"`
+	OccurredAt    *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=occurred_at,json=occurredAt,proto3" json:"occurred_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Movement) Reset() {
+	*x = Movement{}
+	mi := &file_nakamise_payment_v1_payment_service_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Movement) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Movement) ProtoMessage() {}
+
+func (x *Movement) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_payment_v1_payment_service_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Movement.ProtoReflect.Descriptor instead.
+func (*Movement) Descriptor() ([]byte, []int) {
+	return file_nakamise_payment_v1_payment_service_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *Movement) GetKind() MovementKind {
+	if x != nil {
+		return x.Kind
+	}
+	return MovementKind_MOVEMENT_KIND_UNSPECIFIED
+}
+
+func (x *Movement) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Movement) GetRecordedYen() int64 {
+	if x != nil {
+		return x.RecordedYen
+	}
+	return 0
+}
+
+func (x *Movement) GetProviderYen() int64 {
+	if x != nil {
+		return x.ProviderYen
+	}
+	return 0
+}
+
+func (x *Movement) GetOccurredAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.OccurredAt
+	}
+	return nil
+}
+
+type ListMovementsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// from 以上、to 未満。期間は31日まで。
+	From          *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=from,proto3" json:"from,omitempty"`
+	To            *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=to,proto3" json:"to,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListMovementsRequest) Reset() {
+	*x = ListMovementsRequest{}
+	mi := &file_nakamise_payment_v1_payment_service_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListMovementsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListMovementsRequest) ProtoMessage() {}
+
+func (x *ListMovementsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_payment_v1_payment_service_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListMovementsRequest.ProtoReflect.Descriptor instead.
+func (*ListMovementsRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_payment_v1_payment_service_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListMovementsRequest) GetFrom() *timestamppb.Timestamp {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+func (x *ListMovementsRequest) GetTo() *timestamppb.Timestamp {
+	if x != nil {
+		return x.To
+	}
+	return nil
+}
+
+type ListMovementsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Movements     []*Movement            `protobuf:"bytes,1,rep,name=movements,proto3" json:"movements,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListMovementsResponse) Reset() {
+	*x = ListMovementsResponse{}
+	mi := &file_nakamise_payment_v1_payment_service_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListMovementsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListMovementsResponse) ProtoMessage() {}
+
+func (x *ListMovementsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_payment_v1_payment_service_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListMovementsResponse.ProtoReflect.Descriptor instead.
+func (*ListMovementsResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_payment_v1_payment_service_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ListMovementsResponse) GetMovements() []*Movement {
+	if x != nil {
+		return x.Movements
+	}
+	return nil
+}
+
 var File_nakamise_payment_v1_payment_service_proto protoreflect.FileDescriptor
 
 const file_nakamise_payment_v1_payment_service_proto_rawDesc = "" +
@@ -933,7 +1164,19 @@ const file_nakamise_payment_v1_payment_service_proto_rawDesc = "" +
 	"\n" +
 	"payment_id\x18\x01 \x01(\tR\tpaymentId\"L\n" +
 	"\x12GetPaymentResponse\x126\n" +
-	"\apayment\x18\x01 \x01(\v2\x1c.nakamise.payment.v1.PaymentR\apayment*\xe6\x01\n" +
+	"\apayment\x18\x01 \x01(\v2\x1c.nakamise.payment.v1.PaymentR\apayment\"\xd4\x01\n" +
+	"\bMovement\x125\n" +
+	"\x04kind\x18\x01 \x01(\x0e2!.nakamise.payment.v1.MovementKindR\x04kind\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12!\n" +
+	"\frecorded_yen\x18\x03 \x01(\x03R\vrecordedYen\x12!\n" +
+	"\fprovider_yen\x18\x04 \x01(\x03R\vproviderYen\x12;\n" +
+	"\voccurred_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"occurredAt\"r\n" +
+	"\x14ListMovementsRequest\x12.\n" +
+	"\x04from\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x04from\x12*\n" +
+	"\x02to\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x02to\"T\n" +
+	"\x15ListMovementsResponse\x12;\n" +
+	"\tmovements\x18\x01 \x03(\v2\x1d.nakamise.payment.v1.MovementR\tmovements*\xe6\x01\n" +
 	"\rPaymentStatus\x12\x1e\n" +
 	"\x1aPAYMENT_STATUS_UNSPECIFIED\x10\x00\x12\"\n" +
 	"\x1ePAYMENT_STATUS_REQUIRES_ACTION\x10\x01\x12\x1d\n" +
@@ -951,14 +1194,20 @@ const file_nakamise_payment_v1_payment_service_proto_rawDesc = "" +
 	"\x19REFUND_STATUS_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15REFUND_STATUS_PENDING\x10\x01\x12\x1b\n" +
 	"\x17REFUND_STATUS_SUCCEEDED\x10\x02\x12\x18\n" +
-	"\x14REFUND_STATUS_FAILED\x10\x032\x9a\x04\n" +
+	"\x14REFUND_STATUS_FAILED\x10\x03*{\n" +
+	"\fMovementKind\x12\x1d\n" +
+	"\x19MOVEMENT_KIND_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14MOVEMENT_KIND_CHARGE\x10\x01\x12\x18\n" +
+	"\x14MOVEMENT_KIND_REFUND\x10\x02\x12\x18\n" +
+	"\x14MOVEMENT_KIND_PAYOUT\x10\x032\x87\x05\n" +
 	"\x0ePaymentService\x12o\n" +
 	"\x10AuthorizePayment\x12,.nakamise.payment.v1.AuthorizePaymentRequest\x1a-.nakamise.payment.v1.AuthorizePaymentResponse\x12`\n" +
 	"\vSyncPayment\x12'.nakamise.payment.v1.SyncPaymentRequest\x1a(.nakamise.payment.v1.SyncPaymentResponse\x12i\n" +
 	"\x0eCapturePayment\x12*.nakamise.payment.v1.CapturePaymentRequest\x1a+.nakamise.payment.v1.CapturePaymentResponse\x12f\n" +
 	"\rCancelPayment\x12).nakamise.payment.v1.CancelPaymentRequest\x1a*.nakamise.payment.v1.CancelPaymentResponse\x12b\n" +
 	"\n" +
-	"GetPayment\x12&.nakamise.payment.v1.GetPaymentRequest\x1a'.nakamise.payment.v1.GetPaymentResponse\"\x03\x90\x02\x01B\xec\x01\n" +
+	"GetPayment\x12&.nakamise.payment.v1.GetPaymentRequest\x1a'.nakamise.payment.v1.GetPaymentResponse\"\x03\x90\x02\x01\x12k\n" +
+	"\rListMovements\x12).nakamise.payment.v1.ListMovementsRequest\x1a*.nakamise.payment.v1.ListMovementsResponse\"\x03\x90\x02\x01B\xec\x01\n" +
 	"\x17com.nakamise.payment.v1B\x13PaymentServiceProtoP\x01ZNgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/payment/v1;paymentv1\xa2\x02\x03NPX\xaa\x02\x13Nakamise.Payment.V1\xca\x02\x13Nakamise\\Payment\\V1\xe2\x02\x1fNakamise\\Payment\\V1\\GPBMetadata\xea\x02\x15Nakamise::Payment::V1b\x06proto3"
 
 var (
@@ -973,53 +1222,64 @@ func file_nakamise_payment_v1_payment_service_proto_rawDescGZIP() []byte {
 	return file_nakamise_payment_v1_payment_service_proto_rawDescData
 }
 
-var file_nakamise_payment_v1_payment_service_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_nakamise_payment_v1_payment_service_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_nakamise_payment_v1_payment_service_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_nakamise_payment_v1_payment_service_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_nakamise_payment_v1_payment_service_proto_goTypes = []any{
 	(PaymentStatus)(0),               // 0: nakamise.payment.v1.PaymentStatus
 	(PaymentFailureReason)(0),        // 1: nakamise.payment.v1.PaymentFailureReason
 	(RefundStatus)(0),                // 2: nakamise.payment.v1.RefundStatus
-	(*Refund)(nil),                   // 3: nakamise.payment.v1.Refund
-	(*Payment)(nil),                  // 4: nakamise.payment.v1.Payment
-	(*AuthorizePaymentRequest)(nil),  // 5: nakamise.payment.v1.AuthorizePaymentRequest
-	(*AuthorizePaymentResponse)(nil), // 6: nakamise.payment.v1.AuthorizePaymentResponse
-	(*SyncPaymentRequest)(nil),       // 7: nakamise.payment.v1.SyncPaymentRequest
-	(*SyncPaymentResponse)(nil),      // 8: nakamise.payment.v1.SyncPaymentResponse
-	(*CapturePaymentRequest)(nil),    // 9: nakamise.payment.v1.CapturePaymentRequest
-	(*CapturePaymentResponse)(nil),   // 10: nakamise.payment.v1.CapturePaymentResponse
-	(*CancelPaymentRequest)(nil),     // 11: nakamise.payment.v1.CancelPaymentRequest
-	(*CancelPaymentResponse)(nil),    // 12: nakamise.payment.v1.CancelPaymentResponse
-	(*GetPaymentRequest)(nil),        // 13: nakamise.payment.v1.GetPaymentRequest
-	(*GetPaymentResponse)(nil),       // 14: nakamise.payment.v1.GetPaymentResponse
-	(*timestamppb.Timestamp)(nil),    // 15: google.protobuf.Timestamp
+	(MovementKind)(0),                // 3: nakamise.payment.v1.MovementKind
+	(*Refund)(nil),                   // 4: nakamise.payment.v1.Refund
+	(*Payment)(nil),                  // 5: nakamise.payment.v1.Payment
+	(*AuthorizePaymentRequest)(nil),  // 6: nakamise.payment.v1.AuthorizePaymentRequest
+	(*AuthorizePaymentResponse)(nil), // 7: nakamise.payment.v1.AuthorizePaymentResponse
+	(*SyncPaymentRequest)(nil),       // 8: nakamise.payment.v1.SyncPaymentRequest
+	(*SyncPaymentResponse)(nil),      // 9: nakamise.payment.v1.SyncPaymentResponse
+	(*CapturePaymentRequest)(nil),    // 10: nakamise.payment.v1.CapturePaymentRequest
+	(*CapturePaymentResponse)(nil),   // 11: nakamise.payment.v1.CapturePaymentResponse
+	(*CancelPaymentRequest)(nil),     // 12: nakamise.payment.v1.CancelPaymentRequest
+	(*CancelPaymentResponse)(nil),    // 13: nakamise.payment.v1.CancelPaymentResponse
+	(*GetPaymentRequest)(nil),        // 14: nakamise.payment.v1.GetPaymentRequest
+	(*GetPaymentResponse)(nil),       // 15: nakamise.payment.v1.GetPaymentResponse
+	(*Movement)(nil),                 // 16: nakamise.payment.v1.Movement
+	(*ListMovementsRequest)(nil),     // 17: nakamise.payment.v1.ListMovementsRequest
+	(*ListMovementsResponse)(nil),    // 18: nakamise.payment.v1.ListMovementsResponse
+	(*timestamppb.Timestamp)(nil),    // 19: google.protobuf.Timestamp
 }
 var file_nakamise_payment_v1_payment_service_proto_depIdxs = []int32{
 	2,  // 0: nakamise.payment.v1.Refund.status:type_name -> nakamise.payment.v1.RefundStatus
-	15, // 1: nakamise.payment.v1.Refund.created_at:type_name -> google.protobuf.Timestamp
+	19, // 1: nakamise.payment.v1.Refund.created_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: nakamise.payment.v1.Payment.status:type_name -> nakamise.payment.v1.PaymentStatus
 	1,  // 3: nakamise.payment.v1.Payment.failure_reason:type_name -> nakamise.payment.v1.PaymentFailureReason
-	3,  // 4: nakamise.payment.v1.Payment.refunds:type_name -> nakamise.payment.v1.Refund
-	15, // 5: nakamise.payment.v1.Payment.created_at:type_name -> google.protobuf.Timestamp
-	4,  // 6: nakamise.payment.v1.AuthorizePaymentResponse.payment:type_name -> nakamise.payment.v1.Payment
-	4,  // 7: nakamise.payment.v1.SyncPaymentResponse.payment:type_name -> nakamise.payment.v1.Payment
-	4,  // 8: nakamise.payment.v1.CapturePaymentResponse.payment:type_name -> nakamise.payment.v1.Payment
-	4,  // 9: nakamise.payment.v1.CancelPaymentResponse.payment:type_name -> nakamise.payment.v1.Payment
-	4,  // 10: nakamise.payment.v1.GetPaymentResponse.payment:type_name -> nakamise.payment.v1.Payment
-	5,  // 11: nakamise.payment.v1.PaymentService.AuthorizePayment:input_type -> nakamise.payment.v1.AuthorizePaymentRequest
-	7,  // 12: nakamise.payment.v1.PaymentService.SyncPayment:input_type -> nakamise.payment.v1.SyncPaymentRequest
-	9,  // 13: nakamise.payment.v1.PaymentService.CapturePayment:input_type -> nakamise.payment.v1.CapturePaymentRequest
-	11, // 14: nakamise.payment.v1.PaymentService.CancelPayment:input_type -> nakamise.payment.v1.CancelPaymentRequest
-	13, // 15: nakamise.payment.v1.PaymentService.GetPayment:input_type -> nakamise.payment.v1.GetPaymentRequest
-	6,  // 16: nakamise.payment.v1.PaymentService.AuthorizePayment:output_type -> nakamise.payment.v1.AuthorizePaymentResponse
-	8,  // 17: nakamise.payment.v1.PaymentService.SyncPayment:output_type -> nakamise.payment.v1.SyncPaymentResponse
-	10, // 18: nakamise.payment.v1.PaymentService.CapturePayment:output_type -> nakamise.payment.v1.CapturePaymentResponse
-	12, // 19: nakamise.payment.v1.PaymentService.CancelPayment:output_type -> nakamise.payment.v1.CancelPaymentResponse
-	14, // 20: nakamise.payment.v1.PaymentService.GetPayment:output_type -> nakamise.payment.v1.GetPaymentResponse
-	16, // [16:21] is the sub-list for method output_type
-	11, // [11:16] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	4,  // 4: nakamise.payment.v1.Payment.refunds:type_name -> nakamise.payment.v1.Refund
+	19, // 5: nakamise.payment.v1.Payment.created_at:type_name -> google.protobuf.Timestamp
+	5,  // 6: nakamise.payment.v1.AuthorizePaymentResponse.payment:type_name -> nakamise.payment.v1.Payment
+	5,  // 7: nakamise.payment.v1.SyncPaymentResponse.payment:type_name -> nakamise.payment.v1.Payment
+	5,  // 8: nakamise.payment.v1.CapturePaymentResponse.payment:type_name -> nakamise.payment.v1.Payment
+	5,  // 9: nakamise.payment.v1.CancelPaymentResponse.payment:type_name -> nakamise.payment.v1.Payment
+	5,  // 10: nakamise.payment.v1.GetPaymentResponse.payment:type_name -> nakamise.payment.v1.Payment
+	3,  // 11: nakamise.payment.v1.Movement.kind:type_name -> nakamise.payment.v1.MovementKind
+	19, // 12: nakamise.payment.v1.Movement.occurred_at:type_name -> google.protobuf.Timestamp
+	19, // 13: nakamise.payment.v1.ListMovementsRequest.from:type_name -> google.protobuf.Timestamp
+	19, // 14: nakamise.payment.v1.ListMovementsRequest.to:type_name -> google.protobuf.Timestamp
+	16, // 15: nakamise.payment.v1.ListMovementsResponse.movements:type_name -> nakamise.payment.v1.Movement
+	6,  // 16: nakamise.payment.v1.PaymentService.AuthorizePayment:input_type -> nakamise.payment.v1.AuthorizePaymentRequest
+	8,  // 17: nakamise.payment.v1.PaymentService.SyncPayment:input_type -> nakamise.payment.v1.SyncPaymentRequest
+	10, // 18: nakamise.payment.v1.PaymentService.CapturePayment:input_type -> nakamise.payment.v1.CapturePaymentRequest
+	12, // 19: nakamise.payment.v1.PaymentService.CancelPayment:input_type -> nakamise.payment.v1.CancelPaymentRequest
+	14, // 20: nakamise.payment.v1.PaymentService.GetPayment:input_type -> nakamise.payment.v1.GetPaymentRequest
+	17, // 21: nakamise.payment.v1.PaymentService.ListMovements:input_type -> nakamise.payment.v1.ListMovementsRequest
+	7,  // 22: nakamise.payment.v1.PaymentService.AuthorizePayment:output_type -> nakamise.payment.v1.AuthorizePaymentResponse
+	9,  // 23: nakamise.payment.v1.PaymentService.SyncPayment:output_type -> nakamise.payment.v1.SyncPaymentResponse
+	11, // 24: nakamise.payment.v1.PaymentService.CapturePayment:output_type -> nakamise.payment.v1.CapturePaymentResponse
+	13, // 25: nakamise.payment.v1.PaymentService.CancelPayment:output_type -> nakamise.payment.v1.CancelPaymentResponse
+	15, // 26: nakamise.payment.v1.PaymentService.GetPayment:output_type -> nakamise.payment.v1.GetPaymentResponse
+	18, // 27: nakamise.payment.v1.PaymentService.ListMovements:output_type -> nakamise.payment.v1.ListMovementsResponse
+	22, // [22:28] is the sub-list for method output_type
+	16, // [16:22] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_payment_v1_payment_service_proto_init() }
@@ -1032,8 +1292,8 @@ func file_nakamise_payment_v1_payment_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_payment_v1_payment_service_proto_rawDesc), len(file_nakamise_payment_v1_payment_service_proto_rawDesc)),
-			NumEnums:      3,
-			NumMessages:   12,
+			NumEnums:      4,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

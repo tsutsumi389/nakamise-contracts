@@ -4,7 +4,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
-import type { CanceledBy, ReturnLine, SellerOrder } from "./order_service_pb.js";
+import type { CanceledBy, ReturnLine, SellerOrder, TaxSummary } from "./order_service_pb.js";
 
 /**
  * Describes the file nakamise/order/v1/order_event.proto.
@@ -225,6 +225,13 @@ export declare type ReturnCompleted = Message<"nakamise.order.v1.ReturnCompleted
    * @generated from field: int64 refund_yen = 5;
    */
   refundYen: bigint;
+
+  /**
+   * refund_yen の、税率ごとの内訳。
+   *
+   * @generated from field: repeated nakamise.order.v1.TaxSummary taxes = 6;
+   */
+  taxes: TaxSummary[];
 };
 
 /**

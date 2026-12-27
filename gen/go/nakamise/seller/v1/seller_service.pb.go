@@ -1520,6 +1520,103 @@ func (x *RejectShopResponse) GetShop() *Shop {
 	return nil
 }
 
+type SetCommissionRateRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	ShopId string                 `protobuf:"bytes,1,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	// 1万分の1単位。1000 は 10%。
+	CommissionRateBps int32 `protobuf:"varint,2,opt,name=commission_rate_bps,json=commissionRateBps,proto3" json:"commission_rate_bps,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *SetCommissionRateRequest) Reset() {
+	*x = SetCommissionRateRequest{}
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetCommissionRateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetCommissionRateRequest) ProtoMessage() {}
+
+func (x *SetCommissionRateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetCommissionRateRequest.ProtoReflect.Descriptor instead.
+func (*SetCommissionRateRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *SetCommissionRateRequest) GetShopId() string {
+	if x != nil {
+		return x.ShopId
+	}
+	return ""
+}
+
+func (x *SetCommissionRateRequest) GetCommissionRateBps() int32 {
+	if x != nil {
+		return x.CommissionRateBps
+	}
+	return 0
+}
+
+type SetCommissionRateResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Shop          *Shop                  `protobuf:"bytes,1,opt,name=shop,proto3" json:"shop,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetCommissionRateResponse) Reset() {
+	*x = SetCommissionRateResponse{}
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetCommissionRateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetCommissionRateResponse) ProtoMessage() {}
+
+func (x *SetCommissionRateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetCommissionRateResponse.ProtoReflect.Descriptor instead.
+func (*SetCommissionRateResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *SetCommissionRateResponse) GetShop() *Shop {
+	if x != nil {
+		return x.Shop
+	}
+	return nil
+}
+
 var File_nakamise_seller_v1_seller_service_proto protoreflect.FileDescriptor
 
 const file_nakamise_seller_v1_seller_service_proto_rawDesc = "" +
@@ -1609,6 +1706,11 @@ const file_nakamise_seller_v1_seller_service_proto_rawDesc = "" +
 	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12\x16\n" +
 	"\x06reason\x18\x02 \x01(\tR\x06reason\"B\n" +
 	"\x12RejectShopResponse\x12,\n" +
+	"\x04shop\x18\x01 \x01(\v2\x18.nakamise.seller.v1.ShopR\x04shop\"c\n" +
+	"\x18SetCommissionRateRequest\x12\x17\n" +
+	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12.\n" +
+	"\x13commission_rate_bps\x18\x02 \x01(\x05R\x11commissionRateBps\"I\n" +
+	"\x19SetCommissionRateResponse\x12,\n" +
 	"\x04shop\x18\x01 \x01(\v2\x18.nakamise.seller.v1.ShopR\x04shop*\xa7\x01\n" +
 	"\n" +
 	"ShopStatus\x12\x1b\n" +
@@ -1617,7 +1719,8 @@ const file_nakamise_seller_v1_seller_service_proto_rawDesc = "" +
 	"\x12SHOP_STATUS_ACTIVE\x10\x02\x12\x19\n" +
 	"\x15SHOP_STATUS_SUSPENDED\x10\x03\x12\x16\n" +
 	"\x12SHOP_STATUS_CLOSED\x10\x04\x12\x18\n" +
-	"\x14SHOP_STATUS_REJECTED\x10\x052\xa3\t\n" +
+	"\x14SHOP_STATUS_REJECTED\x10\x052\x95\n" +
+	"\n" +
 	"\rSellerService\x12X\n" +
 	"\tApplyShop\x12$.nakamise.seller.v1.ApplyShopRequest\x1a%.nakamise.seller.v1.ApplyShopResponse\x12c\n" +
 	"\vListMyShops\x12&.nakamise.seller.v1.ListMyShopsRequest\x1a'.nakamise.seller.v1.ListMyShopsResponse\"\x03\x90\x02\x01\x12W\n" +
@@ -1632,7 +1735,8 @@ const file_nakamise_seller_v1_seller_service_proto_rawDesc = "" +
 	"\tListShops\x12$.nakamise.seller.v1.ListShopsRequest\x1a%.nakamise.seller.v1.ListShopsResponse\"\x03\x90\x02\x01\x12^\n" +
 	"\vApproveShop\x12&.nakamise.seller.v1.ApproveShopRequest\x1a'.nakamise.seller.v1.ApproveShopResponse\x12[\n" +
 	"\n" +
-	"RejectShop\x12%.nakamise.seller.v1.RejectShopRequest\x1a&.nakamise.seller.v1.RejectShopResponseB\xe4\x01\n" +
+	"RejectShop\x12%.nakamise.seller.v1.RejectShopRequest\x1a&.nakamise.seller.v1.RejectShopResponse\x12p\n" +
+	"\x11SetCommissionRate\x12,.nakamise.seller.v1.SetCommissionRateRequest\x1a-.nakamise.seller.v1.SetCommissionRateResponseB\xe4\x01\n" +
 	"\x16com.nakamise.seller.v1B\x12SellerServiceProtoP\x01ZLgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/seller/v1;sellerv1\xa2\x02\x03NSX\xaa\x02\x12Nakamise.Seller.V1\xca\x02\x12Nakamise\\Seller\\V1\xe2\x02\x1eNakamise\\Seller\\V1\\GPBMetadata\xea\x02\x14Nakamise::Seller::V1b\x06proto3"
 
 var (
@@ -1648,7 +1752,7 @@ func file_nakamise_seller_v1_seller_service_proto_rawDescGZIP() []byte {
 }
 
 var file_nakamise_seller_v1_seller_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_nakamise_seller_v1_seller_service_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_nakamise_seller_v1_seller_service_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_nakamise_seller_v1_seller_service_proto_goTypes = []any{
 	(ShopStatus)(0),                   // 0: nakamise.seller.v1.ShopStatus
 	(*ShopProfile)(nil),               // 1: nakamise.seller.v1.ShopProfile
@@ -1679,13 +1783,15 @@ var file_nakamise_seller_v1_seller_service_proto_goTypes = []any{
 	(*ApproveShopResponse)(nil),       // 26: nakamise.seller.v1.ApproveShopResponse
 	(*RejectShopRequest)(nil),         // 27: nakamise.seller.v1.RejectShopRequest
 	(*RejectShopResponse)(nil),        // 28: nakamise.seller.v1.RejectShopResponse
-	(*timestamppb.Timestamp)(nil),     // 29: google.protobuf.Timestamp
+	(*SetCommissionRateRequest)(nil),  // 29: nakamise.seller.v1.SetCommissionRateRequest
+	(*SetCommissionRateResponse)(nil), // 30: nakamise.seller.v1.SetCommissionRateResponse
+	(*timestamppb.Timestamp)(nil),     // 31: google.protobuf.Timestamp
 }
 var file_nakamise_seller_v1_seller_service_proto_depIdxs = []int32{
 	0,  // 0: nakamise.seller.v1.Shop.status:type_name -> nakamise.seller.v1.ShopStatus
 	1,  // 1: nakamise.seller.v1.Shop.profile:type_name -> nakamise.seller.v1.ShopProfile
 	2,  // 2: nakamise.seller.v1.Shop.shipping_rule:type_name -> nakamise.seller.v1.ShippingRule
-	29, // 3: nakamise.seller.v1.Shop.created_at:type_name -> google.protobuf.Timestamp
+	31, // 3: nakamise.seller.v1.Shop.created_at:type_name -> google.protobuf.Timestamp
 	1,  // 4: nakamise.seller.v1.PublicShop.profile:type_name -> nakamise.seller.v1.ShopProfile
 	2,  // 5: nakamise.seller.v1.PublicShop.shipping_rule:type_name -> nakamise.seller.v1.ShippingRule
 	1,  // 6: nakamise.seller.v1.ApplyShopRequest.profile:type_name -> nakamise.seller.v1.ShopProfile
@@ -1704,35 +1810,38 @@ var file_nakamise_seller_v1_seller_service_proto_depIdxs = []int32{
 	3,  // 19: nakamise.seller.v1.ListShopsResponse.shops:type_name -> nakamise.seller.v1.Shop
 	3,  // 20: nakamise.seller.v1.ApproveShopResponse.shop:type_name -> nakamise.seller.v1.Shop
 	3,  // 21: nakamise.seller.v1.RejectShopResponse.shop:type_name -> nakamise.seller.v1.Shop
-	5,  // 22: nakamise.seller.v1.SellerService.ApplyShop:input_type -> nakamise.seller.v1.ApplyShopRequest
-	7,  // 23: nakamise.seller.v1.SellerService.ListMyShops:input_type -> nakamise.seller.v1.ListMyShopsRequest
-	9,  // 24: nakamise.seller.v1.SellerService.GetShop:input_type -> nakamise.seller.v1.GetShopRequest
-	11, // 25: nakamise.seller.v1.SellerService.GetPublicShop:input_type -> nakamise.seller.v1.GetPublicShopRequest
-	13, // 26: nakamise.seller.v1.SellerService.UpdateShopProfile:input_type -> nakamise.seller.v1.UpdateShopProfileRequest
-	15, // 27: nakamise.seller.v1.SellerService.SetShippingRule:input_type -> nakamise.seller.v1.SetShippingRuleRequest
-	17, // 28: nakamise.seller.v1.SellerService.SuspendShop:input_type -> nakamise.seller.v1.SuspendShopRequest
-	19, // 29: nakamise.seller.v1.SellerService.ResumeShop:input_type -> nakamise.seller.v1.ResumeShopRequest
-	21, // 30: nakamise.seller.v1.SellerService.CloseShop:input_type -> nakamise.seller.v1.CloseShopRequest
-	23, // 31: nakamise.seller.v1.SellerService.ListShops:input_type -> nakamise.seller.v1.ListShopsRequest
-	25, // 32: nakamise.seller.v1.SellerService.ApproveShop:input_type -> nakamise.seller.v1.ApproveShopRequest
-	27, // 33: nakamise.seller.v1.SellerService.RejectShop:input_type -> nakamise.seller.v1.RejectShopRequest
-	6,  // 34: nakamise.seller.v1.SellerService.ApplyShop:output_type -> nakamise.seller.v1.ApplyShopResponse
-	8,  // 35: nakamise.seller.v1.SellerService.ListMyShops:output_type -> nakamise.seller.v1.ListMyShopsResponse
-	10, // 36: nakamise.seller.v1.SellerService.GetShop:output_type -> nakamise.seller.v1.GetShopResponse
-	12, // 37: nakamise.seller.v1.SellerService.GetPublicShop:output_type -> nakamise.seller.v1.GetPublicShopResponse
-	14, // 38: nakamise.seller.v1.SellerService.UpdateShopProfile:output_type -> nakamise.seller.v1.UpdateShopProfileResponse
-	16, // 39: nakamise.seller.v1.SellerService.SetShippingRule:output_type -> nakamise.seller.v1.SetShippingRuleResponse
-	18, // 40: nakamise.seller.v1.SellerService.SuspendShop:output_type -> nakamise.seller.v1.SuspendShopResponse
-	20, // 41: nakamise.seller.v1.SellerService.ResumeShop:output_type -> nakamise.seller.v1.ResumeShopResponse
-	22, // 42: nakamise.seller.v1.SellerService.CloseShop:output_type -> nakamise.seller.v1.CloseShopResponse
-	24, // 43: nakamise.seller.v1.SellerService.ListShops:output_type -> nakamise.seller.v1.ListShopsResponse
-	26, // 44: nakamise.seller.v1.SellerService.ApproveShop:output_type -> nakamise.seller.v1.ApproveShopResponse
-	28, // 45: nakamise.seller.v1.SellerService.RejectShop:output_type -> nakamise.seller.v1.RejectShopResponse
-	34, // [34:46] is the sub-list for method output_type
-	22, // [22:34] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	3,  // 22: nakamise.seller.v1.SetCommissionRateResponse.shop:type_name -> nakamise.seller.v1.Shop
+	5,  // 23: nakamise.seller.v1.SellerService.ApplyShop:input_type -> nakamise.seller.v1.ApplyShopRequest
+	7,  // 24: nakamise.seller.v1.SellerService.ListMyShops:input_type -> nakamise.seller.v1.ListMyShopsRequest
+	9,  // 25: nakamise.seller.v1.SellerService.GetShop:input_type -> nakamise.seller.v1.GetShopRequest
+	11, // 26: nakamise.seller.v1.SellerService.GetPublicShop:input_type -> nakamise.seller.v1.GetPublicShopRequest
+	13, // 27: nakamise.seller.v1.SellerService.UpdateShopProfile:input_type -> nakamise.seller.v1.UpdateShopProfileRequest
+	15, // 28: nakamise.seller.v1.SellerService.SetShippingRule:input_type -> nakamise.seller.v1.SetShippingRuleRequest
+	17, // 29: nakamise.seller.v1.SellerService.SuspendShop:input_type -> nakamise.seller.v1.SuspendShopRequest
+	19, // 30: nakamise.seller.v1.SellerService.ResumeShop:input_type -> nakamise.seller.v1.ResumeShopRequest
+	21, // 31: nakamise.seller.v1.SellerService.CloseShop:input_type -> nakamise.seller.v1.CloseShopRequest
+	23, // 32: nakamise.seller.v1.SellerService.ListShops:input_type -> nakamise.seller.v1.ListShopsRequest
+	25, // 33: nakamise.seller.v1.SellerService.ApproveShop:input_type -> nakamise.seller.v1.ApproveShopRequest
+	27, // 34: nakamise.seller.v1.SellerService.RejectShop:input_type -> nakamise.seller.v1.RejectShopRequest
+	29, // 35: nakamise.seller.v1.SellerService.SetCommissionRate:input_type -> nakamise.seller.v1.SetCommissionRateRequest
+	6,  // 36: nakamise.seller.v1.SellerService.ApplyShop:output_type -> nakamise.seller.v1.ApplyShopResponse
+	8,  // 37: nakamise.seller.v1.SellerService.ListMyShops:output_type -> nakamise.seller.v1.ListMyShopsResponse
+	10, // 38: nakamise.seller.v1.SellerService.GetShop:output_type -> nakamise.seller.v1.GetShopResponse
+	12, // 39: nakamise.seller.v1.SellerService.GetPublicShop:output_type -> nakamise.seller.v1.GetPublicShopResponse
+	14, // 40: nakamise.seller.v1.SellerService.UpdateShopProfile:output_type -> nakamise.seller.v1.UpdateShopProfileResponse
+	16, // 41: nakamise.seller.v1.SellerService.SetShippingRule:output_type -> nakamise.seller.v1.SetShippingRuleResponse
+	18, // 42: nakamise.seller.v1.SellerService.SuspendShop:output_type -> nakamise.seller.v1.SuspendShopResponse
+	20, // 43: nakamise.seller.v1.SellerService.ResumeShop:output_type -> nakamise.seller.v1.ResumeShopResponse
+	22, // 44: nakamise.seller.v1.SellerService.CloseShop:output_type -> nakamise.seller.v1.CloseShopResponse
+	24, // 45: nakamise.seller.v1.SellerService.ListShops:output_type -> nakamise.seller.v1.ListShopsResponse
+	26, // 46: nakamise.seller.v1.SellerService.ApproveShop:output_type -> nakamise.seller.v1.ApproveShopResponse
+	28, // 47: nakamise.seller.v1.SellerService.RejectShop:output_type -> nakamise.seller.v1.RejectShopResponse
+	30, // 48: nakamise.seller.v1.SellerService.SetCommissionRate:output_type -> nakamise.seller.v1.SetCommissionRateResponse
+	36, // [36:49] is the sub-list for method output_type
+	23, // [23:36] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_seller_v1_seller_service_proto_init() }
@@ -1746,7 +1855,7 @@ func file_nakamise_seller_v1_seller_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_seller_v1_seller_service_proto_rawDesc), len(file_nakamise_seller_v1_seller_service_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   28,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

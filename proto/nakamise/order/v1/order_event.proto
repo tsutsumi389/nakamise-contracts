@@ -57,4 +57,6 @@ message ReturnCompleted {
   string payment_id = 4;
   // 返品を受け入れなかったときは 0。
   int64 refund_yen = 5;
+  // refund_yen の、税率ごとの内訳。
+  repeated TaxSummary taxes = 6;
 }

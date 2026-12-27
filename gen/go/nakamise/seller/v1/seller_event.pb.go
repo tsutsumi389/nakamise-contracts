@@ -9,6 +9,7 @@ package sellerv1
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -214,11 +215,65 @@ func (x *ShopClosed) GetRevision() int64 {
 	return 0
 }
 
+// 販売手数料率を決めたときに出る。出店の承認でも出る。
+// この時刻から後に成立した注文に使う。
+type CommissionRateSet struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	CommissionRateBps int32                  `protobuf:"varint,1,opt,name=commission_rate_bps,json=commissionRateBps,proto3" json:"commission_rate_bps,omitempty"`
+	EffectiveAt       *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=effective_at,json=effectiveAt,proto3" json:"effective_at,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *CommissionRateSet) Reset() {
+	*x = CommissionRateSet{}
+	mi := &file_nakamise_seller_v1_seller_event_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommissionRateSet) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommissionRateSet) ProtoMessage() {}
+
+func (x *CommissionRateSet) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_seller_v1_seller_event_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommissionRateSet.ProtoReflect.Descriptor instead.
+func (*CommissionRateSet) Descriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_event_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CommissionRateSet) GetCommissionRateBps() int32 {
+	if x != nil {
+		return x.CommissionRateBps
+	}
+	return 0
+}
+
+func (x *CommissionRateSet) GetEffectiveAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EffectiveAt
+	}
+	return nil
+}
+
 var File_nakamise_seller_v1_seller_event_proto protoreflect.FileDescriptor
 
 const file_nakamise_seller_v1_seller_event_proto_rawDesc = "" +
 	"\n" +
-	"%nakamise/seller/v1/seller_event.proto\x12\x12nakamise.seller.v1\"c\n" +
+	"%nakamise/seller/v1/seller_event.proto\x12\x12nakamise.seller.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"c\n" +
 	"\fShopApproved\x12\x1a\n" +
 	"\brevision\x18\x01 \x01(\x03R\brevision\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
@@ -229,7 +284,10 @@ const file_nakamise_seller_v1_seller_event_proto_rawDesc = "" +
 	"\brevision\x18\x01 \x01(\x03R\brevision\"(\n" +
 	"\n" +
 	"ShopClosed\x12\x1a\n" +
-	"\brevision\x18\x01 \x01(\x03R\brevisionB\xe2\x01\n" +
+	"\brevision\x18\x01 \x01(\x03R\brevision\"\x82\x01\n" +
+	"\x11CommissionRateSet\x12.\n" +
+	"\x13commission_rate_bps\x18\x01 \x01(\x05R\x11commissionRateBps\x12=\n" +
+	"\feffective_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\veffectiveAtB\xe2\x01\n" +
 	"\x16com.nakamise.seller.v1B\x10SellerEventProtoP\x01ZLgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/seller/v1;sellerv1\xa2\x02\x03NSX\xaa\x02\x12Nakamise.Seller.V1\xca\x02\x12Nakamise\\Seller\\V1\xe2\x02\x1eNakamise\\Seller\\V1\\GPBMetadata\xea\x02\x14Nakamise::Seller::V1b\x06proto3"
 
 var (
@@ -244,19 +302,22 @@ func file_nakamise_seller_v1_seller_event_proto_rawDescGZIP() []byte {
 	return file_nakamise_seller_v1_seller_event_proto_rawDescData
 }
 
-var file_nakamise_seller_v1_seller_event_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_nakamise_seller_v1_seller_event_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_nakamise_seller_v1_seller_event_proto_goTypes = []any{
-	(*ShopApproved)(nil),  // 0: nakamise.seller.v1.ShopApproved
-	(*ShopSuspended)(nil), // 1: nakamise.seller.v1.ShopSuspended
-	(*ShopResumed)(nil),   // 2: nakamise.seller.v1.ShopResumed
-	(*ShopClosed)(nil),    // 3: nakamise.seller.v1.ShopClosed
+	(*ShopApproved)(nil),          // 0: nakamise.seller.v1.ShopApproved
+	(*ShopSuspended)(nil),         // 1: nakamise.seller.v1.ShopSuspended
+	(*ShopResumed)(nil),           // 2: nakamise.seller.v1.ShopResumed
+	(*ShopClosed)(nil),            // 3: nakamise.seller.v1.ShopClosed
+	(*CommissionRateSet)(nil),     // 4: nakamise.seller.v1.CommissionRateSet
+	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
 }
 var file_nakamise_seller_v1_seller_event_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	5, // 0: nakamise.seller.v1.CommissionRateSet.effective_at:type_name -> google.protobuf.Timestamp
+	1, // [1:1] is the sub-list for method output_type
+	1, // [1:1] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_seller_v1_seller_event_proto_init() }
@@ -270,7 +331,7 @@ func file_nakamise_seller_v1_seller_event_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_seller_v1_seller_event_proto_rawDesc), len(file_nakamise_seller_v1_seller_event_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -4,6 +4,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
 
 /**
  * Describes the file nakamise/seller/v1/seller_event.proto.
@@ -85,4 +86,28 @@ export declare type ShopClosed = Message<"nakamise.seller.v1.ShopClosed"> & {
  * Use `create(ShopClosedSchema)` to create a new message.
  */
 export declare const ShopClosedSchema: GenMessage<ShopClosed>;
+
+/**
+ * 販売手数料率を決めたときに出る。出店の承認でも出る。
+ * この時刻から後に成立した注文に使う。
+ *
+ * @generated from message nakamise.seller.v1.CommissionRateSet
+ */
+export declare type CommissionRateSet = Message<"nakamise.seller.v1.CommissionRateSet"> & {
+  /**
+   * @generated from field: int32 commission_rate_bps = 1;
+   */
+  commissionRateBps: number;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp effective_at = 2;
+   */
+  effectiveAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.CommissionRateSet.
+ * Use `create(CommissionRateSetSchema)` to create a new message.
+ */
+export declare const CommissionRateSetSchema: GenMessage<CommissionRateSet>;
 

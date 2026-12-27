@@ -6,6 +6,7 @@ import "google/protobuf/timestamp.proto";
 
 // 決済代行会社とのやり取りを扱う。カード番号は受け取らず、代行会社の画面部品が発行したトークンだけを使う。
 // 他のサービスだけが使える。GetPayment は運営スタッフも使える。
+// 出店者への送金は、settlement の PayoutRequested を受けて行う。
 service PaymentService {
   // 与信を取る。売上はまだ確定しない。
   // 結果は status で返す。カードが断られた場合もエラーにせず、FAILED の決済を返す。
@@ -17,6 +18,10 @@ service PaymentService {
   // 売上を確定する前の決済を取り消す。確定した後は返金を使う。
   rpc CancelPayment(CancelPaymentRequest) returns (CancelPaymentResponse);
   rpc GetPayment(GetPaymentRequest) returns (GetPaymentResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 期間の中で動いたお金を、決済代行会社の記録と突き合わせて返す。
+  rpc ListMovements(ListMovementsRequest) returns (ListMovementsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
 }
@@ -126,4 +131,35 @@ message GetPaymentRequest {
 
 message GetPaymentResponse {
   Payment payment = 1;
+}
+
+enum MovementKind {
+  MOVEMENT_KIND_UNSPECIFIED = 0;
+  // 売上の確定。
+  MOVEMENT_KIND_CHARGE = 1;
+  MOVEMENT_KIND_REFUND = 2;
+  // 出店者への送金。
+  MOVEMENT_KIND_PAYOUT = 3;
+}
+
+// 動いたお金の1件。
+message Movement {
+  MovementKind kind = 1;
+  // 決済、返金、送金のID。
+  string id = 2;
+  // こちらの記録の額。記録がなければ 0。
+  int64 recorded_yen = 3;
+  // 決済代行会社の記録の額。記録がなければ 0。
+  int64 provider_yen = 4;
+  google.protobuf.Timestamp occurred_at = 5;
+}
+
+message ListMovementsRequest {
+  // from 以上、to 未満。期間は31日まで。
+  google.protobuf.Timestamp from = 1;
+  google.protobuf.Timestamp to = 2;
+}
+
+message ListMovementsResponse {
+  repeated Movement movements = 1;
 }

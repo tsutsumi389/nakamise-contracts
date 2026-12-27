@@ -65,6 +65,9 @@ const (
 	// SellerServiceRejectShopProcedure is the fully-qualified name of the SellerService's RejectShop
 	// RPC.
 	SellerServiceRejectShopProcedure = "/nakamise.seller.v1.SellerService/RejectShop"
+	// SellerServiceSetCommissionRateProcedure is the fully-qualified name of the SellerService's
+	// SetCommissionRate RPC.
+	SellerServiceSetCommissionRateProcedure = "/nakamise.seller.v1.SellerService/SetCommissionRate"
 )
 
 // SellerServiceClient is a client for the nakamise.seller.v1.SellerService service.
@@ -90,6 +93,8 @@ type SellerServiceClient interface {
 	ListShops(context.Context, *connect.Request[v1.ListShopsRequest]) (*connect.Response[v1.ListShopsResponse], error)
 	ApproveShop(context.Context, *connect.Request[v1.ApproveShopRequest]) (*connect.Response[v1.ApproveShopResponse], error)
 	RejectShop(context.Context, *connect.Request[v1.RejectShopRequest]) (*connect.Response[v1.RejectShopResponse], error)
+	// 販売手数料率を変える。これから成立する注文に使い、成立した注文には影響しない。
+	SetCommissionRate(context.Context, *connect.Request[v1.SetCommissionRateRequest]) (*connect.Response[v1.SetCommissionRateResponse], error)
 }
 
 // NewSellerServiceClient constructs a client for the nakamise.seller.v1.SellerService service. By
@@ -179,6 +184,12 @@ func NewSellerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(sellerServiceMethods.ByName("RejectShop")),
 			connect.WithClientOptions(opts...),
 		),
+		setCommissionRate: connect.NewClient[v1.SetCommissionRateRequest, v1.SetCommissionRateResponse](
+			httpClient,
+			baseURL+SellerServiceSetCommissionRateProcedure,
+			connect.WithSchema(sellerServiceMethods.ByName("SetCommissionRate")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -196,6 +207,7 @@ type sellerServiceClient struct {
 	listShops         *connect.Client[v1.ListShopsRequest, v1.ListShopsResponse]
 	approveShop       *connect.Client[v1.ApproveShopRequest, v1.ApproveShopResponse]
 	rejectShop        *connect.Client[v1.RejectShopRequest, v1.RejectShopResponse]
+	setCommissionRate *connect.Client[v1.SetCommissionRateRequest, v1.SetCommissionRateResponse]
 }
 
 // ApplyShop calls nakamise.seller.v1.SellerService.ApplyShop.
@@ -258,6 +270,11 @@ func (c *sellerServiceClient) RejectShop(ctx context.Context, req *connect.Reque
 	return c.rejectShop.CallUnary(ctx, req)
 }
 
+// SetCommissionRate calls nakamise.seller.v1.SellerService.SetCommissionRate.
+func (c *sellerServiceClient) SetCommissionRate(ctx context.Context, req *connect.Request[v1.SetCommissionRateRequest]) (*connect.Response[v1.SetCommissionRateResponse], error) {
+	return c.setCommissionRate.CallUnary(ctx, req)
+}
+
 // SellerServiceHandler is an implementation of the nakamise.seller.v1.SellerService service.
 type SellerServiceHandler interface {
 	// 出店を申し込む。申し込んだ出店者が店舗の持ち主になる。
@@ -281,6 +298,8 @@ type SellerServiceHandler interface {
 	ListShops(context.Context, *connect.Request[v1.ListShopsRequest]) (*connect.Response[v1.ListShopsResponse], error)
 	ApproveShop(context.Context, *connect.Request[v1.ApproveShopRequest]) (*connect.Response[v1.ApproveShopResponse], error)
 	RejectShop(context.Context, *connect.Request[v1.RejectShopRequest]) (*connect.Response[v1.RejectShopResponse], error)
+	// 販売手数料率を変える。これから成立する注文に使い、成立した注文には影響しない。
+	SetCommissionRate(context.Context, *connect.Request[v1.SetCommissionRateRequest]) (*connect.Response[v1.SetCommissionRateResponse], error)
 }
 
 // NewSellerServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -366,6 +385,12 @@ func NewSellerServiceHandler(svc SellerServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(sellerServiceMethods.ByName("RejectShop")),
 		connect.WithHandlerOptions(opts...),
 	)
+	sellerServiceSetCommissionRateHandler := connect.NewUnaryHandler(
+		SellerServiceSetCommissionRateProcedure,
+		svc.SetCommissionRate,
+		connect.WithSchema(sellerServiceMethods.ByName("SetCommissionRate")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/nakamise.seller.v1.SellerService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case SellerServiceApplyShopProcedure:
@@ -392,6 +417,8 @@ func NewSellerServiceHandler(svc SellerServiceHandler, opts ...connect.HandlerOp
 			sellerServiceApproveShopHandler.ServeHTTP(w, r)
 		case SellerServiceRejectShopProcedure:
 			sellerServiceRejectShopHandler.ServeHTTP(w, r)
+		case SellerServiceSetCommissionRateProcedure:
+			sellerServiceSetCommissionRateHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -447,4 +474,8 @@ func (UnimplementedSellerServiceHandler) ApproveShop(context.Context, *connect.R
 
 func (UnimplementedSellerServiceHandler) RejectShop(context.Context, *connect.Request[v1.RejectShopRequest]) (*connect.Response[v1.RejectShopResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.seller.v1.SellerService.RejectShop is not implemented"))
+}
+
+func (UnimplementedSellerServiceHandler) SetCommissionRate(context.Context, *connect.Request[v1.SetCommissionRateRequest]) (*connect.Response[v1.SetCommissionRateResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.seller.v1.SellerService.SetCommissionRate is not implemented"))
 }

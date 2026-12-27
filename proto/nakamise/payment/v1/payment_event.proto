@@ -23,3 +23,19 @@ message RefundFailed {
   // 返品による返金で入る。取消による返金では空。
   string return_id = 6;
 }
+
+// 出店者への送金が済んだときに出る。
+message PayoutSucceeded {
+  string payout_id = 1;
+  string settlement_id = 2;
+  int32 attempt = 3;
+  int64 amount_yen = 4;
+}
+
+// 送金をはっきり断られ、運営の対応が要るときに出る。
+message PayoutFailed {
+  string payout_id = 1;
+  string settlement_id = 2;
+  int32 attempt = 3;
+  int64 amount_yen = 4;
+}

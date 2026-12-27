@@ -28,7 +28,7 @@ export declare type Staff = Message<"nakamise.identity.v1.Staff"> & {
   name: string;
 
   /**
-   * admin、shop_reviewer、product_reviewer。
+   * admin、shop_reviewer、product_reviewer、accountant。
    *
    * @generated from field: repeated string roles = 3;
    */

@@ -100,3 +100,69 @@ export declare type RefundFailed = Message<"nakamise.payment.v1.RefundFailed"> &
  */
 export declare const RefundFailedSchema: GenMessage<RefundFailed>;
 
+/**
+ * 出店者への送金が済んだときに出る。
+ *
+ * @generated from message nakamise.payment.v1.PayoutSucceeded
+ */
+export declare type PayoutSucceeded = Message<"nakamise.payment.v1.PayoutSucceeded"> & {
+  /**
+   * @generated from field: string payout_id = 1;
+   */
+  payoutId: string;
+
+  /**
+   * @generated from field: string settlement_id = 2;
+   */
+  settlementId: string;
+
+  /**
+   * @generated from field: int32 attempt = 3;
+   */
+  attempt: number;
+
+  /**
+   * @generated from field: int64 amount_yen = 4;
+   */
+  amountYen: bigint;
+};
+
+/**
+ * Describes the message nakamise.payment.v1.PayoutSucceeded.
+ * Use `create(PayoutSucceededSchema)` to create a new message.
+ */
+export declare const PayoutSucceededSchema: GenMessage<PayoutSucceeded>;
+
+/**
+ * 送金をはっきり断られ、運営の対応が要るときに出る。
+ *
+ * @generated from message nakamise.payment.v1.PayoutFailed
+ */
+export declare type PayoutFailed = Message<"nakamise.payment.v1.PayoutFailed"> & {
+  /**
+   * @generated from field: string payout_id = 1;
+   */
+  payoutId: string;
+
+  /**
+   * @generated from field: string settlement_id = 2;
+   */
+  settlementId: string;
+
+  /**
+   * @generated from field: int32 attempt = 3;
+   */
+  attempt: number;
+
+  /**
+   * @generated from field: int64 amount_yen = 4;
+   */
+  amountYen: bigint;
+};
+
+/**
+ * Describes the message nakamise.payment.v1.PayoutFailed.
+ * Use `create(PayoutFailedSchema)` to create a new message.
+ */
+export declare const PayoutFailedSchema: GenMessage<PayoutFailed>;
+

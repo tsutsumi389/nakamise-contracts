@@ -400,7 +400,9 @@ type ReturnCompleted struct {
 	SellerOrderId string                 `protobuf:"bytes,3,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
 	PaymentId     string                 `protobuf:"bytes,4,opt,name=payment_id,json=paymentId,proto3" json:"payment_id,omitempty"`
 	// 返品を受け入れなかったときは 0。
-	RefundYen     int64 `protobuf:"varint,5,opt,name=refund_yen,json=refundYen,proto3" json:"refund_yen,omitempty"`
+	RefundYen int64 `protobuf:"varint,5,opt,name=refund_yen,json=refundYen,proto3" json:"refund_yen,omitempty"`
+	// refund_yen の、税率ごとの内訳。
+	Taxes         []*TaxSummary `protobuf:"bytes,6,rep,name=taxes,proto3" json:"taxes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -470,6 +472,13 @@ func (x *ReturnCompleted) GetRefundYen() int64 {
 	return 0
 }
 
+func (x *ReturnCompleted) GetTaxes() []*TaxSummary {
+	if x != nil {
+		return x.Taxes
+	}
+	return nil
+}
+
 var File_nakamise_order_v1_order_event_proto protoreflect.FileDescriptor
 
 const file_nakamise_order_v1_order_event_proto_rawDesc = "" +
@@ -506,7 +515,7 @@ const file_nakamise_order_v1_order_event_proto_rawDesc = "" +
 	"\x0eReturnRejected\x12\x1b\n" +
 	"\treturn_id\x18\x01 \x01(\tR\breturnId\x12\x19\n" +
 	"\border_id\x18\x02 \x01(\tR\aorderId\x12&\n" +
-	"\x0fseller_order_id\x18\x03 \x01(\tR\rsellerOrderId\"\xaf\x01\n" +
+	"\x0fseller_order_id\x18\x03 \x01(\tR\rsellerOrderId\"\xe4\x01\n" +
 	"\x0fReturnCompleted\x12\x1b\n" +
 	"\treturn_id\x18\x01 \x01(\tR\breturnId\x12\x19\n" +
 	"\border_id\x18\x02 \x01(\tR\aorderId\x12&\n" +
@@ -514,7 +523,8 @@ const file_nakamise_order_v1_order_event_proto_rawDesc = "" +
 	"\n" +
 	"payment_id\x18\x04 \x01(\tR\tpaymentId\x12\x1d\n" +
 	"\n" +
-	"refund_yen\x18\x05 \x01(\x03R\trefundYenB\xda\x01\n" +
+	"refund_yen\x18\x05 \x01(\x03R\trefundYen\x123\n" +
+	"\x05taxes\x18\x06 \x03(\v2\x1d.nakamise.order.v1.TaxSummaryR\x05taxesB\xda\x01\n" +
 	"\x15com.nakamise.order.v1B\x0fOrderEventProtoP\x01ZJgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/order/v1;orderv1\xa2\x02\x03NOX\xaa\x02\x11Nakamise.Order.V1\xca\x02\x11Nakamise\\Order\\V1\xe2\x02\x1dNakamise\\Order\\V1\\GPBMetadata\xea\x02\x13Nakamise::Order::V1b\x06proto3"
 
 var (
@@ -540,16 +550,18 @@ var file_nakamise_order_v1_order_event_proto_goTypes = []any{
 	(*SellerOrder)(nil),         // 6: nakamise.order.v1.SellerOrder
 	(CanceledBy)(0),             // 7: nakamise.order.v1.CanceledBy
 	(*ReturnLine)(nil),          // 8: nakamise.order.v1.ReturnLine
+	(*TaxSummary)(nil),          // 9: nakamise.order.v1.TaxSummary
 }
 var file_nakamise_order_v1_order_event_proto_depIdxs = []int32{
 	6, // 0: nakamise.order.v1.OrderConfirmed.seller_orders:type_name -> nakamise.order.v1.SellerOrder
 	7, // 1: nakamise.order.v1.SellerOrderCanceled.canceled_by:type_name -> nakamise.order.v1.CanceledBy
 	8, // 2: nakamise.order.v1.ReturnApproved.lines:type_name -> nakamise.order.v1.ReturnLine
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	9, // 3: nakamise.order.v1.ReturnCompleted.taxes:type_name -> nakamise.order.v1.TaxSummary
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_order_v1_order_event_proto_init() }

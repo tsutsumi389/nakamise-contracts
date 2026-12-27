@@ -193,6 +193,144 @@ func (x *RefundFailed) GetReturnId() string {
 	return ""
 }
 
+// 出店者への送金が済んだときに出る。
+type PayoutSucceeded struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PayoutId      string                 `protobuf:"bytes,1,opt,name=payout_id,json=payoutId,proto3" json:"payout_id,omitempty"`
+	SettlementId  string                 `protobuf:"bytes,2,opt,name=settlement_id,json=settlementId,proto3" json:"settlement_id,omitempty"`
+	Attempt       int32                  `protobuf:"varint,3,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	AmountYen     int64                  `protobuf:"varint,4,opt,name=amount_yen,json=amountYen,proto3" json:"amount_yen,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PayoutSucceeded) Reset() {
+	*x = PayoutSucceeded{}
+	mi := &file_nakamise_payment_v1_payment_event_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PayoutSucceeded) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PayoutSucceeded) ProtoMessage() {}
+
+func (x *PayoutSucceeded) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_payment_v1_payment_event_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PayoutSucceeded.ProtoReflect.Descriptor instead.
+func (*PayoutSucceeded) Descriptor() ([]byte, []int) {
+	return file_nakamise_payment_v1_payment_event_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *PayoutSucceeded) GetPayoutId() string {
+	if x != nil {
+		return x.PayoutId
+	}
+	return ""
+}
+
+func (x *PayoutSucceeded) GetSettlementId() string {
+	if x != nil {
+		return x.SettlementId
+	}
+	return ""
+}
+
+func (x *PayoutSucceeded) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *PayoutSucceeded) GetAmountYen() int64 {
+	if x != nil {
+		return x.AmountYen
+	}
+	return 0
+}
+
+// 送金をはっきり断られ、運営の対応が要るときに出る。
+type PayoutFailed struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PayoutId      string                 `protobuf:"bytes,1,opt,name=payout_id,json=payoutId,proto3" json:"payout_id,omitempty"`
+	SettlementId  string                 `protobuf:"bytes,2,opt,name=settlement_id,json=settlementId,proto3" json:"settlement_id,omitempty"`
+	Attempt       int32                  `protobuf:"varint,3,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	AmountYen     int64                  `protobuf:"varint,4,opt,name=amount_yen,json=amountYen,proto3" json:"amount_yen,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PayoutFailed) Reset() {
+	*x = PayoutFailed{}
+	mi := &file_nakamise_payment_v1_payment_event_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PayoutFailed) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PayoutFailed) ProtoMessage() {}
+
+func (x *PayoutFailed) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_payment_v1_payment_event_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PayoutFailed.ProtoReflect.Descriptor instead.
+func (*PayoutFailed) Descriptor() ([]byte, []int) {
+	return file_nakamise_payment_v1_payment_event_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PayoutFailed) GetPayoutId() string {
+	if x != nil {
+		return x.PayoutId
+	}
+	return ""
+}
+
+func (x *PayoutFailed) GetSettlementId() string {
+	if x != nil {
+		return x.SettlementId
+	}
+	return ""
+}
+
+func (x *PayoutFailed) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *PayoutFailed) GetAmountYen() int64 {
+	if x != nil {
+		return x.AmountYen
+	}
+	return 0
+}
+
 var File_nakamise_payment_v1_payment_event_proto protoreflect.FileDescriptor
 
 const file_nakamise_payment_v1_payment_event_proto_rawDesc = "" +
@@ -215,7 +353,19 @@ const file_nakamise_payment_v1_payment_event_proto_rawDesc = "" +
 	"\trefund_id\x18\x04 \x01(\tR\brefundId\x12\x1d\n" +
 	"\n" +
 	"amount_yen\x18\x05 \x01(\x03R\tamountYen\x12\x1b\n" +
-	"\treturn_id\x18\x06 \x01(\tR\breturnIdB\xea\x01\n" +
+	"\treturn_id\x18\x06 \x01(\tR\breturnId\"\x8c\x01\n" +
+	"\x0fPayoutSucceeded\x12\x1b\n" +
+	"\tpayout_id\x18\x01 \x01(\tR\bpayoutId\x12#\n" +
+	"\rsettlement_id\x18\x02 \x01(\tR\fsettlementId\x12\x18\n" +
+	"\aattempt\x18\x03 \x01(\x05R\aattempt\x12\x1d\n" +
+	"\n" +
+	"amount_yen\x18\x04 \x01(\x03R\tamountYen\"\x89\x01\n" +
+	"\fPayoutFailed\x12\x1b\n" +
+	"\tpayout_id\x18\x01 \x01(\tR\bpayoutId\x12#\n" +
+	"\rsettlement_id\x18\x02 \x01(\tR\fsettlementId\x12\x18\n" +
+	"\aattempt\x18\x03 \x01(\x05R\aattempt\x12\x1d\n" +
+	"\n" +
+	"amount_yen\x18\x04 \x01(\x03R\tamountYenB\xea\x01\n" +
 	"\x17com.nakamise.payment.v1B\x11PaymentEventProtoP\x01ZNgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/payment/v1;paymentv1\xa2\x02\x03NPX\xaa\x02\x13Nakamise.Payment.V1\xca\x02\x13Nakamise\\Payment\\V1\xe2\x02\x1fNakamise\\Payment\\V1\\GPBMetadata\xea\x02\x15Nakamise::Payment::V1b\x06proto3"
 
 var (
@@ -230,10 +380,12 @@ func file_nakamise_payment_v1_payment_event_proto_rawDescGZIP() []byte {
 	return file_nakamise_payment_v1_payment_event_proto_rawDescData
 }
 
-var file_nakamise_payment_v1_payment_event_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_nakamise_payment_v1_payment_event_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_nakamise_payment_v1_payment_event_proto_goTypes = []any{
 	(*PaymentRefunded)(nil), // 0: nakamise.payment.v1.PaymentRefunded
 	(*RefundFailed)(nil),    // 1: nakamise.payment.v1.RefundFailed
+	(*PayoutSucceeded)(nil), // 2: nakamise.payment.v1.PayoutSucceeded
+	(*PayoutFailed)(nil),    // 3: nakamise.payment.v1.PayoutFailed
 }
 var file_nakamise_payment_v1_payment_event_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -254,7 +406,7 @@ func file_nakamise_payment_v1_payment_event_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_payment_v1_payment_event_proto_rawDesc), len(file_nakamise_payment_v1_payment_event_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
