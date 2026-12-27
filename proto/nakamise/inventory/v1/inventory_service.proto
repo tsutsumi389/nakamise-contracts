@@ -1,0 +1,200 @@
+syntax = "proto3";
+
+package nakamise.inventory.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 店舗ごとの在庫数、入荷、棚卸、注文のための引当を扱う。
+service InventoryService {
+  // 入荷した数を足す。
+  rpc ReceiveStock(ReceiveStockRequest) returns (ReceiveStockResponse);
+  // 棚卸で数えた実際の数に合わせる。
+  rpc CountStock(CountStockRequest) returns (CountStockResponse);
+  rpc ListStocks(ListStocksRequest) returns (ListStocksResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 在庫が動いた履歴を新しい順に返す。
+  rpc ListStockMovements(ListStockMovementsRequest) returns (ListStockMovementsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 販売できる数を返す。登録のないSKUは結果に含めない。
+  rpc BatchGetAvailability(BatchGetAvailabilityRequest) returns (BatchGetAvailabilityResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // 以下は他のサービスだけが使える。
+  // 全明細をまとめて引き当てる。1つでも足りなければ何も引き当てず、足りないSKUを返す。
+  rpc ReserveStock(ReserveStockRequest) returns (ReserveStockResponse);
+  // 引当を確定し、期限をなくす。期限が切れていれば失敗する。
+  rpc ConfirmReservation(ConfirmReservationRequest) returns (ConfirmReservationResponse);
+  // 引当を戻す。確定した後も、出荷の前なら戻せる。
+  rpc ReleaseReservation(ReleaseReservationRequest) returns (ReleaseReservationResponse);
+}
+
+message Stock {
+  string sku_id = 1;
+  string shop_id = 2;
+  string sku_code = 3;
+  string name = 4;
+  // 実際にある数。
+  int64 on_hand = 5;
+  // 注文のために引き当てた数。
+  int64 reserved = 6;
+  // 販売できる数。on_hand から reserved を引いた数。
+  int64 available = 7;
+}
+
+enum MovementKind {
+  MOVEMENT_KIND_UNSPECIFIED = 0;
+  MOVEMENT_KIND_RECEIVED = 1;
+  MOVEMENT_KIND_COUNTED = 2;
+  MOVEMENT_KIND_RESERVED = 3;
+  MOVEMENT_KIND_RELEASED = 4;
+  // 期限が切れて引当を戻した。
+  MOVEMENT_KIND_EXPIRED = 5;
+}
+
+message StockMovement {
+  string sku_id = 1;
+  MovementKind kind = 2;
+  int64 on_hand_delta = 3;
+  int64 reserved_delta = 4;
+  // 引当では注文のID。
+  string reference = 5;
+  string note = 6;
+  google.protobuf.Timestamp occurred_at = 7;
+}
+
+enum ReservationStatus {
+  RESERVATION_STATUS_UNSPECIFIED = 0;
+  // 期限つきで確保している。
+  RESERVATION_STATUS_HELD = 1;
+  RESERVATION_STATUS_CONFIRMED = 2;
+  RESERVATION_STATUS_RELEASED = 3;
+  RESERVATION_STATUS_EXPIRED = 4;
+}
+
+message ReservationLine {
+  string shop_id = 1;
+  string sku_id = 2;
+  int64 quantity = 3;
+  // 店舗別に戻した明細は true。
+  bool released = 4;
+}
+
+message StockReservation {
+  string id = 1;
+  string order_id = 2;
+  ReservationStatus status = 3;
+  repeated ReservationLine lines = 4;
+  google.protobuf.Timestamp expires_at = 5;
+}
+
+message Shortage {
+  string sku_id = 1;
+  int64 requested = 2;
+  int64 available = 3;
+}
+
+message ReceiveStockRequest {
+  string shop_id = 1;
+  string sku_id = 2;
+  int64 quantity = 3;
+  string note = 4;
+  string idempotency_key = 5;
+}
+
+message ReceiveStockResponse {
+  Stock stock = 1;
+}
+
+message CountStockRequest {
+  string shop_id = 1;
+  string sku_id = 2;
+  int64 counted = 3;
+  string note = 4;
+  string idempotency_key = 5;
+}
+
+message CountStockResponse {
+  Stock stock = 1;
+}
+
+message ListStocksRequest {
+  string shop_id = 1;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListStocksResponse {
+  repeated Stock stocks = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+message ListStockMovementsRequest {
+  string shop_id = 1;
+  string sku_id = 2;
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message ListStockMovementsResponse {
+  repeated StockMovement movements = 1;
+  string next_page_token = 2;
+}
+
+message BatchGetAvailabilityRequest {
+  // 最大100件。
+  repeated string sku_ids = 1;
+}
+
+message Availability {
+  string sku_id = 1;
+  int64 available = 2;
+}
+
+message BatchGetAvailabilityResponse {
+  repeated Availability availabilities = 1;
+}
+
+message ReserveLine {
+  string shop_id = 1;
+  string sku_id = 2;
+  int64 quantity = 3;
+}
+
+message ReserveStockRequest {
+  string order_id = 1;
+  // 最大100件。同じSKUは1回だけ入れる。
+  repeated ReserveLine lines = 2;
+  // 引当の期限までの秒数。60 から 3600。0 のときは 900。
+  int32 ttl_seconds = 3;
+  // 引き当てられた後に同じ鍵で送り直すと、最初の結果を返す。
+  string idempotency_key = 4;
+}
+
+message ReserveStockResponse {
+  // 引き当てられなかったときは空。
+  StockReservation reservation = 1;
+  repeated Shortage shortages = 2;
+}
+
+message ConfirmReservationRequest {
+  string reservation_id = 1;
+}
+
+message ConfirmReservationResponse {
+  StockReservation reservation = 1;
+}
+
+message ReleaseReservationRequest {
+  string reservation_id = 1;
+  // 入れると、その店舗の明細だけを戻す。空なら全部を戻す。
+  string shop_id = 2;
+}
+
+message ReleaseReservationResponse {
+  StockReservation reservation = 1;
+}

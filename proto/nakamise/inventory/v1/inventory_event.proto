@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package nakamise.inventory.v1;
+
+// 販売できる数が変わったときに出る。
+message StockChanged {
+  string sku_id = 1;
+  int64 available = 2;
+  // SKUごとに増える番号。届く順番は前後するため、受け取り側は大きい番号を正とする。
+  int64 revision = 3;
+}

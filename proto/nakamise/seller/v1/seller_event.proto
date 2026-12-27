@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package nakamise.seller.v1;
+
+// どのイベントも、店舗のIDは封筒の shop_id に入る。
+// revision は店舗ごとに増える番号。届く順番は前後するため、受け取り側は大きい番号を正とする。
+
+message ShopApproved {
+  int64 revision = 1;
+  string name = 2;
+  // 持ち主のログインID。
+  string owner_subject = 3;
+}
+
+message ShopSuspended {
+  int64 revision = 1;
+}
+
+message ShopResumed {
+  int64 revision = 1;
+}
+
+message ShopClosed {
+  int64 revision = 1;
+}
