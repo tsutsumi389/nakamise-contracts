@@ -50,6 +50,9 @@ const (
 	// OrderServiceCancelSellerOrderProcedure is the fully-qualified name of the OrderService's
 	// CancelSellerOrder RPC.
 	OrderServiceCancelSellerOrderProcedure = "/nakamise.order.v1.OrderService/CancelSellerOrder"
+	// OrderServiceRequestReturnProcedure is the fully-qualified name of the OrderService's
+	// RequestReturn RPC.
+	OrderServiceRequestReturnProcedure = "/nakamise.order.v1.OrderService/RequestReturn"
 	// OrderServiceGetShopOrderProcedure is the fully-qualified name of the OrderService's GetShopOrder
 	// RPC.
 	OrderServiceGetShopOrderProcedure = "/nakamise.order.v1.OrderService/GetShopOrder"
@@ -59,6 +62,15 @@ const (
 	// OrderServiceCancelShopOrderProcedure is the fully-qualified name of the OrderService's
 	// CancelShopOrder RPC.
 	OrderServiceCancelShopOrderProcedure = "/nakamise.order.v1.OrderService/CancelShopOrder"
+	// OrderServiceListShopReturnsProcedure is the fully-qualified name of the OrderService's
+	// ListShopReturns RPC.
+	OrderServiceListShopReturnsProcedure = "/nakamise.order.v1.OrderService/ListShopReturns"
+	// OrderServiceApproveReturnProcedure is the fully-qualified name of the OrderService's
+	// ApproveReturn RPC.
+	OrderServiceApproveReturnProcedure = "/nakamise.order.v1.OrderService/ApproveReturn"
+	// OrderServiceRejectReturnProcedure is the fully-qualified name of the OrderService's RejectReturn
+	// RPC.
+	OrderServiceRejectReturnProcedure = "/nakamise.order.v1.OrderService/RejectReturn"
 )
 
 // OrderServiceClient is a client for the nakamise.order.v1.OrderService service.
@@ -72,16 +84,25 @@ type OrderServiceClient interface {
 	PlaceOrder(context.Context, *connect.Request[v1.PlaceOrderRequest]) (*connect.Response[v1.PlaceOrderResponse], error)
 	// 本人認証の画面から戻った後に、注文の続きを進める。何度呼んでもよい。
 	ResumeOrder(context.Context, *connect.Request[v1.ResumeOrderRequest]) (*connect.Response[v1.ResumeOrderResponse], error)
+	// 他のサービスも使える。
 	GetOrder(context.Context, *connect.Request[v1.GetOrderRequest]) (*connect.Response[v1.GetOrderResponse], error)
 	// 注文を新しい順に返す。成立しなかった注文は含めない。
 	ListOrders(context.Context, *connect.Request[v1.ListOrdersRequest]) (*connect.Response[v1.ListOrdersResponse], error)
-	// 出荷の前の店舗別注文を取り消す。その店舗の分だけを返金する。
+	// 店舗が発送の準備を始める前の店舗別注文を取り消す。その店舗の分だけを返金する。
 	CancelSellerOrder(context.Context, *connect.Request[v1.CancelSellerOrderRequest]) (*connect.Response[v1.CancelSellerOrderResponse], error)
+	// 発送された商品の返品を申し込む。店舗が承認してから、商品を送り返す。
+	// 1つの店舗別注文で、同時に進められる返品は1件。配達が済んでから14日まで申し込める。
+	RequestReturn(context.Context, *connect.Request[v1.RequestReturnRequest]) (*connect.Response[v1.RequestReturnResponse], error)
 	// 以下は店舗が使う。支払いが済んだ店舗別注文だけを返す。
 	GetShopOrder(context.Context, *connect.Request[v1.GetShopOrderRequest]) (*connect.Response[v1.GetShopOrderResponse], error)
 	ListShopOrders(context.Context, *connect.Request[v1.ListShopOrdersRequest]) (*connect.Response[v1.ListShopOrdersResponse], error)
-	// 欠品などで、店舗の側から取り消す。
+	// 欠品などで、店舗の側から取り消す。発送する前だけ使える。
 	CancelShopOrder(context.Context, *connect.Request[v1.CancelShopOrderRequest]) (*connect.Response[v1.CancelShopOrderResponse], error)
+	// 返品の申し込みを新しい順に返す。
+	ListShopReturns(context.Context, *connect.Request[v1.ListShopReturnsRequest]) (*connect.Response[v1.ListShopReturnsResponse], error)
+	// 返品を認める。商品が届いたら FulfillmentService.InspectReturn で検品の結果を登録する。
+	ApproveReturn(context.Context, *connect.Request[v1.ApproveReturnRequest]) (*connect.Response[v1.ApproveReturnResponse], error)
+	RejectReturn(context.Context, *connect.Request[v1.RejectReturnRequest]) (*connect.Response[v1.RejectReturnResponse], error)
 }
 
 // NewOrderServiceClient constructs a client for the nakamise.order.v1.OrderService service. By
@@ -140,6 +161,12 @@ func NewOrderServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(orderServiceMethods.ByName("CancelSellerOrder")),
 			connect.WithClientOptions(opts...),
 		),
+		requestReturn: connect.NewClient[v1.RequestReturnRequest, v1.RequestReturnResponse](
+			httpClient,
+			baseURL+OrderServiceRequestReturnProcedure,
+			connect.WithSchema(orderServiceMethods.ByName("RequestReturn")),
+			connect.WithClientOptions(opts...),
+		),
 		getShopOrder: connect.NewClient[v1.GetShopOrderRequest, v1.GetShopOrderResponse](
 			httpClient,
 			baseURL+OrderServiceGetShopOrderProcedure,
@@ -160,6 +187,25 @@ func NewOrderServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(orderServiceMethods.ByName("CancelShopOrder")),
 			connect.WithClientOptions(opts...),
 		),
+		listShopReturns: connect.NewClient[v1.ListShopReturnsRequest, v1.ListShopReturnsResponse](
+			httpClient,
+			baseURL+OrderServiceListShopReturnsProcedure,
+			connect.WithSchema(orderServiceMethods.ByName("ListShopReturns")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		approveReturn: connect.NewClient[v1.ApproveReturnRequest, v1.ApproveReturnResponse](
+			httpClient,
+			baseURL+OrderServiceApproveReturnProcedure,
+			connect.WithSchema(orderServiceMethods.ByName("ApproveReturn")),
+			connect.WithClientOptions(opts...),
+		),
+		rejectReturn: connect.NewClient[v1.RejectReturnRequest, v1.RejectReturnResponse](
+			httpClient,
+			baseURL+OrderServiceRejectReturnProcedure,
+			connect.WithSchema(orderServiceMethods.ByName("RejectReturn")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -172,9 +218,13 @@ type orderServiceClient struct {
 	getOrder          *connect.Client[v1.GetOrderRequest, v1.GetOrderResponse]
 	listOrders        *connect.Client[v1.ListOrdersRequest, v1.ListOrdersResponse]
 	cancelSellerOrder *connect.Client[v1.CancelSellerOrderRequest, v1.CancelSellerOrderResponse]
+	requestReturn     *connect.Client[v1.RequestReturnRequest, v1.RequestReturnResponse]
 	getShopOrder      *connect.Client[v1.GetShopOrderRequest, v1.GetShopOrderResponse]
 	listShopOrders    *connect.Client[v1.ListShopOrdersRequest, v1.ListShopOrdersResponse]
 	cancelShopOrder   *connect.Client[v1.CancelShopOrderRequest, v1.CancelShopOrderResponse]
+	listShopReturns   *connect.Client[v1.ListShopReturnsRequest, v1.ListShopReturnsResponse]
+	approveReturn     *connect.Client[v1.ApproveReturnRequest, v1.ApproveReturnResponse]
+	rejectReturn      *connect.Client[v1.RejectReturnRequest, v1.RejectReturnResponse]
 }
 
 // GetCart calls nakamise.order.v1.OrderService.GetCart.
@@ -212,6 +262,11 @@ func (c *orderServiceClient) CancelSellerOrder(ctx context.Context, req *connect
 	return c.cancelSellerOrder.CallUnary(ctx, req)
 }
 
+// RequestReturn calls nakamise.order.v1.OrderService.RequestReturn.
+func (c *orderServiceClient) RequestReturn(ctx context.Context, req *connect.Request[v1.RequestReturnRequest]) (*connect.Response[v1.RequestReturnResponse], error) {
+	return c.requestReturn.CallUnary(ctx, req)
+}
+
 // GetShopOrder calls nakamise.order.v1.OrderService.GetShopOrder.
 func (c *orderServiceClient) GetShopOrder(ctx context.Context, req *connect.Request[v1.GetShopOrderRequest]) (*connect.Response[v1.GetShopOrderResponse], error) {
 	return c.getShopOrder.CallUnary(ctx, req)
@@ -227,6 +282,21 @@ func (c *orderServiceClient) CancelShopOrder(ctx context.Context, req *connect.R
 	return c.cancelShopOrder.CallUnary(ctx, req)
 }
 
+// ListShopReturns calls nakamise.order.v1.OrderService.ListShopReturns.
+func (c *orderServiceClient) ListShopReturns(ctx context.Context, req *connect.Request[v1.ListShopReturnsRequest]) (*connect.Response[v1.ListShopReturnsResponse], error) {
+	return c.listShopReturns.CallUnary(ctx, req)
+}
+
+// ApproveReturn calls nakamise.order.v1.OrderService.ApproveReturn.
+func (c *orderServiceClient) ApproveReturn(ctx context.Context, req *connect.Request[v1.ApproveReturnRequest]) (*connect.Response[v1.ApproveReturnResponse], error) {
+	return c.approveReturn.CallUnary(ctx, req)
+}
+
+// RejectReturn calls nakamise.order.v1.OrderService.RejectReturn.
+func (c *orderServiceClient) RejectReturn(ctx context.Context, req *connect.Request[v1.RejectReturnRequest]) (*connect.Response[v1.RejectReturnResponse], error) {
+	return c.rejectReturn.CallUnary(ctx, req)
+}
+
 // OrderServiceHandler is an implementation of the nakamise.order.v1.OrderService service.
 type OrderServiceHandler interface {
 	// カートと注文は、呼び出した本人のものだけを扱う。
@@ -238,16 +308,25 @@ type OrderServiceHandler interface {
 	PlaceOrder(context.Context, *connect.Request[v1.PlaceOrderRequest]) (*connect.Response[v1.PlaceOrderResponse], error)
 	// 本人認証の画面から戻った後に、注文の続きを進める。何度呼んでもよい。
 	ResumeOrder(context.Context, *connect.Request[v1.ResumeOrderRequest]) (*connect.Response[v1.ResumeOrderResponse], error)
+	// 他のサービスも使える。
 	GetOrder(context.Context, *connect.Request[v1.GetOrderRequest]) (*connect.Response[v1.GetOrderResponse], error)
 	// 注文を新しい順に返す。成立しなかった注文は含めない。
 	ListOrders(context.Context, *connect.Request[v1.ListOrdersRequest]) (*connect.Response[v1.ListOrdersResponse], error)
-	// 出荷の前の店舗別注文を取り消す。その店舗の分だけを返金する。
+	// 店舗が発送の準備を始める前の店舗別注文を取り消す。その店舗の分だけを返金する。
 	CancelSellerOrder(context.Context, *connect.Request[v1.CancelSellerOrderRequest]) (*connect.Response[v1.CancelSellerOrderResponse], error)
+	// 発送された商品の返品を申し込む。店舗が承認してから、商品を送り返す。
+	// 1つの店舗別注文で、同時に進められる返品は1件。配達が済んでから14日まで申し込める。
+	RequestReturn(context.Context, *connect.Request[v1.RequestReturnRequest]) (*connect.Response[v1.RequestReturnResponse], error)
 	// 以下は店舗が使う。支払いが済んだ店舗別注文だけを返す。
 	GetShopOrder(context.Context, *connect.Request[v1.GetShopOrderRequest]) (*connect.Response[v1.GetShopOrderResponse], error)
 	ListShopOrders(context.Context, *connect.Request[v1.ListShopOrdersRequest]) (*connect.Response[v1.ListShopOrdersResponse], error)
-	// 欠品などで、店舗の側から取り消す。
+	// 欠品などで、店舗の側から取り消す。発送する前だけ使える。
 	CancelShopOrder(context.Context, *connect.Request[v1.CancelShopOrderRequest]) (*connect.Response[v1.CancelShopOrderResponse], error)
+	// 返品の申し込みを新しい順に返す。
+	ListShopReturns(context.Context, *connect.Request[v1.ListShopReturnsRequest]) (*connect.Response[v1.ListShopReturnsResponse], error)
+	// 返品を認める。商品が届いたら FulfillmentService.InspectReturn で検品の結果を登録する。
+	ApproveReturn(context.Context, *connect.Request[v1.ApproveReturnRequest]) (*connect.Response[v1.ApproveReturnResponse], error)
+	RejectReturn(context.Context, *connect.Request[v1.RejectReturnRequest]) (*connect.Response[v1.RejectReturnResponse], error)
 }
 
 // NewOrderServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -302,6 +381,12 @@ func NewOrderServiceHandler(svc OrderServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(orderServiceMethods.ByName("CancelSellerOrder")),
 		connect.WithHandlerOptions(opts...),
 	)
+	orderServiceRequestReturnHandler := connect.NewUnaryHandler(
+		OrderServiceRequestReturnProcedure,
+		svc.RequestReturn,
+		connect.WithSchema(orderServiceMethods.ByName("RequestReturn")),
+		connect.WithHandlerOptions(opts...),
+	)
 	orderServiceGetShopOrderHandler := connect.NewUnaryHandler(
 		OrderServiceGetShopOrderProcedure,
 		svc.GetShopOrder,
@@ -322,6 +407,25 @@ func NewOrderServiceHandler(svc OrderServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(orderServiceMethods.ByName("CancelShopOrder")),
 		connect.WithHandlerOptions(opts...),
 	)
+	orderServiceListShopReturnsHandler := connect.NewUnaryHandler(
+		OrderServiceListShopReturnsProcedure,
+		svc.ListShopReturns,
+		connect.WithSchema(orderServiceMethods.ByName("ListShopReturns")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	orderServiceApproveReturnHandler := connect.NewUnaryHandler(
+		OrderServiceApproveReturnProcedure,
+		svc.ApproveReturn,
+		connect.WithSchema(orderServiceMethods.ByName("ApproveReturn")),
+		connect.WithHandlerOptions(opts...),
+	)
+	orderServiceRejectReturnHandler := connect.NewUnaryHandler(
+		OrderServiceRejectReturnProcedure,
+		svc.RejectReturn,
+		connect.WithSchema(orderServiceMethods.ByName("RejectReturn")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/nakamise.order.v1.OrderService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case OrderServiceGetCartProcedure:
@@ -338,12 +442,20 @@ func NewOrderServiceHandler(svc OrderServiceHandler, opts ...connect.HandlerOpti
 			orderServiceListOrdersHandler.ServeHTTP(w, r)
 		case OrderServiceCancelSellerOrderProcedure:
 			orderServiceCancelSellerOrderHandler.ServeHTTP(w, r)
+		case OrderServiceRequestReturnProcedure:
+			orderServiceRequestReturnHandler.ServeHTTP(w, r)
 		case OrderServiceGetShopOrderProcedure:
 			orderServiceGetShopOrderHandler.ServeHTTP(w, r)
 		case OrderServiceListShopOrdersProcedure:
 			orderServiceListShopOrdersHandler.ServeHTTP(w, r)
 		case OrderServiceCancelShopOrderProcedure:
 			orderServiceCancelShopOrderHandler.ServeHTTP(w, r)
+		case OrderServiceListShopReturnsProcedure:
+			orderServiceListShopReturnsHandler.ServeHTTP(w, r)
+		case OrderServiceApproveReturnProcedure:
+			orderServiceApproveReturnHandler.ServeHTTP(w, r)
+		case OrderServiceRejectReturnProcedure:
+			orderServiceRejectReturnHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -381,6 +493,10 @@ func (UnimplementedOrderServiceHandler) CancelSellerOrder(context.Context, *conn
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.order.v1.OrderService.CancelSellerOrder is not implemented"))
 }
 
+func (UnimplementedOrderServiceHandler) RequestReturn(context.Context, *connect.Request[v1.RequestReturnRequest]) (*connect.Response[v1.RequestReturnResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.order.v1.OrderService.RequestReturn is not implemented"))
+}
+
 func (UnimplementedOrderServiceHandler) GetShopOrder(context.Context, *connect.Request[v1.GetShopOrderRequest]) (*connect.Response[v1.GetShopOrderResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.order.v1.OrderService.GetShopOrder is not implemented"))
 }
@@ -391,4 +507,16 @@ func (UnimplementedOrderServiceHandler) ListShopOrders(context.Context, *connect
 
 func (UnimplementedOrderServiceHandler) CancelShopOrder(context.Context, *connect.Request[v1.CancelShopOrderRequest]) (*connect.Response[v1.CancelShopOrderResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.order.v1.OrderService.CancelShopOrder is not implemented"))
+}
+
+func (UnimplementedOrderServiceHandler) ListShopReturns(context.Context, *connect.Request[v1.ListShopReturnsRequest]) (*connect.Response[v1.ListShopReturnsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.order.v1.OrderService.ListShopReturns is not implemented"))
+}
+
+func (UnimplementedOrderServiceHandler) ApproveReturn(context.Context, *connect.Request[v1.ApproveReturnRequest]) (*connect.Response[v1.ApproveReturnResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.order.v1.OrderService.ApproveReturn is not implemented"))
+}
+
+func (UnimplementedOrderServiceHandler) RejectReturn(context.Context, *connect.Request[v1.RejectReturnRequest]) (*connect.Response[v1.RejectReturnResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.order.v1.OrderService.RejectReturn is not implemented"))
 }

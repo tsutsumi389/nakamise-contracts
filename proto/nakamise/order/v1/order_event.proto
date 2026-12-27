@@ -27,3 +27,34 @@ message SellerOrderCanceled {
   int64 refund_yen = 5;
   CanceledBy canceled_by = 6;
 }
+
+// お客さまが返品を申し込んだときに出る。返品のイベントも、店舗は封筒の shop_id で表す。
+message ReturnRequested {
+  string return_id = 1;
+  string order_id = 2;
+  string seller_order_id = 3;
+}
+
+// 店舗が返品を認めたときに出る。fulfillment は、戻る商品の検品を待つ。
+message ReturnApproved {
+  string return_id = 1;
+  string order_id = 2;
+  string seller_order_id = 3;
+  repeated ReturnLine lines = 4;
+}
+
+message ReturnRejected {
+  string return_id = 1;
+  string order_id = 2;
+  string seller_order_id = 3;
+}
+
+// 検品の結果から、返金の額を決めたときに出る。payment は refund_yen を返金する。
+message ReturnCompleted {
+  string return_id = 1;
+  string order_id = 2;
+  string seller_order_id = 3;
+  string payment_id = 4;
+  // 返品を受け入れなかったときは 0。
+  int64 refund_yen = 5;
+}

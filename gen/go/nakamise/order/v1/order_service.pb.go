@@ -199,6 +199,10 @@ const (
 	// 注文が成立し、出荷を待っている。
 	SellerOrderStatus_SELLER_ORDER_STATUS_CONFIRMED SellerOrderStatus = 2
 	SellerOrderStatus_SELLER_ORDER_STATUS_CANCELED  SellerOrderStatus = 3
+	// 店舗が発送の準備を始めた。お客さまの側からは取り消せない。
+	SellerOrderStatus_SELLER_ORDER_STATUS_PREPARING SellerOrderStatus = 4
+	SellerOrderStatus_SELLER_ORDER_STATUS_SHIPPED   SellerOrderStatus = 5
+	SellerOrderStatus_SELLER_ORDER_STATUS_DELIVERED SellerOrderStatus = 6
 )
 
 // Enum value maps for SellerOrderStatus.
@@ -208,12 +212,18 @@ var (
 		1: "SELLER_ORDER_STATUS_PENDING",
 		2: "SELLER_ORDER_STATUS_CONFIRMED",
 		3: "SELLER_ORDER_STATUS_CANCELED",
+		4: "SELLER_ORDER_STATUS_PREPARING",
+		5: "SELLER_ORDER_STATUS_SHIPPED",
+		6: "SELLER_ORDER_STATUS_DELIVERED",
 	}
 	SellerOrderStatus_value = map[string]int32{
 		"SELLER_ORDER_STATUS_UNSPECIFIED": 0,
 		"SELLER_ORDER_STATUS_PENDING":     1,
 		"SELLER_ORDER_STATUS_CONFIRMED":   2,
 		"SELLER_ORDER_STATUS_CANCELED":    3,
+		"SELLER_ORDER_STATUS_PREPARING":   4,
+		"SELLER_ORDER_STATUS_SHIPPED":     5,
+		"SELLER_ORDER_STATUS_DELIVERED":   6,
 	}
 )
 
@@ -294,6 +304,126 @@ func (x CanceledBy) Number() protoreflect.EnumNumber {
 // Deprecated: Use CanceledBy.Descriptor instead.
 func (CanceledBy) EnumDescriptor() ([]byte, []int) {
 	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{4}
+}
+
+type ReturnStatus int32
+
+const (
+	ReturnStatus_RETURN_STATUS_UNSPECIFIED ReturnStatus = 0
+	// 店舗の返事を待っている。
+	ReturnStatus_RETURN_STATUS_REQUESTED ReturnStatus = 1
+	// 店舗が認めた。商品が戻るのを待っている。
+	ReturnStatus_RETURN_STATUS_APPROVED ReturnStatus = 2
+	ReturnStatus_RETURN_STATUS_REJECTED ReturnStatus = 3
+	// 検品が済み、返金を進めている。
+	ReturnStatus_RETURN_STATUS_REFUNDING ReturnStatus = 4
+	ReturnStatus_RETURN_STATUS_REFUNDED  ReturnStatus = 5
+	// 検品の結果、返品を受け入れなかった。返金はない。
+	ReturnStatus_RETURN_STATUS_NOT_ACCEPTED ReturnStatus = 6
+)
+
+// Enum value maps for ReturnStatus.
+var (
+	ReturnStatus_name = map[int32]string{
+		0: "RETURN_STATUS_UNSPECIFIED",
+		1: "RETURN_STATUS_REQUESTED",
+		2: "RETURN_STATUS_APPROVED",
+		3: "RETURN_STATUS_REJECTED",
+		4: "RETURN_STATUS_REFUNDING",
+		5: "RETURN_STATUS_REFUNDED",
+		6: "RETURN_STATUS_NOT_ACCEPTED",
+	}
+	ReturnStatus_value = map[string]int32{
+		"RETURN_STATUS_UNSPECIFIED":  0,
+		"RETURN_STATUS_REQUESTED":    1,
+		"RETURN_STATUS_APPROVED":     2,
+		"RETURN_STATUS_REJECTED":     3,
+		"RETURN_STATUS_REFUNDING":    4,
+		"RETURN_STATUS_REFUNDED":     5,
+		"RETURN_STATUS_NOT_ACCEPTED": 6,
+	}
+)
+
+func (x ReturnStatus) Enum() *ReturnStatus {
+	p := new(ReturnStatus)
+	*p = x
+	return p
+}
+
+func (x ReturnStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ReturnStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_nakamise_order_v1_order_service_proto_enumTypes[5].Descriptor()
+}
+
+func (ReturnStatus) Type() protoreflect.EnumType {
+	return &file_nakamise_order_v1_order_service_proto_enumTypes[5]
+}
+
+func (x ReturnStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ReturnStatus.Descriptor instead.
+func (ReturnStatus) EnumDescriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{5}
+}
+
+type ReturnReason int32
+
+const (
+	ReturnReason_RETURN_REASON_UNSPECIFIED ReturnReason = 0
+	// 壊れている、または汚れている。
+	ReturnReason_RETURN_REASON_DEFECTIVE ReturnReason = 1
+	// 注文と違う商品が届いた。
+	ReturnReason_RETURN_REASON_WRONG_ITEM ReturnReason = 2
+	// 思っていたものと違うなど、お客さまの都合。
+	ReturnReason_RETURN_REASON_CHANGED_MIND ReturnReason = 3
+)
+
+// Enum value maps for ReturnReason.
+var (
+	ReturnReason_name = map[int32]string{
+		0: "RETURN_REASON_UNSPECIFIED",
+		1: "RETURN_REASON_DEFECTIVE",
+		2: "RETURN_REASON_WRONG_ITEM",
+		3: "RETURN_REASON_CHANGED_MIND",
+	}
+	ReturnReason_value = map[string]int32{
+		"RETURN_REASON_UNSPECIFIED":  0,
+		"RETURN_REASON_DEFECTIVE":    1,
+		"RETURN_REASON_WRONG_ITEM":   2,
+		"RETURN_REASON_CHANGED_MIND": 3,
+	}
+)
+
+func (x ReturnReason) Enum() *ReturnReason {
+	p := new(ReturnReason)
+	*p = x
+	return p
+}
+
+func (x ReturnReason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ReturnReason) Descriptor() protoreflect.EnumDescriptor {
+	return file_nakamise_order_v1_order_service_proto_enumTypes[6].Descriptor()
+}
+
+func (ReturnReason) Type() protoreflect.EnumType {
+	return &file_nakamise_order_v1_order_service_proto_enumTypes[6]
+}
+
+func (x ReturnReason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ReturnReason.Descriptor instead.
+func (ReturnReason) EnumDescriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{6}
 }
 
 type CartLine struct {
@@ -640,6 +770,258 @@ func (x *ShippingAddress) GetPhoneNumber() string {
 	return ""
 }
 
+type ReturnLine struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	SkuId    string                 `protobuf:"bytes,1,opt,name=sku_id,json=skuId,proto3" json:"sku_id,omitempty"`
+	Quantity int64                  `protobuf:"varint,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	// 検品で受け入れた数。
+	AcceptedQuantity int64 `protobuf:"varint,3,opt,name=accepted_quantity,json=acceptedQuantity,proto3" json:"accepted_quantity,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReturnLine) Reset() {
+	*x = ReturnLine{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnLine) ProtoMessage() {}
+
+func (x *ReturnLine) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnLine.ProtoReflect.Descriptor instead.
+func (*ReturnLine) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ReturnLine) GetSkuId() string {
+	if x != nil {
+		return x.SkuId
+	}
+	return ""
+}
+
+func (x *ReturnLine) GetQuantity() int64 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+func (x *ReturnLine) GetAcceptedQuantity() int64 {
+	if x != nil {
+		return x.AcceptedQuantity
+	}
+	return 0
+}
+
+type Return struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	SellerOrderId string                 `protobuf:"bytes,2,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
+	Status        ReturnStatus           `protobuf:"varint,3,opt,name=status,proto3,enum=nakamise.order.v1.ReturnStatus" json:"status,omitempty"`
+	Reason        ReturnReason           `protobuf:"varint,4,opt,name=reason,proto3,enum=nakamise.order.v1.ReturnReason" json:"reason,omitempty"`
+	// お客さまが書いた説明。
+	Detail string        `protobuf:"bytes,5,opt,name=detail,proto3" json:"detail,omitempty"`
+	Lines  []*ReturnLine `protobuf:"bytes,6,rep,name=lines,proto3" json:"lines,omitempty"`
+	// 店舗からお客さまへ。断る理由か、検品で気付いたこと。
+	ShopNote string `protobuf:"bytes,7,opt,name=shop_note,json=shopNote,proto3" json:"shop_note,omitempty"`
+	// 検品で決まった返金の額。商品の代金に、店舗の責任ですべてを返すときだけ送料を加える。
+	RefundYen     int64                  `protobuf:"varint,8,opt,name=refund_yen,json=refundYen,proto3" json:"refund_yen,omitempty"`
+	RequestedAt   *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=requested_at,json=requestedAt,proto3" json:"requested_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Return) Reset() {
+	*x = Return{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Return) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Return) ProtoMessage() {}
+
+func (x *Return) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Return.ProtoReflect.Descriptor instead.
+func (*Return) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *Return) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Return) GetSellerOrderId() string {
+	if x != nil {
+		return x.SellerOrderId
+	}
+	return ""
+}
+
+func (x *Return) GetStatus() ReturnStatus {
+	if x != nil {
+		return x.Status
+	}
+	return ReturnStatus_RETURN_STATUS_UNSPECIFIED
+}
+
+func (x *Return) GetReason() ReturnReason {
+	if x != nil {
+		return x.Reason
+	}
+	return ReturnReason_RETURN_REASON_UNSPECIFIED
+}
+
+func (x *Return) GetDetail() string {
+	if x != nil {
+		return x.Detail
+	}
+	return ""
+}
+
+func (x *Return) GetLines() []*ReturnLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *Return) GetShopNote() string {
+	if x != nil {
+		return x.ShopNote
+	}
+	return ""
+}
+
+func (x *Return) GetRefundYen() int64 {
+	if x != nil {
+		return x.RefundYen
+	}
+	return 0
+}
+
+func (x *Return) GetRequestedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RequestedAt
+	}
+	return nil
+}
+
+// 発送の様子。
+type Delivery struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 運送会社の名前。
+	CarrierName    string `protobuf:"bytes,1,opt,name=carrier_name,json=carrierName,proto3" json:"carrier_name,omitempty"`
+	TrackingNumber string `protobuf:"bytes,2,opt,name=tracking_number,json=trackingNumber,proto3" json:"tracking_number,omitempty"`
+	// 運送会社の追跡の画面。案内できないときは空。
+	TrackingUrl string                 `protobuf:"bytes,3,opt,name=tracking_url,json=trackingUrl,proto3" json:"tracking_url,omitempty"`
+	ShippedAt   *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=shipped_at,json=shippedAt,proto3" json:"shipped_at,omitempty"`
+	// 配達が済むまで空。
+	DeliveredAt   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=delivered_at,json=deliveredAt,proto3" json:"delivered_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Delivery) Reset() {
+	*x = Delivery{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Delivery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Delivery) ProtoMessage() {}
+
+func (x *Delivery) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Delivery.ProtoReflect.Descriptor instead.
+func (*Delivery) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *Delivery) GetCarrierName() string {
+	if x != nil {
+		return x.CarrierName
+	}
+	return ""
+}
+
+func (x *Delivery) GetTrackingNumber() string {
+	if x != nil {
+		return x.TrackingNumber
+	}
+	return ""
+}
+
+func (x *Delivery) GetTrackingUrl() string {
+	if x != nil {
+		return x.TrackingUrl
+	}
+	return ""
+}
+
+func (x *Delivery) GetShippedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ShippedAt
+	}
+	return nil
+}
+
+func (x *Delivery) GetDeliveredAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DeliveredAt
+	}
+	return nil
+}
+
 // 注文したときの内容の写し。後から商品が変わっても変えない。
 type OrderLine struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -658,7 +1040,7 @@ type OrderLine struct {
 
 func (x *OrderLine) Reset() {
 	*x = OrderLine{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[4]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -670,7 +1052,7 @@ func (x *OrderLine) String() string {
 func (*OrderLine) ProtoMessage() {}
 
 func (x *OrderLine) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[4]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -683,7 +1065,7 @@ func (x *OrderLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderLine.ProtoReflect.Descriptor instead.
 func (*OrderLine) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{4}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *OrderLine) GetSkuId() string {
@@ -765,7 +1147,7 @@ type TaxSummary struct {
 
 func (x *TaxSummary) Reset() {
 	*x = TaxSummary{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[5]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -777,7 +1159,7 @@ func (x *TaxSummary) String() string {
 func (*TaxSummary) ProtoMessage() {}
 
 func (x *TaxSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[5]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -790,7 +1172,7 @@ func (x *TaxSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaxSummary.ProtoReflect.Descriptor instead.
 func (*TaxSummary) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{5}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *TaxSummary) GetTaxCategory() v1.TaxCategory {
@@ -835,14 +1217,22 @@ type SellerOrder struct {
 	CanceledBy     CanceledBy             `protobuf:"varint,10,opt,name=canceled_by,json=canceledBy,proto3,enum=nakamise.order.v1.CanceledBy" json:"canceled_by,omitempty"`
 	CancelReason   string                 `protobuf:"bytes,11,opt,name=cancel_reason,json=cancelReason,proto3" json:"cancel_reason,omitempty"`
 	// 返金が済んだ額。
-	RefundedYen   int64 `protobuf:"varint,12,opt,name=refunded_yen,json=refundedYen,proto3" json:"refunded_yen,omitempty"`
+	RefundedYen int64 `protobuf:"varint,12,opt,name=refunded_yen,json=refundedYen,proto3" json:"refunded_yen,omitempty"`
+	// 発送するまで空。
+	Delivery *Delivery `protobuf:"bytes,13,opt,name=delivery,proto3" json:"delivery,omitempty"`
+	// 新しい順。
+	Returns []*Return `protobuf:"bytes,14,rep,name=returns,proto3" json:"returns,omitempty"`
+	// お客さまが、いま取り消せるとき true。
+	Cancelable bool `protobuf:"varint,15,opt,name=cancelable,proto3" json:"cancelable,omitempty"`
+	// お客さまが、いま返品を申し込めるとき true。
+	Returnable    bool `protobuf:"varint,16,opt,name=returnable,proto3" json:"returnable,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SellerOrder) Reset() {
 	*x = SellerOrder{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[6]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -854,7 +1244,7 @@ func (x *SellerOrder) String() string {
 func (*SellerOrder) ProtoMessage() {}
 
 func (x *SellerOrder) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[6]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -867,7 +1257,7 @@ func (x *SellerOrder) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SellerOrder.ProtoReflect.Descriptor instead.
 func (*SellerOrder) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{6}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *SellerOrder) GetId() string {
@@ -954,6 +1344,34 @@ func (x *SellerOrder) GetRefundedYen() int64 {
 	return 0
 }
 
+func (x *SellerOrder) GetDelivery() *Delivery {
+	if x != nil {
+		return x.Delivery
+	}
+	return nil
+}
+
+func (x *SellerOrder) GetReturns() []*Return {
+	if x != nil {
+		return x.Returns
+	}
+	return nil
+}
+
+func (x *SellerOrder) GetCancelable() bool {
+	if x != nil {
+		return x.Cancelable
+	}
+	return false
+}
+
+func (x *SellerOrder) GetReturnable() bool {
+	if x != nil {
+		return x.Returnable
+	}
+	return false
+}
+
 type Order struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -966,13 +1384,15 @@ type Order struct {
 	TotalYen        int64                  `protobuf:"varint,6,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
 	ShippingAddress *ShippingAddress       `protobuf:"bytes,7,opt,name=shipping_address,json=shippingAddress,proto3" json:"shipping_address,omitempty"`
 	PlacedAt        *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=placed_at,json=placedAt,proto3" json:"placed_at,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// 注文した人のID。他のサービスにだけ返す。
+	BuyerSubject  string `protobuf:"bytes,9,opt,name=buyer_subject,json=buyerSubject,proto3" json:"buyer_subject,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Order) Reset() {
 	*x = Order{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[7]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -984,7 +1404,7 @@ func (x *Order) String() string {
 func (*Order) ProtoMessage() {}
 
 func (x *Order) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[7]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -997,7 +1417,7 @@ func (x *Order) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Order.ProtoReflect.Descriptor instead.
 func (*Order) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{7}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Order) GetId() string {
@@ -1056,6 +1476,13 @@ func (x *Order) GetPlacedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Order) GetBuyerSubject() string {
+	if x != nil {
+		return x.BuyerSubject
+	}
+	return ""
+}
+
 // 店舗に見せる注文。自分の店舗の分と、発送に要る届け先だけを含む。
 type ShopOrder struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
@@ -1070,7 +1497,7 @@ type ShopOrder struct {
 
 func (x *ShopOrder) Reset() {
 	*x = ShopOrder{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[8]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1082,7 +1509,7 @@ func (x *ShopOrder) String() string {
 func (*ShopOrder) ProtoMessage() {}
 
 func (x *ShopOrder) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[8]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1095,7 +1522,7 @@ func (x *ShopOrder) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShopOrder.ProtoReflect.Descriptor instead.
 func (*ShopOrder) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{8}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ShopOrder) GetOrderNumber() string {
@@ -1134,7 +1561,7 @@ type GetCartRequest struct {
 
 func (x *GetCartRequest) Reset() {
 	*x = GetCartRequest{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[9]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1146,7 +1573,7 @@ func (x *GetCartRequest) String() string {
 func (*GetCartRequest) ProtoMessage() {}
 
 func (x *GetCartRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[9]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1159,7 +1586,7 @@ func (x *GetCartRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCartRequest.ProtoReflect.Descriptor instead.
 func (*GetCartRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{9}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{12}
 }
 
 type GetCartResponse struct {
@@ -1171,7 +1598,7 @@ type GetCartResponse struct {
 
 func (x *GetCartResponse) Reset() {
 	*x = GetCartResponse{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[10]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1183,7 +1610,7 @@ func (x *GetCartResponse) String() string {
 func (*GetCartResponse) ProtoMessage() {}
 
 func (x *GetCartResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[10]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1196,7 +1623,7 @@ func (x *GetCartResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCartResponse.ProtoReflect.Descriptor instead.
 func (*GetCartResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{10}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetCartResponse) GetCart() *Cart {
@@ -1217,7 +1644,7 @@ type SetCartItemRequest struct {
 
 func (x *SetCartItemRequest) Reset() {
 	*x = SetCartItemRequest{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[11]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1229,7 +1656,7 @@ func (x *SetCartItemRequest) String() string {
 func (*SetCartItemRequest) ProtoMessage() {}
 
 func (x *SetCartItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[11]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1242,7 +1669,7 @@ func (x *SetCartItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetCartItemRequest.ProtoReflect.Descriptor instead.
 func (*SetCartItemRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{11}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *SetCartItemRequest) GetSkuId() string {
@@ -1268,7 +1695,7 @@ type SetCartItemResponse struct {
 
 func (x *SetCartItemResponse) Reset() {
 	*x = SetCartItemResponse{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[12]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1280,7 +1707,7 @@ func (x *SetCartItemResponse) String() string {
 func (*SetCartItemResponse) ProtoMessage() {}
 
 func (x *SetCartItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[12]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1293,7 +1720,7 @@ func (x *SetCartItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetCartItemResponse.ProtoReflect.Descriptor instead.
 func (*SetCartItemResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{12}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *SetCartItemResponse) GetCart() *Cart {
@@ -1323,7 +1750,7 @@ type PlaceOrderRequest struct {
 
 func (x *PlaceOrderRequest) Reset() {
 	*x = PlaceOrderRequest{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[13]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1335,7 +1762,7 @@ func (x *PlaceOrderRequest) String() string {
 func (*PlaceOrderRequest) ProtoMessage() {}
 
 func (x *PlaceOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[13]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1348,7 +1775,7 @@ func (x *PlaceOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaceOrderRequest.ProtoReflect.Descriptor instead.
 func (*PlaceOrderRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{13}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *PlaceOrderRequest) GetLines() []*PlaceOrderLine {
@@ -1403,7 +1830,7 @@ type PlaceOrderLine struct {
 
 func (x *PlaceOrderLine) Reset() {
 	*x = PlaceOrderLine{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[14]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1415,7 +1842,7 @@ func (x *PlaceOrderLine) String() string {
 func (*PlaceOrderLine) ProtoMessage() {}
 
 func (x *PlaceOrderLine) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[14]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1428,7 +1855,7 @@ func (x *PlaceOrderLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaceOrderLine.ProtoReflect.Descriptor instead.
 func (*PlaceOrderLine) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{14}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *PlaceOrderLine) GetSkuId() string {
@@ -1459,7 +1886,7 @@ type PlaceOrderResponse struct {
 
 func (x *PlaceOrderResponse) Reset() {
 	*x = PlaceOrderResponse{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[15]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1471,7 +1898,7 @@ func (x *PlaceOrderResponse) String() string {
 func (*PlaceOrderResponse) ProtoMessage() {}
 
 func (x *PlaceOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[15]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1484,7 +1911,7 @@ func (x *PlaceOrderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaceOrderResponse.ProtoReflect.Descriptor instead.
 func (*PlaceOrderResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{15}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *PlaceOrderResponse) GetOrder() *Order {
@@ -1517,7 +1944,7 @@ type ResumeOrderRequest struct {
 
 func (x *ResumeOrderRequest) Reset() {
 	*x = ResumeOrderRequest{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[16]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1529,7 +1956,7 @@ func (x *ResumeOrderRequest) String() string {
 func (*ResumeOrderRequest) ProtoMessage() {}
 
 func (x *ResumeOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[16]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1542,7 +1969,7 @@ func (x *ResumeOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeOrderRequest.ProtoReflect.Descriptor instead.
 func (*ResumeOrderRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{16}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ResumeOrderRequest) GetOrderId() string {
@@ -1563,7 +1990,7 @@ type ResumeOrderResponse struct {
 
 func (x *ResumeOrderResponse) Reset() {
 	*x = ResumeOrderResponse{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[17]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1575,7 +2002,7 @@ func (x *ResumeOrderResponse) String() string {
 func (*ResumeOrderResponse) ProtoMessage() {}
 
 func (x *ResumeOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[17]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1588,7 +2015,7 @@ func (x *ResumeOrderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeOrderResponse.ProtoReflect.Descriptor instead.
 func (*ResumeOrderResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{17}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ResumeOrderResponse) GetOrder() *Order {
@@ -1614,7 +2041,7 @@ type GetOrderRequest struct {
 
 func (x *GetOrderRequest) Reset() {
 	*x = GetOrderRequest{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[18]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1626,7 +2053,7 @@ func (x *GetOrderRequest) String() string {
 func (*GetOrderRequest) ProtoMessage() {}
 
 func (x *GetOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[18]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1639,7 +2066,7 @@ func (x *GetOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOrderRequest.ProtoReflect.Descriptor instead.
 func (*GetOrderRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{18}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GetOrderRequest) GetOrderId() string {
@@ -1658,7 +2085,7 @@ type GetOrderResponse struct {
 
 func (x *GetOrderResponse) Reset() {
 	*x = GetOrderResponse{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[19]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1670,7 +2097,7 @@ func (x *GetOrderResponse) String() string {
 func (*GetOrderResponse) ProtoMessage() {}
 
 func (x *GetOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[19]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1683,7 +2110,7 @@ func (x *GetOrderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOrderResponse.ProtoReflect.Descriptor instead.
 func (*GetOrderResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{19}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetOrderResponse) GetOrder() *Order {
@@ -1704,7 +2131,7 @@ type ListOrdersRequest struct {
 
 func (x *ListOrdersRequest) Reset() {
 	*x = ListOrdersRequest{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[20]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1716,7 +2143,7 @@ func (x *ListOrdersRequest) String() string {
 func (*ListOrdersRequest) ProtoMessage() {}
 
 func (x *ListOrdersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[20]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1729,7 +2156,7 @@ func (x *ListOrdersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOrdersRequest.ProtoReflect.Descriptor instead.
 func (*ListOrdersRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{20}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListOrdersRequest) GetPageSize() int32 {
@@ -1757,7 +2184,7 @@ type ListOrdersResponse struct {
 
 func (x *ListOrdersResponse) Reset() {
 	*x = ListOrdersResponse{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[21]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1769,7 +2196,7 @@ func (x *ListOrdersResponse) String() string {
 func (*ListOrdersResponse) ProtoMessage() {}
 
 func (x *ListOrdersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[21]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1782,7 +2209,7 @@ func (x *ListOrdersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOrdersResponse.ProtoReflect.Descriptor instead.
 func (*ListOrdersResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{21}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ListOrdersResponse) GetOrders() []*Order {
@@ -1808,7 +2235,7 @@ type CancelSellerOrderRequest struct {
 
 func (x *CancelSellerOrderRequest) Reset() {
 	*x = CancelSellerOrderRequest{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[22]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1820,7 +2247,7 @@ func (x *CancelSellerOrderRequest) String() string {
 func (*CancelSellerOrderRequest) ProtoMessage() {}
 
 func (x *CancelSellerOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[22]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1833,7 +2260,7 @@ func (x *CancelSellerOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelSellerOrderRequest.ProtoReflect.Descriptor instead.
 func (*CancelSellerOrderRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{22}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *CancelSellerOrderRequest) GetSellerOrderId() string {
@@ -1852,7 +2279,7 @@ type CancelSellerOrderResponse struct {
 
 func (x *CancelSellerOrderResponse) Reset() {
 	*x = CancelSellerOrderResponse{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[23]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1864,7 +2291,7 @@ func (x *CancelSellerOrderResponse) String() string {
 func (*CancelSellerOrderResponse) ProtoMessage() {}
 
 func (x *CancelSellerOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[23]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1877,7 +2304,7 @@ func (x *CancelSellerOrderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelSellerOrderResponse.ProtoReflect.Descriptor instead.
 func (*CancelSellerOrderResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{23}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *CancelSellerOrderResponse) GetOrder() *Order {
@@ -1897,7 +2324,7 @@ type GetShopOrderRequest struct {
 
 func (x *GetShopOrderRequest) Reset() {
 	*x = GetShopOrderRequest{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[24]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1909,7 +2336,7 @@ func (x *GetShopOrderRequest) String() string {
 func (*GetShopOrderRequest) ProtoMessage() {}
 
 func (x *GetShopOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[24]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1922,7 +2349,7 @@ func (x *GetShopOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetShopOrderRequest.ProtoReflect.Descriptor instead.
 func (*GetShopOrderRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{24}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetShopOrderRequest) GetShopId() string {
@@ -1948,7 +2375,7 @@ type GetShopOrderResponse struct {
 
 func (x *GetShopOrderResponse) Reset() {
 	*x = GetShopOrderResponse{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[25]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1960,7 +2387,7 @@ func (x *GetShopOrderResponse) String() string {
 func (*GetShopOrderResponse) ProtoMessage() {}
 
 func (x *GetShopOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[25]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1973,7 +2400,7 @@ func (x *GetShopOrderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetShopOrderResponse.ProtoReflect.Descriptor instead.
 func (*GetShopOrderResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{25}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GetShopOrderResponse) GetOrder() *ShopOrder {
@@ -1997,7 +2424,7 @@ type ListShopOrdersRequest struct {
 
 func (x *ListShopOrdersRequest) Reset() {
 	*x = ListShopOrdersRequest{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[26]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2009,7 +2436,7 @@ func (x *ListShopOrdersRequest) String() string {
 func (*ListShopOrdersRequest) ProtoMessage() {}
 
 func (x *ListShopOrdersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[26]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2022,7 +2449,7 @@ func (x *ListShopOrdersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListShopOrdersRequest.ProtoReflect.Descriptor instead.
 func (*ListShopOrdersRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{26}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListShopOrdersRequest) GetShopId() string {
@@ -2063,7 +2490,7 @@ type ListShopOrdersResponse struct {
 
 func (x *ListShopOrdersResponse) Reset() {
 	*x = ListShopOrdersResponse{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[27]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2075,7 +2502,7 @@ func (x *ListShopOrdersResponse) String() string {
 func (*ListShopOrdersResponse) ProtoMessage() {}
 
 func (x *ListShopOrdersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[27]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2088,7 +2515,7 @@ func (x *ListShopOrdersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListShopOrdersResponse.ProtoReflect.Descriptor instead.
 func (*ListShopOrdersResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{27}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListShopOrdersResponse) GetOrders() []*ShopOrder {
@@ -2117,7 +2544,7 @@ type CancelShopOrderRequest struct {
 
 func (x *CancelShopOrderRequest) Reset() {
 	*x = CancelShopOrderRequest{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[28]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2129,7 +2556,7 @@ func (x *CancelShopOrderRequest) String() string {
 func (*CancelShopOrderRequest) ProtoMessage() {}
 
 func (x *CancelShopOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[28]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2142,7 +2569,7 @@ func (x *CancelShopOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelShopOrderRequest.ProtoReflect.Descriptor instead.
 func (*CancelShopOrderRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{28}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *CancelShopOrderRequest) GetShopId() string {
@@ -2175,7 +2602,7 @@ type CancelShopOrderResponse struct {
 
 func (x *CancelShopOrderResponse) Reset() {
 	*x = CancelShopOrderResponse{}
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[29]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2187,7 +2614,7 @@ func (x *CancelShopOrderResponse) String() string {
 func (*CancelShopOrderResponse) ProtoMessage() {}
 
 func (x *CancelShopOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[29]
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2200,7 +2627,7 @@ func (x *CancelShopOrderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelShopOrderResponse.ProtoReflect.Descriptor instead.
 func (*CancelShopOrderResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{29}
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *CancelShopOrderResponse) GetOrder() *ShopOrder {
@@ -2208,6 +2635,548 @@ func (x *CancelShopOrderResponse) GetOrder() *ShopOrder {
 		return x.Order
 	}
 	return nil
+}
+
+type RequestReturnRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SellerOrderId string                 `protobuf:"bytes,1,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
+	Lines         []*RequestReturnLine   `protobuf:"bytes,2,rep,name=lines,proto3" json:"lines,omitempty"`
+	Reason        ReturnReason           `protobuf:"varint,3,opt,name=reason,proto3,enum=nakamise.order.v1.ReturnReason" json:"reason,omitempty"`
+	// 1から500文字。
+	Detail string `protobuf:"bytes,4,opt,name=detail,proto3" json:"detail,omitempty"`
+	// 同じ鍵で送り直すと、二重に申し込まず最初の申し込みを含む注文を返す。
+	IdempotencyKey string `protobuf:"bytes,5,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RequestReturnRequest) Reset() {
+	*x = RequestReturnRequest{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestReturnRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestReturnRequest) ProtoMessage() {}
+
+func (x *RequestReturnRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestReturnRequest.ProtoReflect.Descriptor instead.
+func (*RequestReturnRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *RequestReturnRequest) GetSellerOrderId() string {
+	if x != nil {
+		return x.SellerOrderId
+	}
+	return ""
+}
+
+func (x *RequestReturnRequest) GetLines() []*RequestReturnLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *RequestReturnRequest) GetReason() ReturnReason {
+	if x != nil {
+		return x.Reason
+	}
+	return ReturnReason_RETURN_REASON_UNSPECIFIED
+}
+
+func (x *RequestReturnRequest) GetDetail() string {
+	if x != nil {
+		return x.Detail
+	}
+	return ""
+}
+
+func (x *RequestReturnRequest) GetIdempotencyKey() string {
+	if x != nil {
+		return x.IdempotencyKey
+	}
+	return ""
+}
+
+type RequestReturnLine struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SkuId         string                 `protobuf:"bytes,1,opt,name=sku_id,json=skuId,proto3" json:"sku_id,omitempty"`
+	Quantity      int64                  `protobuf:"varint,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestReturnLine) Reset() {
+	*x = RequestReturnLine{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestReturnLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestReturnLine) ProtoMessage() {}
+
+func (x *RequestReturnLine) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestReturnLine.ProtoReflect.Descriptor instead.
+func (*RequestReturnLine) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *RequestReturnLine) GetSkuId() string {
+	if x != nil {
+		return x.SkuId
+	}
+	return ""
+}
+
+func (x *RequestReturnLine) GetQuantity() int64 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+type RequestReturnResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Order         *Order                 `protobuf:"bytes,1,opt,name=order,proto3" json:"order,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RequestReturnResponse) Reset() {
+	*x = RequestReturnResponse{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestReturnResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestReturnResponse) ProtoMessage() {}
+
+func (x *RequestReturnResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestReturnResponse.ProtoReflect.Descriptor instead.
+func (*RequestReturnResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *RequestReturnResponse) GetOrder() *Order {
+	if x != nil {
+		return x.Order
+	}
+	return nil
+}
+
+// 返品と、それを含む店舗別注文。返送には要らないので、届け先は入れない。
+type ShopReturn struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Return        *Return                `protobuf:"bytes,1,opt,name=return,proto3" json:"return,omitempty"`
+	OrderNumber   string                 `protobuf:"bytes,2,opt,name=order_number,json=orderNumber,proto3" json:"order_number,omitempty"`
+	SellerOrder   *SellerOrder           `protobuf:"bytes,3,opt,name=seller_order,json=sellerOrder,proto3" json:"seller_order,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopReturn) Reset() {
+	*x = ShopReturn{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopReturn) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopReturn) ProtoMessage() {}
+
+func (x *ShopReturn) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopReturn.ProtoReflect.Descriptor instead.
+func (*ShopReturn) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *ShopReturn) GetReturn() *Return {
+	if x != nil {
+		return x.Return
+	}
+	return nil
+}
+
+func (x *ShopReturn) GetOrderNumber() string {
+	if x != nil {
+		return x.OrderNumber
+	}
+	return ""
+}
+
+func (x *ShopReturn) GetSellerOrder() *SellerOrder {
+	if x != nil {
+		return x.SellerOrder
+	}
+	return nil
+}
+
+type ListShopReturnsRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	ShopId string                 `protobuf:"bytes,1,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	// UNSPECIFIED ならすべて。
+	Status ReturnStatus `protobuf:"varint,2,opt,name=status,proto3,enum=nakamise.order.v1.ReturnStatus" json:"status,omitempty"`
+	// 返す件数。0 のときは 50、上限は 100。
+	PageSize      int32  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string `protobuf:"bytes,4,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListShopReturnsRequest) Reset() {
+	*x = ListShopReturnsRequest{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListShopReturnsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListShopReturnsRequest) ProtoMessage() {}
+
+func (x *ListShopReturnsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListShopReturnsRequest.ProtoReflect.Descriptor instead.
+func (*ListShopReturnsRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *ListShopReturnsRequest) GetShopId() string {
+	if x != nil {
+		return x.ShopId
+	}
+	return ""
+}
+
+func (x *ListShopReturnsRequest) GetStatus() ReturnStatus {
+	if x != nil {
+		return x.Status
+	}
+	return ReturnStatus_RETURN_STATUS_UNSPECIFIED
+}
+
+func (x *ListShopReturnsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListShopReturnsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+type ListShopReturnsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Returns       []*ShopReturn          `protobuf:"bytes,1,rep,name=returns,proto3" json:"returns,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListShopReturnsResponse) Reset() {
+	*x = ListShopReturnsResponse{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListShopReturnsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListShopReturnsResponse) ProtoMessage() {}
+
+func (x *ListShopReturnsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListShopReturnsResponse.ProtoReflect.Descriptor instead.
+func (*ListShopReturnsResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *ListShopReturnsResponse) GetReturns() []*ShopReturn {
+	if x != nil {
+		return x.Returns
+	}
+	return nil
+}
+
+func (x *ListShopReturnsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+type ApproveReturnRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopId        string                 `protobuf:"bytes,1,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	ReturnId      string                 `protobuf:"bytes,2,opt,name=return_id,json=returnId,proto3" json:"return_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApproveReturnRequest) Reset() {
+	*x = ApproveReturnRequest{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApproveReturnRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApproveReturnRequest) ProtoMessage() {}
+
+func (x *ApproveReturnRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApproveReturnRequest.ProtoReflect.Descriptor instead.
+func (*ApproveReturnRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *ApproveReturnRequest) GetShopId() string {
+	if x != nil {
+		return x.ShopId
+	}
+	return ""
+}
+
+func (x *ApproveReturnRequest) GetReturnId() string {
+	if x != nil {
+		return x.ReturnId
+	}
+	return ""
+}
+
+type ApproveReturnResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApproveReturnResponse) Reset() {
+	*x = ApproveReturnResponse{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApproveReturnResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApproveReturnResponse) ProtoMessage() {}
+
+func (x *ApproveReturnResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApproveReturnResponse.ProtoReflect.Descriptor instead.
+func (*ApproveReturnResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{40}
+}
+
+type RejectReturnRequest struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	ShopId   string                 `protobuf:"bytes,1,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	ReturnId string                 `protobuf:"bytes,2,opt,name=return_id,json=returnId,proto3" json:"return_id,omitempty"`
+	// お客さまにも見せる。1から200文字。
+	Reason        string `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RejectReturnRequest) Reset() {
+	*x = RejectReturnRequest{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RejectReturnRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RejectReturnRequest) ProtoMessage() {}
+
+func (x *RejectReturnRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RejectReturnRequest.ProtoReflect.Descriptor instead.
+func (*RejectReturnRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *RejectReturnRequest) GetShopId() string {
+	if x != nil {
+		return x.ShopId
+	}
+	return ""
+}
+
+func (x *RejectReturnRequest) GetReturnId() string {
+	if x != nil {
+		return x.ReturnId
+	}
+	return ""
+}
+
+func (x *RejectReturnRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type RejectReturnResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RejectReturnResponse) Reset() {
+	*x = RejectReturnResponse{}
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RejectReturnResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RejectReturnResponse) ProtoMessage() {}
+
+func (x *RejectReturnResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_service_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RejectReturnResponse.ProtoReflect.Descriptor instead.
+func (*RejectReturnResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_service_proto_rawDescGZIP(), []int{42}
 }
 
 var File_nakamise_order_v1_order_service_proto protoreflect.FileDescriptor
@@ -2246,7 +3215,30 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"prefecture\x12#\n" +
 	"\raddress_line1\x18\x04 \x01(\tR\faddressLine1\x12#\n" +
 	"\raddress_line2\x18\x05 \x01(\tR\faddressLine2\x12!\n" +
-	"\fphone_number\x18\x06 \x01(\tR\vphoneNumber\"\xc2\x02\n" +
+	"\fphone_number\x18\x06 \x01(\tR\vphoneNumber\"l\n" +
+	"\n" +
+	"ReturnLine\x12\x15\n" +
+	"\x06sku_id\x18\x01 \x01(\tR\x05skuId\x12\x1a\n" +
+	"\bquantity\x18\x02 \x01(\x03R\bquantity\x12+\n" +
+	"\x11accepted_quantity\x18\x03 \x01(\x03R\x10acceptedQuantity\"\xfa\x02\n" +
+	"\x06Return\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
+	"\x0fseller_order_id\x18\x02 \x01(\tR\rsellerOrderId\x127\n" +
+	"\x06status\x18\x03 \x01(\x0e2\x1f.nakamise.order.v1.ReturnStatusR\x06status\x127\n" +
+	"\x06reason\x18\x04 \x01(\x0e2\x1f.nakamise.order.v1.ReturnReasonR\x06reason\x12\x16\n" +
+	"\x06detail\x18\x05 \x01(\tR\x06detail\x123\n" +
+	"\x05lines\x18\x06 \x03(\v2\x1d.nakamise.order.v1.ReturnLineR\x05lines\x12\x1b\n" +
+	"\tshop_note\x18\a \x01(\tR\bshopNote\x12\x1d\n" +
+	"\n" +
+	"refund_yen\x18\b \x01(\x03R\trefundYen\x12=\n" +
+	"\frequested_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\vrequestedAt\"\xf3\x01\n" +
+	"\bDelivery\x12!\n" +
+	"\fcarrier_name\x18\x01 \x01(\tR\vcarrierName\x12'\n" +
+	"\x0ftracking_number\x18\x02 \x01(\tR\x0etrackingNumber\x12!\n" +
+	"\ftracking_url\x18\x03 \x01(\tR\vtrackingUrl\x129\n" +
+	"\n" +
+	"shipped_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tshippedAt\x12=\n" +
+	"\fdelivered_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\vdeliveredAt\"\xc2\x02\n" +
 	"\tOrderLine\x12\x15\n" +
 	"\x06sku_id\x18\x01 \x01(\tR\x05skuId\x12\x1d\n" +
 	"\n" +
@@ -2265,7 +3257,7 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\brate_bps\x18\x02 \x01(\x05R\arateBps\x12\x1f\n" +
 	"\vtaxable_yen\x18\x03 \x01(\x03R\n" +
 	"taxableYen\x12\x17\n" +
-	"\atax_yen\x18\x04 \x01(\x03R\x06taxYen\"\xf1\x03\n" +
+	"\atax_yen\x18\x04 \x01(\x03R\x06taxYen\"\x9f\x05\n" +
 	"\vSellerOrder\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\ashop_id\x18\x02 \x01(\tR\x06shopId\x12\x1b\n" +
@@ -2280,7 +3272,15 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	" \x01(\x0e2\x1d.nakamise.order.v1.CanceledByR\n" +
 	"canceledBy\x12#\n" +
 	"\rcancel_reason\x18\v \x01(\tR\fcancelReason\x12!\n" +
-	"\frefunded_yen\x18\f \x01(\x03R\vrefundedYen\"\x9f\x03\n" +
+	"\frefunded_yen\x18\f \x01(\x03R\vrefundedYen\x127\n" +
+	"\bdelivery\x18\r \x01(\v2\x1b.nakamise.order.v1.DeliveryR\bdelivery\x123\n" +
+	"\areturns\x18\x0e \x03(\v2\x19.nakamise.order.v1.ReturnR\areturns\x12\x1e\n" +
+	"\n" +
+	"cancelable\x18\x0f \x01(\bR\n" +
+	"cancelable\x12\x1e\n" +
+	"\n" +
+	"returnable\x18\x10 \x01(\bR\n" +
+	"returnable\"\xc4\x03\n" +
 	"\x05Order\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06number\x18\x02 \x01(\tR\x06number\x126\n" +
@@ -2289,7 +3289,8 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\rseller_orders\x18\x05 \x03(\v2\x1e.nakamise.order.v1.SellerOrderR\fsellerOrders\x12\x1b\n" +
 	"\ttotal_yen\x18\x06 \x01(\x03R\btotalYen\x12M\n" +
 	"\x10shipping_address\x18\a \x01(\v2\".nakamise.order.v1.ShippingAddressR\x0fshippingAddress\x127\n" +
-	"\tplaced_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\bplacedAt\"\xf9\x01\n" +
+	"\tplaced_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\bplacedAt\x12#\n" +
+	"\rbuyer_subject\x18\t \x01(\tR\fbuyerSubject\"\xf9\x01\n" +
 	"\tShopOrder\x12!\n" +
 	"\forder_number\x18\x01 \x01(\tR\vorderNumber\x12A\n" +
 	"\fseller_order\x18\x02 \x01(\v2\x1e.nakamise.order.v1.SellerOrderR\vsellerOrder\x12M\n" +
@@ -2359,7 +3360,41 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\x0fseller_order_id\x18\x02 \x01(\tR\rsellerOrderId\x12\x16\n" +
 	"\x06reason\x18\x03 \x01(\tR\x06reason\"M\n" +
 	"\x17CancelShopOrderResponse\x122\n" +
-	"\x05order\x18\x01 \x01(\v2\x1c.nakamise.order.v1.ShopOrderR\x05order*\x87\x01\n" +
+	"\x05order\x18\x01 \x01(\v2\x1c.nakamise.order.v1.ShopOrderR\x05order\"\xf4\x01\n" +
+	"\x14RequestReturnRequest\x12&\n" +
+	"\x0fseller_order_id\x18\x01 \x01(\tR\rsellerOrderId\x12:\n" +
+	"\x05lines\x18\x02 \x03(\v2$.nakamise.order.v1.RequestReturnLineR\x05lines\x127\n" +
+	"\x06reason\x18\x03 \x01(\x0e2\x1f.nakamise.order.v1.ReturnReasonR\x06reason\x12\x16\n" +
+	"\x06detail\x18\x04 \x01(\tR\x06detail\x12'\n" +
+	"\x0fidempotency_key\x18\x05 \x01(\tR\x0eidempotencyKey\"F\n" +
+	"\x11RequestReturnLine\x12\x15\n" +
+	"\x06sku_id\x18\x01 \x01(\tR\x05skuId\x12\x1a\n" +
+	"\bquantity\x18\x02 \x01(\x03R\bquantity\"G\n" +
+	"\x15RequestReturnResponse\x12.\n" +
+	"\x05order\x18\x01 \x01(\v2\x18.nakamise.order.v1.OrderR\x05order\"\xa5\x01\n" +
+	"\n" +
+	"ShopReturn\x121\n" +
+	"\x06return\x18\x01 \x01(\v2\x19.nakamise.order.v1.ReturnR\x06return\x12!\n" +
+	"\forder_number\x18\x02 \x01(\tR\vorderNumber\x12A\n" +
+	"\fseller_order\x18\x03 \x01(\v2\x1e.nakamise.order.v1.SellerOrderR\vsellerOrder\"\xa6\x01\n" +
+	"\x16ListShopReturnsRequest\x12\x17\n" +
+	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x127\n" +
+	"\x06status\x18\x02 \x01(\x0e2\x1f.nakamise.order.v1.ReturnStatusR\x06status\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x04 \x01(\tR\tpageToken\"z\n" +
+	"\x17ListShopReturnsResponse\x127\n" +
+	"\areturns\x18\x01 \x03(\v2\x1d.nakamise.order.v1.ShopReturnR\areturns\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"L\n" +
+	"\x14ApproveReturnRequest\x12\x17\n" +
+	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12\x1b\n" +
+	"\treturn_id\x18\x02 \x01(\tR\breturnId\"\x17\n" +
+	"\x15ApproveReturnResponse\"c\n" +
+	"\x13RejectReturnRequest\x12\x17\n" +
+	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12\x1b\n" +
+	"\treturn_id\x18\x02 \x01(\tR\breturnId\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\"\x16\n" +
+	"\x14RejectReturnResponse*\x87\x01\n" +
 	"\tCartIssue\x12\x1a\n" +
 	"\x16CART_ISSUE_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aCART_ISSUE_NOT_PURCHASABLE\x10\x01\x12\x1b\n" +
@@ -2375,18 +3410,35 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"%ORDER_FAILURE_REASON_PAYMENT_DECLINED\x10\x01\x12.\n" +
 	"*ORDER_FAILURE_REASON_AUTHENTICATION_FAILED\x10\x02\x12 \n" +
 	"\x1cORDER_FAILURE_REASON_EXPIRED\x10\x03\x12%\n" +
-	"!ORDER_FAILURE_REASON_OUT_OF_STOCK\x10\x04*\x9e\x01\n" +
+	"!ORDER_FAILURE_REASON_OUT_OF_STOCK\x10\x04*\x85\x02\n" +
 	"\x11SellerOrderStatus\x12#\n" +
 	"\x1fSELLER_ORDER_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bSELLER_ORDER_STATUS_PENDING\x10\x01\x12!\n" +
 	"\x1dSELLER_ORDER_STATUS_CONFIRMED\x10\x02\x12 \n" +
-	"\x1cSELLER_ORDER_STATUS_CANCELED\x10\x03*m\n" +
+	"\x1cSELLER_ORDER_STATUS_CANCELED\x10\x03\x12!\n" +
+	"\x1dSELLER_ORDER_STATUS_PREPARING\x10\x04\x12\x1f\n" +
+	"\x1bSELLER_ORDER_STATUS_SHIPPED\x10\x05\x12!\n" +
+	"\x1dSELLER_ORDER_STATUS_DELIVERED\x10\x06*m\n" +
 	"\n" +
 	"CanceledBy\x12\x1b\n" +
 	"\x17CANCELED_BY_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11CANCELED_BY_BUYER\x10\x01\x12\x14\n" +
 	"\x10CANCELED_BY_SHOP\x10\x02\x12\x15\n" +
-	"\x11CANCELED_BY_STAFF\x10\x032\xe2\a\n" +
+	"\x11CANCELED_BY_STAFF\x10\x03*\xdb\x01\n" +
+	"\fReturnStatus\x12\x1d\n" +
+	"\x19RETURN_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17RETURN_STATUS_REQUESTED\x10\x01\x12\x1a\n" +
+	"\x16RETURN_STATUS_APPROVED\x10\x02\x12\x1a\n" +
+	"\x16RETURN_STATUS_REJECTED\x10\x03\x12\x1b\n" +
+	"\x17RETURN_STATUS_REFUNDING\x10\x04\x12\x1a\n" +
+	"\x16RETURN_STATUS_REFUNDED\x10\x05\x12\x1e\n" +
+	"\x1aRETURN_STATUS_NOT_ACCEPTED\x10\x06*\x88\x01\n" +
+	"\fReturnReason\x12\x1d\n" +
+	"\x19RETURN_REASON_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17RETURN_REASON_DEFECTIVE\x10\x01\x12\x1c\n" +
+	"\x18RETURN_REASON_WRONG_ITEM\x10\x02\x12\x1e\n" +
+	"\x1aRETURN_REASON_CHANGED_MIND\x10\x032\xfa\n" +
+	"\n" +
 	"\fOrderService\x12U\n" +
 	"\aGetCart\x12!.nakamise.order.v1.GetCartRequest\x1a\".nakamise.order.v1.GetCartResponse\"\x03\x90\x02\x01\x12\\\n" +
 	"\vSetCartItem\x12%.nakamise.order.v1.SetCartItemRequest\x1a&.nakamise.order.v1.SetCartItemResponse\x12Y\n" +
@@ -2396,10 +3448,14 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\bGetOrder\x12\".nakamise.order.v1.GetOrderRequest\x1a#.nakamise.order.v1.GetOrderResponse\"\x03\x90\x02\x01\x12^\n" +
 	"\n" +
 	"ListOrders\x12$.nakamise.order.v1.ListOrdersRequest\x1a%.nakamise.order.v1.ListOrdersResponse\"\x03\x90\x02\x01\x12n\n" +
-	"\x11CancelSellerOrder\x12+.nakamise.order.v1.CancelSellerOrderRequest\x1a,.nakamise.order.v1.CancelSellerOrderResponse\x12d\n" +
+	"\x11CancelSellerOrder\x12+.nakamise.order.v1.CancelSellerOrderRequest\x1a,.nakamise.order.v1.CancelSellerOrderResponse\x12b\n" +
+	"\rRequestReturn\x12'.nakamise.order.v1.RequestReturnRequest\x1a(.nakamise.order.v1.RequestReturnResponse\x12d\n" +
 	"\fGetShopOrder\x12&.nakamise.order.v1.GetShopOrderRequest\x1a'.nakamise.order.v1.GetShopOrderResponse\"\x03\x90\x02\x01\x12j\n" +
 	"\x0eListShopOrders\x12(.nakamise.order.v1.ListShopOrdersRequest\x1a).nakamise.order.v1.ListShopOrdersResponse\"\x03\x90\x02\x01\x12h\n" +
-	"\x0fCancelShopOrder\x12).nakamise.order.v1.CancelShopOrderRequest\x1a*.nakamise.order.v1.CancelShopOrderResponseB\xdc\x01\n" +
+	"\x0fCancelShopOrder\x12).nakamise.order.v1.CancelShopOrderRequest\x1a*.nakamise.order.v1.CancelShopOrderResponse\x12m\n" +
+	"\x0fListShopReturns\x12).nakamise.order.v1.ListShopReturnsRequest\x1a*.nakamise.order.v1.ListShopReturnsResponse\"\x03\x90\x02\x01\x12b\n" +
+	"\rApproveReturn\x12'.nakamise.order.v1.ApproveReturnRequest\x1a(.nakamise.order.v1.ApproveReturnResponse\x12_\n" +
+	"\fRejectReturn\x12&.nakamise.order.v1.RejectReturnRequest\x1a'.nakamise.order.v1.RejectReturnResponseB\xdc\x01\n" +
 	"\x15com.nakamise.order.v1B\x11OrderServiceProtoP\x01ZJgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/order/v1;orderv1\xa2\x02\x03NOX\xaa\x02\x11Nakamise.Order.V1\xca\x02\x11Nakamise\\Order\\V1\xe2\x02\x1dNakamise\\Order\\V1\\GPBMetadata\xea\x02\x13Nakamise::Order::V1b\x06proto3"
 
 var (
@@ -2414,104 +3470,142 @@ func file_nakamise_order_v1_order_service_proto_rawDescGZIP() []byte {
 	return file_nakamise_order_v1_order_service_proto_rawDescData
 }
 
-var file_nakamise_order_v1_order_service_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_nakamise_order_v1_order_service_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
+var file_nakamise_order_v1_order_service_proto_enumTypes = make([]protoimpl.EnumInfo, 7)
+var file_nakamise_order_v1_order_service_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
 var file_nakamise_order_v1_order_service_proto_goTypes = []any{
 	(CartIssue)(0),                    // 0: nakamise.order.v1.CartIssue
 	(OrderStatus)(0),                  // 1: nakamise.order.v1.OrderStatus
 	(OrderFailureReason)(0),           // 2: nakamise.order.v1.OrderFailureReason
 	(SellerOrderStatus)(0),            // 3: nakamise.order.v1.SellerOrderStatus
 	(CanceledBy)(0),                   // 4: nakamise.order.v1.CanceledBy
-	(*CartLine)(nil),                  // 5: nakamise.order.v1.CartLine
-	(*CartShop)(nil),                  // 6: nakamise.order.v1.CartShop
-	(*Cart)(nil),                      // 7: nakamise.order.v1.Cart
-	(*ShippingAddress)(nil),           // 8: nakamise.order.v1.ShippingAddress
-	(*OrderLine)(nil),                 // 9: nakamise.order.v1.OrderLine
-	(*TaxSummary)(nil),                // 10: nakamise.order.v1.TaxSummary
-	(*SellerOrder)(nil),               // 11: nakamise.order.v1.SellerOrder
-	(*Order)(nil),                     // 12: nakamise.order.v1.Order
-	(*ShopOrder)(nil),                 // 13: nakamise.order.v1.ShopOrder
-	(*GetCartRequest)(nil),            // 14: nakamise.order.v1.GetCartRequest
-	(*GetCartResponse)(nil),           // 15: nakamise.order.v1.GetCartResponse
-	(*SetCartItemRequest)(nil),        // 16: nakamise.order.v1.SetCartItemRequest
-	(*SetCartItemResponse)(nil),       // 17: nakamise.order.v1.SetCartItemResponse
-	(*PlaceOrderRequest)(nil),         // 18: nakamise.order.v1.PlaceOrderRequest
-	(*PlaceOrderLine)(nil),            // 19: nakamise.order.v1.PlaceOrderLine
-	(*PlaceOrderResponse)(nil),        // 20: nakamise.order.v1.PlaceOrderResponse
-	(*ResumeOrderRequest)(nil),        // 21: nakamise.order.v1.ResumeOrderRequest
-	(*ResumeOrderResponse)(nil),       // 22: nakamise.order.v1.ResumeOrderResponse
-	(*GetOrderRequest)(nil),           // 23: nakamise.order.v1.GetOrderRequest
-	(*GetOrderResponse)(nil),          // 24: nakamise.order.v1.GetOrderResponse
-	(*ListOrdersRequest)(nil),         // 25: nakamise.order.v1.ListOrdersRequest
-	(*ListOrdersResponse)(nil),        // 26: nakamise.order.v1.ListOrdersResponse
-	(*CancelSellerOrderRequest)(nil),  // 27: nakamise.order.v1.CancelSellerOrderRequest
-	(*CancelSellerOrderResponse)(nil), // 28: nakamise.order.v1.CancelSellerOrderResponse
-	(*GetShopOrderRequest)(nil),       // 29: nakamise.order.v1.GetShopOrderRequest
-	(*GetShopOrderResponse)(nil),      // 30: nakamise.order.v1.GetShopOrderResponse
-	(*ListShopOrdersRequest)(nil),     // 31: nakamise.order.v1.ListShopOrdersRequest
-	(*ListShopOrdersResponse)(nil),    // 32: nakamise.order.v1.ListShopOrdersResponse
-	(*CancelShopOrderRequest)(nil),    // 33: nakamise.order.v1.CancelShopOrderRequest
-	(*CancelShopOrderResponse)(nil),   // 34: nakamise.order.v1.CancelShopOrderResponse
-	(v1.TaxCategory)(0),               // 35: nakamise.catalog.v1.TaxCategory
-	(*timestamppb.Timestamp)(nil),     // 36: google.protobuf.Timestamp
+	(ReturnStatus)(0),                 // 5: nakamise.order.v1.ReturnStatus
+	(ReturnReason)(0),                 // 6: nakamise.order.v1.ReturnReason
+	(*CartLine)(nil),                  // 7: nakamise.order.v1.CartLine
+	(*CartShop)(nil),                  // 8: nakamise.order.v1.CartShop
+	(*Cart)(nil),                      // 9: nakamise.order.v1.Cart
+	(*ShippingAddress)(nil),           // 10: nakamise.order.v1.ShippingAddress
+	(*ReturnLine)(nil),                // 11: nakamise.order.v1.ReturnLine
+	(*Return)(nil),                    // 12: nakamise.order.v1.Return
+	(*Delivery)(nil),                  // 13: nakamise.order.v1.Delivery
+	(*OrderLine)(nil),                 // 14: nakamise.order.v1.OrderLine
+	(*TaxSummary)(nil),                // 15: nakamise.order.v1.TaxSummary
+	(*SellerOrder)(nil),               // 16: nakamise.order.v1.SellerOrder
+	(*Order)(nil),                     // 17: nakamise.order.v1.Order
+	(*ShopOrder)(nil),                 // 18: nakamise.order.v1.ShopOrder
+	(*GetCartRequest)(nil),            // 19: nakamise.order.v1.GetCartRequest
+	(*GetCartResponse)(nil),           // 20: nakamise.order.v1.GetCartResponse
+	(*SetCartItemRequest)(nil),        // 21: nakamise.order.v1.SetCartItemRequest
+	(*SetCartItemResponse)(nil),       // 22: nakamise.order.v1.SetCartItemResponse
+	(*PlaceOrderRequest)(nil),         // 23: nakamise.order.v1.PlaceOrderRequest
+	(*PlaceOrderLine)(nil),            // 24: nakamise.order.v1.PlaceOrderLine
+	(*PlaceOrderResponse)(nil),        // 25: nakamise.order.v1.PlaceOrderResponse
+	(*ResumeOrderRequest)(nil),        // 26: nakamise.order.v1.ResumeOrderRequest
+	(*ResumeOrderResponse)(nil),       // 27: nakamise.order.v1.ResumeOrderResponse
+	(*GetOrderRequest)(nil),           // 28: nakamise.order.v1.GetOrderRequest
+	(*GetOrderResponse)(nil),          // 29: nakamise.order.v1.GetOrderResponse
+	(*ListOrdersRequest)(nil),         // 30: nakamise.order.v1.ListOrdersRequest
+	(*ListOrdersResponse)(nil),        // 31: nakamise.order.v1.ListOrdersResponse
+	(*CancelSellerOrderRequest)(nil),  // 32: nakamise.order.v1.CancelSellerOrderRequest
+	(*CancelSellerOrderResponse)(nil), // 33: nakamise.order.v1.CancelSellerOrderResponse
+	(*GetShopOrderRequest)(nil),       // 34: nakamise.order.v1.GetShopOrderRequest
+	(*GetShopOrderResponse)(nil),      // 35: nakamise.order.v1.GetShopOrderResponse
+	(*ListShopOrdersRequest)(nil),     // 36: nakamise.order.v1.ListShopOrdersRequest
+	(*ListShopOrdersResponse)(nil),    // 37: nakamise.order.v1.ListShopOrdersResponse
+	(*CancelShopOrderRequest)(nil),    // 38: nakamise.order.v1.CancelShopOrderRequest
+	(*CancelShopOrderResponse)(nil),   // 39: nakamise.order.v1.CancelShopOrderResponse
+	(*RequestReturnRequest)(nil),      // 40: nakamise.order.v1.RequestReturnRequest
+	(*RequestReturnLine)(nil),         // 41: nakamise.order.v1.RequestReturnLine
+	(*RequestReturnResponse)(nil),     // 42: nakamise.order.v1.RequestReturnResponse
+	(*ShopReturn)(nil),                // 43: nakamise.order.v1.ShopReturn
+	(*ListShopReturnsRequest)(nil),    // 44: nakamise.order.v1.ListShopReturnsRequest
+	(*ListShopReturnsResponse)(nil),   // 45: nakamise.order.v1.ListShopReturnsResponse
+	(*ApproveReturnRequest)(nil),      // 46: nakamise.order.v1.ApproveReturnRequest
+	(*ApproveReturnResponse)(nil),     // 47: nakamise.order.v1.ApproveReturnResponse
+	(*RejectReturnRequest)(nil),       // 48: nakamise.order.v1.RejectReturnRequest
+	(*RejectReturnResponse)(nil),      // 49: nakamise.order.v1.RejectReturnResponse
+	(*timestamppb.Timestamp)(nil),     // 50: google.protobuf.Timestamp
+	(v1.TaxCategory)(0),               // 51: nakamise.catalog.v1.TaxCategory
 }
 var file_nakamise_order_v1_order_service_proto_depIdxs = []int32{
 	0,  // 0: nakamise.order.v1.CartLine.issue:type_name -> nakamise.order.v1.CartIssue
-	5,  // 1: nakamise.order.v1.CartShop.lines:type_name -> nakamise.order.v1.CartLine
-	6,  // 2: nakamise.order.v1.Cart.shops:type_name -> nakamise.order.v1.CartShop
-	35, // 3: nakamise.order.v1.OrderLine.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
-	35, // 4: nakamise.order.v1.TaxSummary.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
-	3,  // 5: nakamise.order.v1.SellerOrder.status:type_name -> nakamise.order.v1.SellerOrderStatus
-	9,  // 6: nakamise.order.v1.SellerOrder.lines:type_name -> nakamise.order.v1.OrderLine
-	10, // 7: nakamise.order.v1.SellerOrder.taxes:type_name -> nakamise.order.v1.TaxSummary
-	4,  // 8: nakamise.order.v1.SellerOrder.canceled_by:type_name -> nakamise.order.v1.CanceledBy
-	1,  // 9: nakamise.order.v1.Order.status:type_name -> nakamise.order.v1.OrderStatus
-	2,  // 10: nakamise.order.v1.Order.failure_reason:type_name -> nakamise.order.v1.OrderFailureReason
-	11, // 11: nakamise.order.v1.Order.seller_orders:type_name -> nakamise.order.v1.SellerOrder
-	8,  // 12: nakamise.order.v1.Order.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
-	36, // 13: nakamise.order.v1.Order.placed_at:type_name -> google.protobuf.Timestamp
-	11, // 14: nakamise.order.v1.ShopOrder.seller_order:type_name -> nakamise.order.v1.SellerOrder
-	8,  // 15: nakamise.order.v1.ShopOrder.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
-	36, // 16: nakamise.order.v1.ShopOrder.placed_at:type_name -> google.protobuf.Timestamp
-	7,  // 17: nakamise.order.v1.GetCartResponse.cart:type_name -> nakamise.order.v1.Cart
-	7,  // 18: nakamise.order.v1.SetCartItemResponse.cart:type_name -> nakamise.order.v1.Cart
-	19, // 19: nakamise.order.v1.PlaceOrderRequest.lines:type_name -> nakamise.order.v1.PlaceOrderLine
-	8,  // 20: nakamise.order.v1.PlaceOrderRequest.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
-	12, // 21: nakamise.order.v1.PlaceOrderResponse.order:type_name -> nakamise.order.v1.Order
-	7,  // 22: nakamise.order.v1.PlaceOrderResponse.changed_cart:type_name -> nakamise.order.v1.Cart
-	12, // 23: nakamise.order.v1.ResumeOrderResponse.order:type_name -> nakamise.order.v1.Order
-	12, // 24: nakamise.order.v1.GetOrderResponse.order:type_name -> nakamise.order.v1.Order
-	12, // 25: nakamise.order.v1.ListOrdersResponse.orders:type_name -> nakamise.order.v1.Order
-	12, // 26: nakamise.order.v1.CancelSellerOrderResponse.order:type_name -> nakamise.order.v1.Order
-	13, // 27: nakamise.order.v1.GetShopOrderResponse.order:type_name -> nakamise.order.v1.ShopOrder
-	3,  // 28: nakamise.order.v1.ListShopOrdersRequest.status:type_name -> nakamise.order.v1.SellerOrderStatus
-	13, // 29: nakamise.order.v1.ListShopOrdersResponse.orders:type_name -> nakamise.order.v1.ShopOrder
-	13, // 30: nakamise.order.v1.CancelShopOrderResponse.order:type_name -> nakamise.order.v1.ShopOrder
-	14, // 31: nakamise.order.v1.OrderService.GetCart:input_type -> nakamise.order.v1.GetCartRequest
-	16, // 32: nakamise.order.v1.OrderService.SetCartItem:input_type -> nakamise.order.v1.SetCartItemRequest
-	18, // 33: nakamise.order.v1.OrderService.PlaceOrder:input_type -> nakamise.order.v1.PlaceOrderRequest
-	21, // 34: nakamise.order.v1.OrderService.ResumeOrder:input_type -> nakamise.order.v1.ResumeOrderRequest
-	23, // 35: nakamise.order.v1.OrderService.GetOrder:input_type -> nakamise.order.v1.GetOrderRequest
-	25, // 36: nakamise.order.v1.OrderService.ListOrders:input_type -> nakamise.order.v1.ListOrdersRequest
-	27, // 37: nakamise.order.v1.OrderService.CancelSellerOrder:input_type -> nakamise.order.v1.CancelSellerOrderRequest
-	29, // 38: nakamise.order.v1.OrderService.GetShopOrder:input_type -> nakamise.order.v1.GetShopOrderRequest
-	31, // 39: nakamise.order.v1.OrderService.ListShopOrders:input_type -> nakamise.order.v1.ListShopOrdersRequest
-	33, // 40: nakamise.order.v1.OrderService.CancelShopOrder:input_type -> nakamise.order.v1.CancelShopOrderRequest
-	15, // 41: nakamise.order.v1.OrderService.GetCart:output_type -> nakamise.order.v1.GetCartResponse
-	17, // 42: nakamise.order.v1.OrderService.SetCartItem:output_type -> nakamise.order.v1.SetCartItemResponse
-	20, // 43: nakamise.order.v1.OrderService.PlaceOrder:output_type -> nakamise.order.v1.PlaceOrderResponse
-	22, // 44: nakamise.order.v1.OrderService.ResumeOrder:output_type -> nakamise.order.v1.ResumeOrderResponse
-	24, // 45: nakamise.order.v1.OrderService.GetOrder:output_type -> nakamise.order.v1.GetOrderResponse
-	26, // 46: nakamise.order.v1.OrderService.ListOrders:output_type -> nakamise.order.v1.ListOrdersResponse
-	28, // 47: nakamise.order.v1.OrderService.CancelSellerOrder:output_type -> nakamise.order.v1.CancelSellerOrderResponse
-	30, // 48: nakamise.order.v1.OrderService.GetShopOrder:output_type -> nakamise.order.v1.GetShopOrderResponse
-	32, // 49: nakamise.order.v1.OrderService.ListShopOrders:output_type -> nakamise.order.v1.ListShopOrdersResponse
-	34, // 50: nakamise.order.v1.OrderService.CancelShopOrder:output_type -> nakamise.order.v1.CancelShopOrderResponse
-	41, // [41:51] is the sub-list for method output_type
-	31, // [31:41] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	7,  // 1: nakamise.order.v1.CartShop.lines:type_name -> nakamise.order.v1.CartLine
+	8,  // 2: nakamise.order.v1.Cart.shops:type_name -> nakamise.order.v1.CartShop
+	5,  // 3: nakamise.order.v1.Return.status:type_name -> nakamise.order.v1.ReturnStatus
+	6,  // 4: nakamise.order.v1.Return.reason:type_name -> nakamise.order.v1.ReturnReason
+	11, // 5: nakamise.order.v1.Return.lines:type_name -> nakamise.order.v1.ReturnLine
+	50, // 6: nakamise.order.v1.Return.requested_at:type_name -> google.protobuf.Timestamp
+	50, // 7: nakamise.order.v1.Delivery.shipped_at:type_name -> google.protobuf.Timestamp
+	50, // 8: nakamise.order.v1.Delivery.delivered_at:type_name -> google.protobuf.Timestamp
+	51, // 9: nakamise.order.v1.OrderLine.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
+	51, // 10: nakamise.order.v1.TaxSummary.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
+	3,  // 11: nakamise.order.v1.SellerOrder.status:type_name -> nakamise.order.v1.SellerOrderStatus
+	14, // 12: nakamise.order.v1.SellerOrder.lines:type_name -> nakamise.order.v1.OrderLine
+	15, // 13: nakamise.order.v1.SellerOrder.taxes:type_name -> nakamise.order.v1.TaxSummary
+	4,  // 14: nakamise.order.v1.SellerOrder.canceled_by:type_name -> nakamise.order.v1.CanceledBy
+	13, // 15: nakamise.order.v1.SellerOrder.delivery:type_name -> nakamise.order.v1.Delivery
+	12, // 16: nakamise.order.v1.SellerOrder.returns:type_name -> nakamise.order.v1.Return
+	1,  // 17: nakamise.order.v1.Order.status:type_name -> nakamise.order.v1.OrderStatus
+	2,  // 18: nakamise.order.v1.Order.failure_reason:type_name -> nakamise.order.v1.OrderFailureReason
+	16, // 19: nakamise.order.v1.Order.seller_orders:type_name -> nakamise.order.v1.SellerOrder
+	10, // 20: nakamise.order.v1.Order.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
+	50, // 21: nakamise.order.v1.Order.placed_at:type_name -> google.protobuf.Timestamp
+	16, // 22: nakamise.order.v1.ShopOrder.seller_order:type_name -> nakamise.order.v1.SellerOrder
+	10, // 23: nakamise.order.v1.ShopOrder.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
+	50, // 24: nakamise.order.v1.ShopOrder.placed_at:type_name -> google.protobuf.Timestamp
+	9,  // 25: nakamise.order.v1.GetCartResponse.cart:type_name -> nakamise.order.v1.Cart
+	9,  // 26: nakamise.order.v1.SetCartItemResponse.cart:type_name -> nakamise.order.v1.Cart
+	24, // 27: nakamise.order.v1.PlaceOrderRequest.lines:type_name -> nakamise.order.v1.PlaceOrderLine
+	10, // 28: nakamise.order.v1.PlaceOrderRequest.shipping_address:type_name -> nakamise.order.v1.ShippingAddress
+	17, // 29: nakamise.order.v1.PlaceOrderResponse.order:type_name -> nakamise.order.v1.Order
+	9,  // 30: nakamise.order.v1.PlaceOrderResponse.changed_cart:type_name -> nakamise.order.v1.Cart
+	17, // 31: nakamise.order.v1.ResumeOrderResponse.order:type_name -> nakamise.order.v1.Order
+	17, // 32: nakamise.order.v1.GetOrderResponse.order:type_name -> nakamise.order.v1.Order
+	17, // 33: nakamise.order.v1.ListOrdersResponse.orders:type_name -> nakamise.order.v1.Order
+	17, // 34: nakamise.order.v1.CancelSellerOrderResponse.order:type_name -> nakamise.order.v1.Order
+	18, // 35: nakamise.order.v1.GetShopOrderResponse.order:type_name -> nakamise.order.v1.ShopOrder
+	3,  // 36: nakamise.order.v1.ListShopOrdersRequest.status:type_name -> nakamise.order.v1.SellerOrderStatus
+	18, // 37: nakamise.order.v1.ListShopOrdersResponse.orders:type_name -> nakamise.order.v1.ShopOrder
+	18, // 38: nakamise.order.v1.CancelShopOrderResponse.order:type_name -> nakamise.order.v1.ShopOrder
+	41, // 39: nakamise.order.v1.RequestReturnRequest.lines:type_name -> nakamise.order.v1.RequestReturnLine
+	6,  // 40: nakamise.order.v1.RequestReturnRequest.reason:type_name -> nakamise.order.v1.ReturnReason
+	17, // 41: nakamise.order.v1.RequestReturnResponse.order:type_name -> nakamise.order.v1.Order
+	12, // 42: nakamise.order.v1.ShopReturn.return:type_name -> nakamise.order.v1.Return
+	16, // 43: nakamise.order.v1.ShopReturn.seller_order:type_name -> nakamise.order.v1.SellerOrder
+	5,  // 44: nakamise.order.v1.ListShopReturnsRequest.status:type_name -> nakamise.order.v1.ReturnStatus
+	43, // 45: nakamise.order.v1.ListShopReturnsResponse.returns:type_name -> nakamise.order.v1.ShopReturn
+	19, // 46: nakamise.order.v1.OrderService.GetCart:input_type -> nakamise.order.v1.GetCartRequest
+	21, // 47: nakamise.order.v1.OrderService.SetCartItem:input_type -> nakamise.order.v1.SetCartItemRequest
+	23, // 48: nakamise.order.v1.OrderService.PlaceOrder:input_type -> nakamise.order.v1.PlaceOrderRequest
+	26, // 49: nakamise.order.v1.OrderService.ResumeOrder:input_type -> nakamise.order.v1.ResumeOrderRequest
+	28, // 50: nakamise.order.v1.OrderService.GetOrder:input_type -> nakamise.order.v1.GetOrderRequest
+	30, // 51: nakamise.order.v1.OrderService.ListOrders:input_type -> nakamise.order.v1.ListOrdersRequest
+	32, // 52: nakamise.order.v1.OrderService.CancelSellerOrder:input_type -> nakamise.order.v1.CancelSellerOrderRequest
+	40, // 53: nakamise.order.v1.OrderService.RequestReturn:input_type -> nakamise.order.v1.RequestReturnRequest
+	34, // 54: nakamise.order.v1.OrderService.GetShopOrder:input_type -> nakamise.order.v1.GetShopOrderRequest
+	36, // 55: nakamise.order.v1.OrderService.ListShopOrders:input_type -> nakamise.order.v1.ListShopOrdersRequest
+	38, // 56: nakamise.order.v1.OrderService.CancelShopOrder:input_type -> nakamise.order.v1.CancelShopOrderRequest
+	44, // 57: nakamise.order.v1.OrderService.ListShopReturns:input_type -> nakamise.order.v1.ListShopReturnsRequest
+	46, // 58: nakamise.order.v1.OrderService.ApproveReturn:input_type -> nakamise.order.v1.ApproveReturnRequest
+	48, // 59: nakamise.order.v1.OrderService.RejectReturn:input_type -> nakamise.order.v1.RejectReturnRequest
+	20, // 60: nakamise.order.v1.OrderService.GetCart:output_type -> nakamise.order.v1.GetCartResponse
+	22, // 61: nakamise.order.v1.OrderService.SetCartItem:output_type -> nakamise.order.v1.SetCartItemResponse
+	25, // 62: nakamise.order.v1.OrderService.PlaceOrder:output_type -> nakamise.order.v1.PlaceOrderResponse
+	27, // 63: nakamise.order.v1.OrderService.ResumeOrder:output_type -> nakamise.order.v1.ResumeOrderResponse
+	29, // 64: nakamise.order.v1.OrderService.GetOrder:output_type -> nakamise.order.v1.GetOrderResponse
+	31, // 65: nakamise.order.v1.OrderService.ListOrders:output_type -> nakamise.order.v1.ListOrdersResponse
+	33, // 66: nakamise.order.v1.OrderService.CancelSellerOrder:output_type -> nakamise.order.v1.CancelSellerOrderResponse
+	42, // 67: nakamise.order.v1.OrderService.RequestReturn:output_type -> nakamise.order.v1.RequestReturnResponse
+	35, // 68: nakamise.order.v1.OrderService.GetShopOrder:output_type -> nakamise.order.v1.GetShopOrderResponse
+	37, // 69: nakamise.order.v1.OrderService.ListShopOrders:output_type -> nakamise.order.v1.ListShopOrdersResponse
+	39, // 70: nakamise.order.v1.OrderService.CancelShopOrder:output_type -> nakamise.order.v1.CancelShopOrderResponse
+	45, // 71: nakamise.order.v1.OrderService.ListShopReturns:output_type -> nakamise.order.v1.ListShopReturnsResponse
+	47, // 72: nakamise.order.v1.OrderService.ApproveReturn:output_type -> nakamise.order.v1.ApproveReturnResponse
+	49, // 73: nakamise.order.v1.OrderService.RejectReturn:output_type -> nakamise.order.v1.RejectReturnResponse
+	60, // [60:74] is the sub-list for method output_type
+	46, // [46:60] is the sub-list for method input_type
+	46, // [46:46] is the sub-list for extension type_name
+	46, // [46:46] is the sub-list for extension extendee
+	0,  // [0:46] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_order_v1_order_service_proto_init() }
@@ -2524,8 +3618,8 @@ func file_nakamise_order_v1_order_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_order_v1_order_service_proto_rawDesc), len(file_nakamise_order_v1_order_service_proto_rawDesc)),
-			NumEnums:      5,
-			NumMessages:   30,
+			NumEnums:      7,
+			NumMessages:   43,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

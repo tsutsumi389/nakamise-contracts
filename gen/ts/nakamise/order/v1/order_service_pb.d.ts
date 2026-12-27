@@ -4,8 +4,8 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
-import type { TaxCategory } from "../../catalog/v1/catalog_service_pb.js";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
+import type { TaxCategory } from "../../catalog/v1/catalog_service_pb.js";
 
 /**
  * Describes the file nakamise/order/v1/order_service.proto.
@@ -193,6 +193,140 @@ export declare type ShippingAddress = Message<"nakamise.order.v1.ShippingAddress
 export declare const ShippingAddressSchema: GenMessage<ShippingAddress>;
 
 /**
+ * @generated from message nakamise.order.v1.ReturnLine
+ */
+export declare type ReturnLine = Message<"nakamise.order.v1.ReturnLine"> & {
+  /**
+   * @generated from field: string sku_id = 1;
+   */
+  skuId: string;
+
+  /**
+   * @generated from field: int64 quantity = 2;
+   */
+  quantity: bigint;
+
+  /**
+   * 検品で受け入れた数。
+   *
+   * @generated from field: int64 accepted_quantity = 3;
+   */
+  acceptedQuantity: bigint;
+};
+
+/**
+ * Describes the message nakamise.order.v1.ReturnLine.
+ * Use `create(ReturnLineSchema)` to create a new message.
+ */
+export declare const ReturnLineSchema: GenMessage<ReturnLine>;
+
+/**
+ * @generated from message nakamise.order.v1.Return
+ */
+export declare type Return = Message<"nakamise.order.v1.Return"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string seller_order_id = 2;
+   */
+  sellerOrderId: string;
+
+  /**
+   * @generated from field: nakamise.order.v1.ReturnStatus status = 3;
+   */
+  status: ReturnStatus;
+
+  /**
+   * @generated from field: nakamise.order.v1.ReturnReason reason = 4;
+   */
+  reason: ReturnReason;
+
+  /**
+   * お客さまが書いた説明。
+   *
+   * @generated from field: string detail = 5;
+   */
+  detail: string;
+
+  /**
+   * @generated from field: repeated nakamise.order.v1.ReturnLine lines = 6;
+   */
+  lines: ReturnLine[];
+
+  /**
+   * 店舗からお客さまへ。断る理由か、検品で気付いたこと。
+   *
+   * @generated from field: string shop_note = 7;
+   */
+  shopNote: string;
+
+  /**
+   * 検品で決まった返金の額。商品の代金に、店舗の責任ですべてを返すときだけ送料を加える。
+   *
+   * @generated from field: int64 refund_yen = 8;
+   */
+  refundYen: bigint;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp requested_at = 9;
+   */
+  requestedAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message nakamise.order.v1.Return.
+ * Use `create(ReturnSchema)` to create a new message.
+ */
+export declare const ReturnSchema: GenMessage<Return>;
+
+/**
+ * 発送の様子。
+ *
+ * @generated from message nakamise.order.v1.Delivery
+ */
+export declare type Delivery = Message<"nakamise.order.v1.Delivery"> & {
+  /**
+   * 運送会社の名前。
+   *
+   * @generated from field: string carrier_name = 1;
+   */
+  carrierName: string;
+
+  /**
+   * @generated from field: string tracking_number = 2;
+   */
+  trackingNumber: string;
+
+  /**
+   * 運送会社の追跡の画面。案内できないときは空。
+   *
+   * @generated from field: string tracking_url = 3;
+   */
+  trackingUrl: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp shipped_at = 4;
+   */
+  shippedAt?: Timestamp | undefined;
+
+  /**
+   * 配達が済むまで空。
+   *
+   * @generated from field: google.protobuf.Timestamp delivered_at = 5;
+   */
+  deliveredAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message nakamise.order.v1.Delivery.
+ * Use `create(DeliverySchema)` to create a new message.
+ */
+export declare const DeliverySchema: GenMessage<Delivery>;
+
+/**
  * 注文したときの内容の写し。後から商品が変わっても変えない。
  *
  * @generated from message nakamise.order.v1.OrderLine
@@ -354,6 +488,34 @@ export declare type SellerOrder = Message<"nakamise.order.v1.SellerOrder"> & {
    * @generated from field: int64 refunded_yen = 12;
    */
   refundedYen: bigint;
+
+  /**
+   * 発送するまで空。
+   *
+   * @generated from field: nakamise.order.v1.Delivery delivery = 13;
+   */
+  delivery?: Delivery | undefined;
+
+  /**
+   * 新しい順。
+   *
+   * @generated from field: repeated nakamise.order.v1.Return returns = 14;
+   */
+  returns: Return[];
+
+  /**
+   * お客さまが、いま取り消せるとき true。
+   *
+   * @generated from field: bool cancelable = 15;
+   */
+  cancelable: boolean;
+
+  /**
+   * お客さまが、いま返品を申し込めるとき true。
+   *
+   * @generated from field: bool returnable = 16;
+   */
+  returnable: boolean;
 };
 
 /**
@@ -409,6 +571,13 @@ export declare type Order = Message<"nakamise.order.v1.Order"> & {
    * @generated from field: google.protobuf.Timestamp placed_at = 8;
    */
   placedAt?: Timestamp | undefined;
+
+  /**
+   * 注文した人のID。他のサービスにだけ返す。
+   *
+   * @generated from field: string buyer_subject = 9;
+   */
+  buyerSubject: string;
 };
 
 /**
@@ -911,6 +1080,240 @@ export declare type CancelShopOrderResponse = Message<"nakamise.order.v1.CancelS
 export declare const CancelShopOrderResponseSchema: GenMessage<CancelShopOrderResponse>;
 
 /**
+ * @generated from message nakamise.order.v1.RequestReturnRequest
+ */
+export declare type RequestReturnRequest = Message<"nakamise.order.v1.RequestReturnRequest"> & {
+  /**
+   * @generated from field: string seller_order_id = 1;
+   */
+  sellerOrderId: string;
+
+  /**
+   * @generated from field: repeated nakamise.order.v1.RequestReturnLine lines = 2;
+   */
+  lines: RequestReturnLine[];
+
+  /**
+   * @generated from field: nakamise.order.v1.ReturnReason reason = 3;
+   */
+  reason: ReturnReason;
+
+  /**
+   * 1から500文字。
+   *
+   * @generated from field: string detail = 4;
+   */
+  detail: string;
+
+  /**
+   * 同じ鍵で送り直すと、二重に申し込まず最初の申し込みを含む注文を返す。
+   *
+   * @generated from field: string idempotency_key = 5;
+   */
+  idempotencyKey: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.RequestReturnRequest.
+ * Use `create(RequestReturnRequestSchema)` to create a new message.
+ */
+export declare const RequestReturnRequestSchema: GenMessage<RequestReturnRequest>;
+
+/**
+ * @generated from message nakamise.order.v1.RequestReturnLine
+ */
+export declare type RequestReturnLine = Message<"nakamise.order.v1.RequestReturnLine"> & {
+  /**
+   * @generated from field: string sku_id = 1;
+   */
+  skuId: string;
+
+  /**
+   * @generated from field: int64 quantity = 2;
+   */
+  quantity: bigint;
+};
+
+/**
+ * Describes the message nakamise.order.v1.RequestReturnLine.
+ * Use `create(RequestReturnLineSchema)` to create a new message.
+ */
+export declare const RequestReturnLineSchema: GenMessage<RequestReturnLine>;
+
+/**
+ * @generated from message nakamise.order.v1.RequestReturnResponse
+ */
+export declare type RequestReturnResponse = Message<"nakamise.order.v1.RequestReturnResponse"> & {
+  /**
+   * @generated from field: nakamise.order.v1.Order order = 1;
+   */
+  order?: Order | undefined;
+};
+
+/**
+ * Describes the message nakamise.order.v1.RequestReturnResponse.
+ * Use `create(RequestReturnResponseSchema)` to create a new message.
+ */
+export declare const RequestReturnResponseSchema: GenMessage<RequestReturnResponse>;
+
+/**
+ * 返品と、それを含む店舗別注文。返送には要らないので、届け先は入れない。
+ *
+ * @generated from message nakamise.order.v1.ShopReturn
+ */
+export declare type ShopReturn = Message<"nakamise.order.v1.ShopReturn"> & {
+  /**
+   * @generated from field: nakamise.order.v1.Return return = 1;
+   */
+  return?: Return | undefined;
+
+  /**
+   * @generated from field: string order_number = 2;
+   */
+  orderNumber: string;
+
+  /**
+   * @generated from field: nakamise.order.v1.SellerOrder seller_order = 3;
+   */
+  sellerOrder?: SellerOrder | undefined;
+};
+
+/**
+ * Describes the message nakamise.order.v1.ShopReturn.
+ * Use `create(ShopReturnSchema)` to create a new message.
+ */
+export declare const ShopReturnSchema: GenMessage<ShopReturn>;
+
+/**
+ * @generated from message nakamise.order.v1.ListShopReturnsRequest
+ */
+export declare type ListShopReturnsRequest = Message<"nakamise.order.v1.ListShopReturnsRequest"> & {
+  /**
+   * @generated from field: string shop_id = 1;
+   */
+  shopId: string;
+
+  /**
+   * UNSPECIFIED ならすべて。
+   *
+   * @generated from field: nakamise.order.v1.ReturnStatus status = 2;
+   */
+  status: ReturnStatus;
+
+  /**
+   * 返す件数。0 のときは 50、上限は 100。
+   *
+   * @generated from field: int32 page_size = 3;
+   */
+  pageSize: number;
+
+  /**
+   * @generated from field: string page_token = 4;
+   */
+  pageToken: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.ListShopReturnsRequest.
+ * Use `create(ListShopReturnsRequestSchema)` to create a new message.
+ */
+export declare const ListShopReturnsRequestSchema: GenMessage<ListShopReturnsRequest>;
+
+/**
+ * @generated from message nakamise.order.v1.ListShopReturnsResponse
+ */
+export declare type ListShopReturnsResponse = Message<"nakamise.order.v1.ListShopReturnsResponse"> & {
+  /**
+   * @generated from field: repeated nakamise.order.v1.ShopReturn returns = 1;
+   */
+  returns: ShopReturn[];
+
+  /**
+   * @generated from field: string next_page_token = 2;
+   */
+  nextPageToken: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.ListShopReturnsResponse.
+ * Use `create(ListShopReturnsResponseSchema)` to create a new message.
+ */
+export declare const ListShopReturnsResponseSchema: GenMessage<ListShopReturnsResponse>;
+
+/**
+ * @generated from message nakamise.order.v1.ApproveReturnRequest
+ */
+export declare type ApproveReturnRequest = Message<"nakamise.order.v1.ApproveReturnRequest"> & {
+  /**
+   * @generated from field: string shop_id = 1;
+   */
+  shopId: string;
+
+  /**
+   * @generated from field: string return_id = 2;
+   */
+  returnId: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.ApproveReturnRequest.
+ * Use `create(ApproveReturnRequestSchema)` to create a new message.
+ */
+export declare const ApproveReturnRequestSchema: GenMessage<ApproveReturnRequest>;
+
+/**
+ * @generated from message nakamise.order.v1.ApproveReturnResponse
+ */
+export declare type ApproveReturnResponse = Message<"nakamise.order.v1.ApproveReturnResponse"> & {
+};
+
+/**
+ * Describes the message nakamise.order.v1.ApproveReturnResponse.
+ * Use `create(ApproveReturnResponseSchema)` to create a new message.
+ */
+export declare const ApproveReturnResponseSchema: GenMessage<ApproveReturnResponse>;
+
+/**
+ * @generated from message nakamise.order.v1.RejectReturnRequest
+ */
+export declare type RejectReturnRequest = Message<"nakamise.order.v1.RejectReturnRequest"> & {
+  /**
+   * @generated from field: string shop_id = 1;
+   */
+  shopId: string;
+
+  /**
+   * @generated from field: string return_id = 2;
+   */
+  returnId: string;
+
+  /**
+   * お客さまにも見せる。1から200文字。
+   *
+   * @generated from field: string reason = 3;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.RejectReturnRequest.
+ * Use `create(RejectReturnRequestSchema)` to create a new message.
+ */
+export declare const RejectReturnRequestSchema: GenMessage<RejectReturnRequest>;
+
+/**
+ * @generated from message nakamise.order.v1.RejectReturnResponse
+ */
+export declare type RejectReturnResponse = Message<"nakamise.order.v1.RejectReturnResponse"> & {
+};
+
+/**
+ * Describes the message nakamise.order.v1.RejectReturnResponse.
+ * Use `create(RejectReturnResponseSchema)` to create a new message.
+ */
+export declare const RejectReturnResponseSchema: GenMessage<RejectReturnResponse>;
+
+/**
  * カートの明細を、そのままでは注文できない理由。
  *
  * @generated from enum nakamise.order.v1.CartIssue
@@ -1048,6 +1451,23 @@ export enum SellerOrderStatus {
    * @generated from enum value: SELLER_ORDER_STATUS_CANCELED = 3;
    */
   CANCELED = 3,
+
+  /**
+   * 店舗が発送の準備を始めた。お客さまの側からは取り消せない。
+   *
+   * @generated from enum value: SELLER_ORDER_STATUS_PREPARING = 4;
+   */
+  PREPARING = 4,
+
+  /**
+   * @generated from enum value: SELLER_ORDER_STATUS_SHIPPED = 5;
+   */
+  SHIPPED = 5,
+
+  /**
+   * @generated from enum value: SELLER_ORDER_STATUS_DELIVERED = 6;
+   */
+  DELIVERED = 6,
 }
 
 /**
@@ -1084,6 +1504,95 @@ export enum CanceledBy {
  * Describes the enum nakamise.order.v1.CanceledBy.
  */
 export declare const CanceledBySchema: GenEnum<CanceledBy>;
+
+/**
+ * @generated from enum nakamise.order.v1.ReturnStatus
+ */
+export enum ReturnStatus {
+  /**
+   * @generated from enum value: RETURN_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * 店舗の返事を待っている。
+   *
+   * @generated from enum value: RETURN_STATUS_REQUESTED = 1;
+   */
+  REQUESTED = 1,
+
+  /**
+   * 店舗が認めた。商品が戻るのを待っている。
+   *
+   * @generated from enum value: RETURN_STATUS_APPROVED = 2;
+   */
+  APPROVED = 2,
+
+  /**
+   * @generated from enum value: RETURN_STATUS_REJECTED = 3;
+   */
+  REJECTED = 3,
+
+  /**
+   * 検品が済み、返金を進めている。
+   *
+   * @generated from enum value: RETURN_STATUS_REFUNDING = 4;
+   */
+  REFUNDING = 4,
+
+  /**
+   * @generated from enum value: RETURN_STATUS_REFUNDED = 5;
+   */
+  REFUNDED = 5,
+
+  /**
+   * 検品の結果、返品を受け入れなかった。返金はない。
+   *
+   * @generated from enum value: RETURN_STATUS_NOT_ACCEPTED = 6;
+   */
+  NOT_ACCEPTED = 6,
+}
+
+/**
+ * Describes the enum nakamise.order.v1.ReturnStatus.
+ */
+export declare const ReturnStatusSchema: GenEnum<ReturnStatus>;
+
+/**
+ * @generated from enum nakamise.order.v1.ReturnReason
+ */
+export enum ReturnReason {
+  /**
+   * @generated from enum value: RETURN_REASON_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * 壊れている、または汚れている。
+   *
+   * @generated from enum value: RETURN_REASON_DEFECTIVE = 1;
+   */
+  DEFECTIVE = 1,
+
+  /**
+   * 注文と違う商品が届いた。
+   *
+   * @generated from enum value: RETURN_REASON_WRONG_ITEM = 2;
+   */
+  WRONG_ITEM = 2,
+
+  /**
+   * 思っていたものと違うなど、お客さまの都合。
+   *
+   * @generated from enum value: RETURN_REASON_CHANGED_MIND = 3;
+   */
+  CHANGED_MIND = 3,
+}
+
+/**
+ * Describes the enum nakamise.order.v1.ReturnReason.
+ */
+export declare const ReturnReasonSchema: GenEnum<ReturnReason>;
 
 /**
  * カート、注文、店舗別注文を扱う。支払いは1回、注文は店舗ごとに分ける。金額はすべて税込みの円。
@@ -1133,6 +1642,8 @@ export declare const OrderService: GenService<{
     output: typeof ResumeOrderResponseSchema;
   },
   /**
+   * 他のサービスも使える。
+   *
    * @generated from rpc nakamise.order.v1.OrderService.GetOrder
    */
   getOrder: {
@@ -1151,7 +1662,7 @@ export declare const OrderService: GenService<{
     output: typeof ListOrdersResponseSchema;
   },
   /**
-   * 出荷の前の店舗別注文を取り消す。その店舗の分だけを返金する。
+   * 店舗が発送の準備を始める前の店舗別注文を取り消す。その店舗の分だけを返金する。
    *
    * @generated from rpc nakamise.order.v1.OrderService.CancelSellerOrder
    */
@@ -1159,6 +1670,17 @@ export declare const OrderService: GenService<{
     methodKind: "unary";
     input: typeof CancelSellerOrderRequestSchema;
     output: typeof CancelSellerOrderResponseSchema;
+  },
+  /**
+   * 発送された商品の返品を申し込む。店舗が承認してから、商品を送り返す。
+   * 1つの店舗別注文で、同時に進められる返品は1件。配達が済んでから14日まで申し込める。
+   *
+   * @generated from rpc nakamise.order.v1.OrderService.RequestReturn
+   */
+  requestReturn: {
+    methodKind: "unary";
+    input: typeof RequestReturnRequestSchema;
+    output: typeof RequestReturnResponseSchema;
   },
   /**
    * 以下は店舗が使う。支払いが済んだ店舗別注文だけを返す。
@@ -1179,7 +1701,7 @@ export declare const OrderService: GenService<{
     output: typeof ListShopOrdersResponseSchema;
   },
   /**
-   * 欠品などで、店舗の側から取り消す。
+   * 欠品などで、店舗の側から取り消す。発送する前だけ使える。
    *
    * @generated from rpc nakamise.order.v1.OrderService.CancelShopOrder
    */
@@ -1187,6 +1709,34 @@ export declare const OrderService: GenService<{
     methodKind: "unary";
     input: typeof CancelShopOrderRequestSchema;
     output: typeof CancelShopOrderResponseSchema;
+  },
+  /**
+   * 返品の申し込みを新しい順に返す。
+   *
+   * @generated from rpc nakamise.order.v1.OrderService.ListShopReturns
+   */
+  listShopReturns: {
+    methodKind: "unary";
+    input: typeof ListShopReturnsRequestSchema;
+    output: typeof ListShopReturnsResponseSchema;
+  },
+  /**
+   * 返品を認める。商品が届いたら FulfillmentService.InspectReturn で検品の結果を登録する。
+   *
+   * @generated from rpc nakamise.order.v1.OrderService.ApproveReturn
+   */
+  approveReturn: {
+    methodKind: "unary";
+    input: typeof ApproveReturnRequestSchema;
+    output: typeof ApproveReturnResponseSchema;
+  },
+  /**
+   * @generated from rpc nakamise.order.v1.OrderService.RejectReturn
+   */
+  rejectReturn: {
+    methodKind: "unary";
+    input: typeof RejectReturnRequestSchema;
+    output: typeof RejectReturnResponseSchema;
   },
 }>;
 

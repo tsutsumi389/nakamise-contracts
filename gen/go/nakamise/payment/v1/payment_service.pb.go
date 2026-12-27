@@ -204,6 +204,8 @@ type Refund struct {
 	AmountYen     int64                  `protobuf:"varint,4,opt,name=amount_yen,json=amountYen,proto3" json:"amount_yen,omitempty"`
 	Status        RefundStatus           `protobuf:"varint,5,opt,name=status,proto3,enum=nakamise.payment.v1.RefundStatus" json:"status,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	// 返品による返金で入る。取消による返金では空。
+	ReturnId      string `protobuf:"bytes,7,opt,name=return_id,json=returnId,proto3" json:"return_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -278,6 +280,13 @@ func (x *Refund) GetCreatedAt() *timestamppb.Timestamp {
 		return x.CreatedAt
 	}
 	return nil
+}
+
+func (x *Refund) GetReturnId() string {
+	if x != nil {
+		return x.ReturnId
+	}
+	return ""
 }
 
 type Payment struct {
@@ -871,7 +880,7 @@ var File_nakamise_payment_v1_payment_service_proto protoreflect.FileDescriptor
 
 const file_nakamise_payment_v1_payment_service_proto_rawDesc = "" +
 	"\n" +
-	")nakamise/payment/v1/payment_service.proto\x12\x13nakamise.payment.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xee\x01\n" +
+	")nakamise/payment/v1/payment_service.proto\x12\x13nakamise.payment.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\x8b\x02\n" +
 	"\x06Refund\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\ashop_id\x18\x02 \x01(\tR\x06shopId\x12&\n" +
@@ -880,7 +889,8 @@ const file_nakamise_payment_v1_payment_service_proto_rawDesc = "" +
 	"amount_yen\x18\x04 \x01(\x03R\tamountYen\x129\n" +
 	"\x06status\x18\x05 \x01(\x0e2!.nakamise.payment.v1.RefundStatusR\x06status\x129\n" +
 	"\n" +
-	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\x95\x03\n" +
+	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x1b\n" +
+	"\treturn_id\x18\a \x01(\tR\breturnId\"\x95\x03\n" +
 	"\aPayment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\border_id\x18\x02 \x01(\tR\aorderId\x12:\n" +

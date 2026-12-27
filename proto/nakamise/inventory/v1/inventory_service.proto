@@ -52,6 +52,10 @@ enum MovementKind {
   MOVEMENT_KIND_RELEASED = 4;
   // 期限が切れて引当を戻した。
   MOVEMENT_KIND_EXPIRED = 5;
+  // 発送して、引き当てた分が倉庫から出た。
+  MOVEMENT_KIND_SHIPPED = 6;
+  // 返品された商品を、販売できる在庫に戻した。
+  MOVEMENT_KIND_RETURNED = 7;
 }
 
 message StockMovement {
@@ -80,6 +84,8 @@ message ReservationLine {
   int64 quantity = 3;
   // 店舗別に戻した明細は true。
   bool released = 4;
+  // 発送した明細は true。
+  bool shipped = 5;
 }
 
 message StockReservation {

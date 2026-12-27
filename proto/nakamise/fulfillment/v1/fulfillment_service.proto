@@ -1,0 +1,159 @@
+syntax = "proto3";
+
+package nakamise.fulfillment.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 店舗別注文の発送と、返品された商品の検品を扱う。1つの店舗別注文は、1回で発送する。
+// 届け先は持たない。発送する店舗は OrderService.GetShopOrder で確かめる。
+service FulfillmentService {
+  // 注文の直後は、まだ届いておらず NOT_FOUND になることがある。
+  rpc GetShipment(GetShipmentRequest) returns (GetShipmentResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 発送の準備を始める。この後は、お客さまの側から取り消せない。
+  rpc StartPacking(StartPackingRequest) returns (StartPackingResponse);
+  // 発送したことを登録する。準備を始めていなくても使える。
+  rpc ShipShipment(ShipShipmentRequest) returns (ShipShipmentResponse);
+  // 間違えて登録した運送会社や送り状の番号を直す。配達が済むまで使える。
+  rpc CorrectTracking(CorrectTrackingRequest) returns (CorrectTrackingResponse);
+  // 配達が済んだことを登録する。登録がなくても、発送から7日で済んだものとする。
+  rpc MarkDelivered(MarkDeliveredRequest) returns (MarkDeliveredResponse);
+  // 返品された商品を確かめた結果を登録する。返品が承認されている間に、1回だけ登録できる。
+  rpc InspectReturn(InspectReturnRequest) returns (InspectReturnResponse);
+
+  // 発送を止める。order だけが、取り消す前に使う。止まっていれば、何度呼んでも成功する。
+  // 発送した後や、準備を始めた後のお客さまからの依頼は FAILED_PRECONDITION になる。
+  rpc StopShipment(StopShipmentRequest) returns (StopShipmentResponse);
+}
+
+enum ShipmentStatus {
+  SHIPMENT_STATUS_UNSPECIFIED = 0;
+  // 発送を待っている。
+  SHIPMENT_STATUS_WAITING = 1;
+  // 店舗が準備を始めた。
+  SHIPMENT_STATUS_PACKING = 2;
+  SHIPMENT_STATUS_SHIPPED = 3;
+  SHIPMENT_STATUS_DELIVERED = 4;
+  // 注文の取消で、発送をやめた。
+  SHIPMENT_STATUS_STOPPED = 5;
+}
+
+enum Carrier {
+  CARRIER_UNSPECIFIED = 0;
+  CARRIER_YAMATO = 1;
+  CARRIER_SAGAWA = 2;
+  CARRIER_JAPAN_POST = 3;
+  // そのほかの運送会社。追跡の画面には案内できない。
+  CARRIER_OTHER = 4;
+}
+
+message Tracking {
+  Carrier carrier = 1;
+  // 送り状の番号。ハイフンなしの英数字。追跡のない方法で送ったときは空。
+  string number = 2;
+  // 運送会社の追跡の画面。番号がないか、運送会社が OTHER なら空。
+  string url = 3;
+}
+
+message Shipment {
+  string seller_order_id = 1;
+  string shop_id = 2;
+  string order_id = 3;
+  ShipmentStatus status = 4;
+  // 発送するまで空。
+  Tracking tracking = 5;
+  google.protobuf.Timestamp shipped_at = 6;
+  google.protobuf.Timestamp delivered_at = 7;
+}
+
+// 検品した1つの商品。
+message InspectedLine {
+  string sku_id = 1;
+  // 返品として受け入れる数。返金の対象になる。
+  int64 accepted_quantity = 2;
+  // そのうち、もう一度販売できる数。在庫に戻る。
+  int64 restock_quantity = 3;
+}
+
+// 発送を止めた人。
+enum StoppedBy {
+  STOPPED_BY_UNSPECIFIED = 0;
+  STOPPED_BY_BUYER = 1;
+  STOPPED_BY_SHOP = 2;
+  STOPPED_BY_STAFF = 3;
+}
+
+message GetShipmentRequest {
+  string shop_id = 1;
+  string seller_order_id = 2;
+}
+
+message GetShipmentResponse {
+  Shipment shipment = 1;
+}
+
+message StartPackingRequest {
+  string shop_id = 1;
+  string seller_order_id = 2;
+}
+
+message StartPackingResponse {
+  Shipment shipment = 1;
+}
+
+message ShipShipmentRequest {
+  string shop_id = 1;
+  string seller_order_id = 2;
+  Carrier carrier = 3;
+  // 送り状の番号。空白とハイフンは取り除く。追跡のない方法で送ったときは空。
+  string tracking_number = 4;
+}
+
+message ShipShipmentResponse {
+  Shipment shipment = 1;
+}
+
+message CorrectTrackingRequest {
+  string shop_id = 1;
+  string seller_order_id = 2;
+  Carrier carrier = 3;
+  string tracking_number = 4;
+}
+
+message CorrectTrackingResponse {
+  Shipment shipment = 1;
+}
+
+message MarkDeliveredRequest {
+  string shop_id = 1;
+  string seller_order_id = 2;
+}
+
+message MarkDeliveredResponse {
+  Shipment shipment = 1;
+}
+
+message InspectReturnRequest {
+  string shop_id = 1;
+  string return_id = 2;
+  // 返品のすべての商品を入れる。
+  repeated InspectedLine lines = 3;
+  // お客さまにも見せる。受け入れない商品があるときは必須。
+  string note = 4;
+}
+
+message InspectReturnResponse {}
+
+message StopShipmentRequest {
+  string shop_id = 1;
+  string order_id = 2;
+  string seller_order_id = 3;
+  StoppedBy stopped_by = 4;
+  // 取り消した人のID。操作の記録に使う。
+  string requested_by = 5;
+  // 取り消す理由。店舗か運営が止めるときに入る。
+  string reason = 6;
+}
+
+message StopShipmentResponse {}

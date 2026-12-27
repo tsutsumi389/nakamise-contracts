@@ -29,6 +29,8 @@ type PaymentRefunded struct {
 	SellerOrderId string                 `protobuf:"bytes,3,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
 	RefundId      string                 `protobuf:"bytes,4,opt,name=refund_id,json=refundId,proto3" json:"refund_id,omitempty"`
 	AmountYen     int64                  `protobuf:"varint,5,opt,name=amount_yen,json=amountYen,proto3" json:"amount_yen,omitempty"`
+	// 返品による返金で入る。取消による返金では空。
+	ReturnId      string `protobuf:"bytes,6,opt,name=return_id,json=returnId,proto3" json:"return_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -98,6 +100,13 @@ func (x *PaymentRefunded) GetAmountYen() int64 {
 	return 0
 }
 
+func (x *PaymentRefunded) GetReturnId() string {
+	if x != nil {
+		return x.ReturnId
+	}
+	return ""
+}
+
 // 自動では返金できず、運営の対応が要るときに出る。
 type RefundFailed struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -106,6 +115,8 @@ type RefundFailed struct {
 	SellerOrderId string                 `protobuf:"bytes,3,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
 	RefundId      string                 `protobuf:"bytes,4,opt,name=refund_id,json=refundId,proto3" json:"refund_id,omitempty"`
 	AmountYen     int64                  `protobuf:"varint,5,opt,name=amount_yen,json=amountYen,proto3" json:"amount_yen,omitempty"`
+	// 返品による返金で入る。取消による返金では空。
+	ReturnId      string `protobuf:"bytes,6,opt,name=return_id,json=returnId,proto3" json:"return_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -175,11 +186,18 @@ func (x *RefundFailed) GetAmountYen() int64 {
 	return 0
 }
 
+func (x *RefundFailed) GetReturnId() string {
+	if x != nil {
+		return x.ReturnId
+	}
+	return ""
+}
+
 var File_nakamise_payment_v1_payment_event_proto protoreflect.FileDescriptor
 
 const file_nakamise_payment_v1_payment_event_proto_rawDesc = "" +
 	"\n" +
-	"'nakamise/payment/v1/payment_event.proto\x12\x13nakamise.payment.v1\"\xaf\x01\n" +
+	"'nakamise/payment/v1/payment_event.proto\x12\x13nakamise.payment.v1\"\xcc\x01\n" +
 	"\x0fPaymentRefunded\x12\x1d\n" +
 	"\n" +
 	"payment_id\x18\x01 \x01(\tR\tpaymentId\x12\x19\n" +
@@ -187,7 +205,8 @@ const file_nakamise_payment_v1_payment_event_proto_rawDesc = "" +
 	"\x0fseller_order_id\x18\x03 \x01(\tR\rsellerOrderId\x12\x1b\n" +
 	"\trefund_id\x18\x04 \x01(\tR\brefundId\x12\x1d\n" +
 	"\n" +
-	"amount_yen\x18\x05 \x01(\x03R\tamountYen\"\xac\x01\n" +
+	"amount_yen\x18\x05 \x01(\x03R\tamountYen\x12\x1b\n" +
+	"\treturn_id\x18\x06 \x01(\tR\breturnId\"\xc9\x01\n" +
 	"\fRefundFailed\x12\x1d\n" +
 	"\n" +
 	"payment_id\x18\x01 \x01(\tR\tpaymentId\x12\x19\n" +
@@ -195,7 +214,8 @@ const file_nakamise_payment_v1_payment_event_proto_rawDesc = "" +
 	"\x0fseller_order_id\x18\x03 \x01(\tR\rsellerOrderId\x12\x1b\n" +
 	"\trefund_id\x18\x04 \x01(\tR\brefundId\x12\x1d\n" +
 	"\n" +
-	"amount_yen\x18\x05 \x01(\x03R\tamountYenB\xea\x01\n" +
+	"amount_yen\x18\x05 \x01(\x03R\tamountYen\x12\x1b\n" +
+	"\treturn_id\x18\x06 \x01(\tR\breturnIdB\xea\x01\n" +
 	"\x17com.nakamise.payment.v1B\x11PaymentEventProtoP\x01ZNgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/payment/v1;paymentv1\xa2\x02\x03NPX\xaa\x02\x13Nakamise.Payment.V1\xca\x02\x13Nakamise\\Payment\\V1\xe2\x02\x1fNakamise\\Payment\\V1\\GPBMetadata\xea\x02\x15Nakamise::Payment::V1b\x06proto3"
 
 var (

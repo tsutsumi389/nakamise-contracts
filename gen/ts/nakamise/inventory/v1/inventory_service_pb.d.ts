@@ -136,6 +136,13 @@ export declare type ReservationLine = Message<"nakamise.inventory.v1.Reservation
    * @generated from field: bool released = 4;
    */
   released: boolean;
+
+  /**
+   * 発送した明細は true。
+   *
+   * @generated from field: bool shipped = 5;
+   */
+  shipped: boolean;
 };
 
 /**
@@ -660,6 +667,20 @@ export enum MovementKind {
    * @generated from enum value: MOVEMENT_KIND_EXPIRED = 5;
    */
   EXPIRED = 5,
+
+  /**
+   * 発送して、引き当てた分が倉庫から出た。
+   *
+   * @generated from enum value: MOVEMENT_KIND_SHIPPED = 6;
+   */
+  SHIPPED = 6,
+
+  /**
+   * 返品された商品を、販売できる在庫に戻した。
+   *
+   * @generated from enum value: MOVEMENT_KIND_RETURNED = 7;
+   */
+  RETURNED = 7,
 }
 
 /**

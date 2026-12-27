@@ -9,7 +9,7 @@ import { file_nakamise_order_v1_order_service } from "./order_service_pb.js";
  * Describes the file nakamise/order/v1/order_event.proto.
  */
 export const file_nakamise_order_v1_order_event = /*@__PURE__*/
-  fileDesc("CiNuYWthbWlzZS9vcmRlci92MS9vcmRlcl9ldmVudC5wcm90bxIRbmFrYW1pc2Uub3JkZXIudjEixQEKDk9yZGVyQ29uZmlybWVkEhAKCG9yZGVyX2lkGAEgASgJEhQKDG9yZGVyX251bWJlchgCIAEoCRIVCg1idXllcl9zdWJqZWN0GAMgASgJEhIKCnBheW1lbnRfaWQYBCABKAkSFgoOcmVzZXJ2YXRpb25faWQYBSABKAkSNQoNc2VsbGVyX29yZGVycxgGIAMoCzIeLm5ha2FtaXNlLm9yZGVyLnYxLlNlbGxlck9yZGVyEhEKCXRvdGFsX3llbhgHIAEoAyK0AQoTU2VsbGVyT3JkZXJDYW5jZWxlZBIQCghvcmRlcl9pZBgBIAEoCRIXCg9zZWxsZXJfb3JkZXJfaWQYAiABKAkSEgoKcGF5bWVudF9pZBgDIAEoCRIWCg5yZXNlcnZhdGlvbl9pZBgEIAEoCRISCgpyZWZ1bmRfeWVuGAUgASgDEjIKC2NhbmNlbGVkX2J5GAYgASgOMh0ubmFrYW1pc2Uub3JkZXIudjEuQ2FuY2VsZWRCeULaAQoVY29tLm5ha2FtaXNlLm9yZGVyLnYxQg9PcmRlckV2ZW50UHJvdG9QAVpKZ2l0aHViLmNvbS90c3V0c3VtaTM4OS9uYWthbWlzZS1jb250cmFjdHMvZ2VuL2dvL25ha2FtaXNlL29yZGVyL3YxO29yZGVydjGiAgNOT1iqAhFOYWthbWlzZS5PcmRlci5WMcoCEU5ha2FtaXNlXE9yZGVyXFYx4gIdTmFrYW1pc2VcT3JkZXJcVjFcR1BCTWV0YWRhdGHqAhNOYWthbWlzZTo6T3JkZXI6OlYxYgZwcm90bzM", [file_nakamise_order_v1_order_service]);
+  fileDesc("CiNuYWthbWlzZS9vcmRlci92MS9vcmRlcl9ldmVudC5wcm90bxIRbmFrYW1pc2Uub3JkZXIudjEixQEKDk9yZGVyQ29uZmlybWVkEhAKCG9yZGVyX2lkGAEgASgJEhQKDG9yZGVyX251bWJlchgCIAEoCRIVCg1idXllcl9zdWJqZWN0GAMgASgJEhIKCnBheW1lbnRfaWQYBCABKAkSFgoOcmVzZXJ2YXRpb25faWQYBSABKAkSNQoNc2VsbGVyX29yZGVycxgGIAMoCzIeLm5ha2FtaXNlLm9yZGVyLnYxLlNlbGxlck9yZGVyEhEKCXRvdGFsX3llbhgHIAEoAyK0AQoTU2VsbGVyT3JkZXJDYW5jZWxlZBIQCghvcmRlcl9pZBgBIAEoCRIXCg9zZWxsZXJfb3JkZXJfaWQYAiABKAkSEgoKcGF5bWVudF9pZBgDIAEoCRIWCg5yZXNlcnZhdGlvbl9pZBgEIAEoCRISCgpyZWZ1bmRfeWVuGAUgASgDEjIKC2NhbmNlbGVkX2J5GAYgASgOMh0ubmFrYW1pc2Uub3JkZXIudjEuQ2FuY2VsZWRCeSJPCg9SZXR1cm5SZXF1ZXN0ZWQSEQoJcmV0dXJuX2lkGAEgASgJEhAKCG9yZGVyX2lkGAIgASgJEhcKD3NlbGxlcl9vcmRlcl9pZBgDIAEoCSJ8Cg5SZXR1cm5BcHByb3ZlZBIRCglyZXR1cm5faWQYASABKAkSEAoIb3JkZXJfaWQYAiABKAkSFwoPc2VsbGVyX29yZGVyX2lkGAMgASgJEiwKBWxpbmVzGAQgAygLMh0ubmFrYW1pc2Uub3JkZXIudjEuUmV0dXJuTGluZSJOCg5SZXR1cm5SZWplY3RlZBIRCglyZXR1cm5faWQYASABKAkSEAoIb3JkZXJfaWQYAiABKAkSFwoPc2VsbGVyX29yZGVyX2lkGAMgASgJIncKD1JldHVybkNvbXBsZXRlZBIRCglyZXR1cm5faWQYASABKAkSEAoIb3JkZXJfaWQYAiABKAkSFwoPc2VsbGVyX29yZGVyX2lkGAMgASgJEhIKCnBheW1lbnRfaWQYBCABKAkSEgoKcmVmdW5kX3llbhgFIAEoA0LaAQoVY29tLm5ha2FtaXNlLm9yZGVyLnYxQg9PcmRlckV2ZW50UHJvdG9QAVpKZ2l0aHViLmNvbS90c3V0c3VtaTM4OS9uYWthbWlzZS1jb250cmFjdHMvZ2VuL2dvL25ha2FtaXNlL29yZGVyL3YxO29yZGVydjGiAgNOT1iqAhFOYWthbWlzZS5PcmRlci5WMcoCEU5ha2FtaXNlXE9yZGVyXFYx4gIdTmFrYW1pc2VcT3JkZXJcVjFcR1BCTWV0YWRhdGHqAhNOYWthbWlzZTo6T3JkZXI6OlYxYgZwcm90bzM", [file_nakamise_order_v1_order_service]);
 
 /**
  * Describes the message nakamise.order.v1.OrderConfirmed.
@@ -24,4 +24,32 @@ export const OrderConfirmedSchema = /*@__PURE__*/
  */
 export const SellerOrderCanceledSchema = /*@__PURE__*/
   messageDesc(file_nakamise_order_v1_order_event, 1);
+
+/**
+ * Describes the message nakamise.order.v1.ReturnRequested.
+ * Use `create(ReturnRequestedSchema)` to create a new message.
+ */
+export const ReturnRequestedSchema = /*@__PURE__*/
+  messageDesc(file_nakamise_order_v1_order_event, 2);
+
+/**
+ * Describes the message nakamise.order.v1.ReturnApproved.
+ * Use `create(ReturnApprovedSchema)` to create a new message.
+ */
+export const ReturnApprovedSchema = /*@__PURE__*/
+  messageDesc(file_nakamise_order_v1_order_event, 3);
+
+/**
+ * Describes the message nakamise.order.v1.ReturnRejected.
+ * Use `create(ReturnRejectedSchema)` to create a new message.
+ */
+export const ReturnRejectedSchema = /*@__PURE__*/
+  messageDesc(file_nakamise_order_v1_order_event, 4);
+
+/**
+ * Describes the message nakamise.order.v1.ReturnCompleted.
+ * Use `create(ReturnCompletedSchema)` to create a new message.
+ */
+export const ReturnCompletedSchema = /*@__PURE__*/
+  messageDesc(file_nakamise_order_v1_order_event, 5);
 

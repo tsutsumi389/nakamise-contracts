@@ -202,6 +202,274 @@ func (x *SellerOrderCanceled) GetCanceledBy() CanceledBy {
 	return CanceledBy_CANCELED_BY_UNSPECIFIED
 }
 
+// お客さまが返品を申し込んだときに出る。返品のイベントも、店舗は封筒の shop_id で表す。
+type ReturnRequested struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReturnId      string                 `protobuf:"bytes,1,opt,name=return_id,json=returnId,proto3" json:"return_id,omitempty"`
+	OrderId       string                 `protobuf:"bytes,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	SellerOrderId string                 `protobuf:"bytes,3,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnRequested) Reset() {
+	*x = ReturnRequested{}
+	mi := &file_nakamise_order_v1_order_event_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnRequested) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnRequested) ProtoMessage() {}
+
+func (x *ReturnRequested) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_event_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnRequested.ProtoReflect.Descriptor instead.
+func (*ReturnRequested) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_event_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ReturnRequested) GetReturnId() string {
+	if x != nil {
+		return x.ReturnId
+	}
+	return ""
+}
+
+func (x *ReturnRequested) GetOrderId() string {
+	if x != nil {
+		return x.OrderId
+	}
+	return ""
+}
+
+func (x *ReturnRequested) GetSellerOrderId() string {
+	if x != nil {
+		return x.SellerOrderId
+	}
+	return ""
+}
+
+// 店舗が返品を認めたときに出る。fulfillment は、戻る商品の検品を待つ。
+type ReturnApproved struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReturnId      string                 `protobuf:"bytes,1,opt,name=return_id,json=returnId,proto3" json:"return_id,omitempty"`
+	OrderId       string                 `protobuf:"bytes,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	SellerOrderId string                 `protobuf:"bytes,3,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
+	Lines         []*ReturnLine          `protobuf:"bytes,4,rep,name=lines,proto3" json:"lines,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnApproved) Reset() {
+	*x = ReturnApproved{}
+	mi := &file_nakamise_order_v1_order_event_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnApproved) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnApproved) ProtoMessage() {}
+
+func (x *ReturnApproved) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_event_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnApproved.ProtoReflect.Descriptor instead.
+func (*ReturnApproved) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_event_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ReturnApproved) GetReturnId() string {
+	if x != nil {
+		return x.ReturnId
+	}
+	return ""
+}
+
+func (x *ReturnApproved) GetOrderId() string {
+	if x != nil {
+		return x.OrderId
+	}
+	return ""
+}
+
+func (x *ReturnApproved) GetSellerOrderId() string {
+	if x != nil {
+		return x.SellerOrderId
+	}
+	return ""
+}
+
+func (x *ReturnApproved) GetLines() []*ReturnLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+type ReturnRejected struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReturnId      string                 `protobuf:"bytes,1,opt,name=return_id,json=returnId,proto3" json:"return_id,omitempty"`
+	OrderId       string                 `protobuf:"bytes,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	SellerOrderId string                 `protobuf:"bytes,3,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnRejected) Reset() {
+	*x = ReturnRejected{}
+	mi := &file_nakamise_order_v1_order_event_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnRejected) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnRejected) ProtoMessage() {}
+
+func (x *ReturnRejected) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_event_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnRejected.ProtoReflect.Descriptor instead.
+func (*ReturnRejected) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_event_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ReturnRejected) GetReturnId() string {
+	if x != nil {
+		return x.ReturnId
+	}
+	return ""
+}
+
+func (x *ReturnRejected) GetOrderId() string {
+	if x != nil {
+		return x.OrderId
+	}
+	return ""
+}
+
+func (x *ReturnRejected) GetSellerOrderId() string {
+	if x != nil {
+		return x.SellerOrderId
+	}
+	return ""
+}
+
+// 検品の結果から、返金の額を決めたときに出る。payment は refund_yen を返金する。
+type ReturnCompleted struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReturnId      string                 `protobuf:"bytes,1,opt,name=return_id,json=returnId,proto3" json:"return_id,omitempty"`
+	OrderId       string                 `protobuf:"bytes,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	SellerOrderId string                 `protobuf:"bytes,3,opt,name=seller_order_id,json=sellerOrderId,proto3" json:"seller_order_id,omitempty"`
+	PaymentId     string                 `protobuf:"bytes,4,opt,name=payment_id,json=paymentId,proto3" json:"payment_id,omitempty"`
+	// 返品を受け入れなかったときは 0。
+	RefundYen     int64 `protobuf:"varint,5,opt,name=refund_yen,json=refundYen,proto3" json:"refund_yen,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReturnCompleted) Reset() {
+	*x = ReturnCompleted{}
+	mi := &file_nakamise_order_v1_order_event_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReturnCompleted) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReturnCompleted) ProtoMessage() {}
+
+func (x *ReturnCompleted) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_order_v1_order_event_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReturnCompleted.ProtoReflect.Descriptor instead.
+func (*ReturnCompleted) Descriptor() ([]byte, []int) {
+	return file_nakamise_order_v1_order_event_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ReturnCompleted) GetReturnId() string {
+	if x != nil {
+		return x.ReturnId
+	}
+	return ""
+}
+
+func (x *ReturnCompleted) GetOrderId() string {
+	if x != nil {
+		return x.OrderId
+	}
+	return ""
+}
+
+func (x *ReturnCompleted) GetSellerOrderId() string {
+	if x != nil {
+		return x.SellerOrderId
+	}
+	return ""
+}
+
+func (x *ReturnCompleted) GetPaymentId() string {
+	if x != nil {
+		return x.PaymentId
+	}
+	return ""
+}
+
+func (x *ReturnCompleted) GetRefundYen() int64 {
+	if x != nil {
+		return x.RefundYen
+	}
+	return 0
+}
+
 var File_nakamise_order_v1_order_event_proto protoreflect.FileDescriptor
 
 const file_nakamise_order_v1_order_event_proto_rawDesc = "" +
@@ -225,7 +493,28 @@ const file_nakamise_order_v1_order_event_proto_rawDesc = "" +
 	"\n" +
 	"refund_yen\x18\x05 \x01(\x03R\trefundYen\x12>\n" +
 	"\vcanceled_by\x18\x06 \x01(\x0e2\x1d.nakamise.order.v1.CanceledByR\n" +
-	"canceledByB\xda\x01\n" +
+	"canceledBy\"q\n" +
+	"\x0fReturnRequested\x12\x1b\n" +
+	"\treturn_id\x18\x01 \x01(\tR\breturnId\x12\x19\n" +
+	"\border_id\x18\x02 \x01(\tR\aorderId\x12&\n" +
+	"\x0fseller_order_id\x18\x03 \x01(\tR\rsellerOrderId\"\xa5\x01\n" +
+	"\x0eReturnApproved\x12\x1b\n" +
+	"\treturn_id\x18\x01 \x01(\tR\breturnId\x12\x19\n" +
+	"\border_id\x18\x02 \x01(\tR\aorderId\x12&\n" +
+	"\x0fseller_order_id\x18\x03 \x01(\tR\rsellerOrderId\x123\n" +
+	"\x05lines\x18\x04 \x03(\v2\x1d.nakamise.order.v1.ReturnLineR\x05lines\"p\n" +
+	"\x0eReturnRejected\x12\x1b\n" +
+	"\treturn_id\x18\x01 \x01(\tR\breturnId\x12\x19\n" +
+	"\border_id\x18\x02 \x01(\tR\aorderId\x12&\n" +
+	"\x0fseller_order_id\x18\x03 \x01(\tR\rsellerOrderId\"\xaf\x01\n" +
+	"\x0fReturnCompleted\x12\x1b\n" +
+	"\treturn_id\x18\x01 \x01(\tR\breturnId\x12\x19\n" +
+	"\border_id\x18\x02 \x01(\tR\aorderId\x12&\n" +
+	"\x0fseller_order_id\x18\x03 \x01(\tR\rsellerOrderId\x12\x1d\n" +
+	"\n" +
+	"payment_id\x18\x04 \x01(\tR\tpaymentId\x12\x1d\n" +
+	"\n" +
+	"refund_yen\x18\x05 \x01(\x03R\trefundYenB\xda\x01\n" +
 	"\x15com.nakamise.order.v1B\x0fOrderEventProtoP\x01ZJgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/order/v1;orderv1\xa2\x02\x03NOX\xaa\x02\x11Nakamise.Order.V1\xca\x02\x11Nakamise\\Order\\V1\xe2\x02\x1dNakamise\\Order\\V1\\GPBMetadata\xea\x02\x13Nakamise::Order::V1b\x06proto3"
 
 var (
@@ -240,21 +529,27 @@ func file_nakamise_order_v1_order_event_proto_rawDescGZIP() []byte {
 	return file_nakamise_order_v1_order_event_proto_rawDescData
 }
 
-var file_nakamise_order_v1_order_event_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_nakamise_order_v1_order_event_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_nakamise_order_v1_order_event_proto_goTypes = []any{
 	(*OrderConfirmed)(nil),      // 0: nakamise.order.v1.OrderConfirmed
 	(*SellerOrderCanceled)(nil), // 1: nakamise.order.v1.SellerOrderCanceled
-	(*SellerOrder)(nil),         // 2: nakamise.order.v1.SellerOrder
-	(CanceledBy)(0),             // 3: nakamise.order.v1.CanceledBy
+	(*ReturnRequested)(nil),     // 2: nakamise.order.v1.ReturnRequested
+	(*ReturnApproved)(nil),      // 3: nakamise.order.v1.ReturnApproved
+	(*ReturnRejected)(nil),      // 4: nakamise.order.v1.ReturnRejected
+	(*ReturnCompleted)(nil),     // 5: nakamise.order.v1.ReturnCompleted
+	(*SellerOrder)(nil),         // 6: nakamise.order.v1.SellerOrder
+	(CanceledBy)(0),             // 7: nakamise.order.v1.CanceledBy
+	(*ReturnLine)(nil),          // 8: nakamise.order.v1.ReturnLine
 }
 var file_nakamise_order_v1_order_event_proto_depIdxs = []int32{
-	2, // 0: nakamise.order.v1.OrderConfirmed.seller_orders:type_name -> nakamise.order.v1.SellerOrder
-	3, // 1: nakamise.order.v1.SellerOrderCanceled.canceled_by:type_name -> nakamise.order.v1.CanceledBy
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	6, // 0: nakamise.order.v1.OrderConfirmed.seller_orders:type_name -> nakamise.order.v1.SellerOrder
+	7, // 1: nakamise.order.v1.SellerOrderCanceled.canceled_by:type_name -> nakamise.order.v1.CanceledBy
+	8, // 2: nakamise.order.v1.ReturnApproved.lines:type_name -> nakamise.order.v1.ReturnLine
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_order_v1_order_event_proto_init() }
@@ -269,7 +564,7 @@ func file_nakamise_order_v1_order_event_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_order_v1_order_event_proto_rawDesc), len(file_nakamise_order_v1_order_event_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

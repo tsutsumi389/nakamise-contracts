@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package nakamise.identity.v1;
+
+// 知らせを送る先を返す。他のサービスだけが使える。
+service ContactService {
+  rpc GetContact(GetContactRequest) returns (GetContactResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+message GetContactRequest {
+  string account_id = 1;
+}
+
+message GetContactResponse {
+  string email = 1;
+  string name = 2;
+}

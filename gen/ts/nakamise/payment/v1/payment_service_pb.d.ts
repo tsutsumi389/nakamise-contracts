@@ -46,6 +46,13 @@ export declare type Refund = Message<"nakamise.payment.v1.Refund"> & {
    * @generated from field: google.protobuf.Timestamp created_at = 6;
    */
   createdAt?: Timestamp | undefined;
+
+  /**
+   * 返品による返金で入る。取消による返金では空。
+   *
+   * @generated from field: string return_id = 7;
+   */
+  returnId: string;
 };
 
 /**

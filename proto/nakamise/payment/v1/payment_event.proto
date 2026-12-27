@@ -9,6 +9,8 @@ message PaymentRefunded {
   string seller_order_id = 3;
   string refund_id = 4;
   int64 amount_yen = 5;
+  // 返品による返金で入る。取消による返金では空。
+  string return_id = 6;
 }
 
 // 自動では返金できず、運営の対応が要るときに出る。
@@ -18,4 +20,6 @@ message RefundFailed {
   string seller_order_id = 3;
   string refund_id = 4;
   int64 amount_yen = 5;
+  // 返品による返金で入る。取消による返金では空。
+  string return_id = 6;
 }

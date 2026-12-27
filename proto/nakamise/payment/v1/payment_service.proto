@@ -61,6 +61,8 @@ message Refund {
   int64 amount_yen = 4;
   RefundStatus status = 5;
   google.protobuf.Timestamp created_at = 6;
+  // 返品による返金で入る。取消による返金では空。
+  string return_id = 7;
 }
 
 message Payment {

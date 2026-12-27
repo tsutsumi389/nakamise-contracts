@@ -32,6 +32,10 @@ const (
 	MovementKind_MOVEMENT_KIND_RELEASED    MovementKind = 4
 	// 期限が切れて引当を戻した。
 	MovementKind_MOVEMENT_KIND_EXPIRED MovementKind = 5
+	// 発送して、引き当てた分が倉庫から出た。
+	MovementKind_MOVEMENT_KIND_SHIPPED MovementKind = 6
+	// 返品された商品を、販売できる在庫に戻した。
+	MovementKind_MOVEMENT_KIND_RETURNED MovementKind = 7
 )
 
 // Enum value maps for MovementKind.
@@ -43,6 +47,8 @@ var (
 		3: "MOVEMENT_KIND_RESERVED",
 		4: "MOVEMENT_KIND_RELEASED",
 		5: "MOVEMENT_KIND_EXPIRED",
+		6: "MOVEMENT_KIND_SHIPPED",
+		7: "MOVEMENT_KIND_RETURNED",
 	}
 	MovementKind_value = map[string]int32{
 		"MOVEMENT_KIND_UNSPECIFIED": 0,
@@ -51,6 +57,8 @@ var (
 		"MOVEMENT_KIND_RESERVED":    3,
 		"MOVEMENT_KIND_RELEASED":    4,
 		"MOVEMENT_KIND_EXPIRED":     5,
+		"MOVEMENT_KIND_SHIPPED":     6,
+		"MOVEMENT_KIND_RETURNED":    7,
 	}
 )
 
@@ -331,7 +339,9 @@ type ReservationLine struct {
 	SkuId    string                 `protobuf:"bytes,2,opt,name=sku_id,json=skuId,proto3" json:"sku_id,omitempty"`
 	Quantity int64                  `protobuf:"varint,3,opt,name=quantity,proto3" json:"quantity,omitempty"`
 	// 店舗別に戻した明細は true。
-	Released      bool `protobuf:"varint,4,opt,name=released,proto3" json:"released,omitempty"`
+	Released bool `protobuf:"varint,4,opt,name=released,proto3" json:"released,omitempty"`
+	// 発送した明細は true。
+	Shipped       bool `protobuf:"varint,5,opt,name=shipped,proto3" json:"shipped,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -390,6 +400,13 @@ func (x *ReservationLine) GetQuantity() int64 {
 func (x *ReservationLine) GetReleased() bool {
 	if x != nil {
 		return x.Released
+	}
+	return false
+}
+
+func (x *ReservationLine) GetShipped() bool {
+	if x != nil {
+		return x.Shipped
 	}
 	return false
 }
@@ -1535,12 +1552,13 @@ const file_nakamise_inventory_v1_inventory_service_proto_rawDesc = "" +
 	"\treference\x18\x05 \x01(\tR\treference\x12\x12\n" +
 	"\x04note\x18\x06 \x01(\tR\x04note\x12;\n" +
 	"\voccurred_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"occurredAt\"y\n" +
+	"occurredAt\"\x93\x01\n" +
 	"\x0fReservationLine\x12\x17\n" +
 	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12\x15\n" +
 	"\x06sku_id\x18\x02 \x01(\tR\x05skuId\x12\x1a\n" +
 	"\bquantity\x18\x03 \x01(\x03R\bquantity\x12\x1a\n" +
-	"\breleased\x18\x04 \x01(\bR\breleased\"\xf8\x01\n" +
+	"\breleased\x18\x04 \x01(\bR\breleased\x12\x18\n" +
+	"\ashipped\x18\x05 \x01(\bR\ashipped\"\xf8\x01\n" +
 	"\x10StockReservation\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\border_id\x18\x02 \x01(\tR\aorderId\x12@\n" +
@@ -1613,14 +1631,16 @@ const file_nakamise_inventory_v1_inventory_service_proto_rawDesc = "" +
 	"\x0ereservation_id\x18\x01 \x01(\tR\rreservationId\x12\x17\n" +
 	"\ashop_id\x18\x02 \x01(\tR\x06shopId\"g\n" +
 	"\x1aReleaseReservationResponse\x12I\n" +
-	"\vreservation\x18\x01 \x01(\v2'.nakamise.inventory.v1.StockReservationR\vreservation*\xb7\x01\n" +
+	"\vreservation\x18\x01 \x01(\v2'.nakamise.inventory.v1.StockReservationR\vreservation*\xee\x01\n" +
 	"\fMovementKind\x12\x1d\n" +
 	"\x19MOVEMENT_KIND_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16MOVEMENT_KIND_RECEIVED\x10\x01\x12\x19\n" +
 	"\x15MOVEMENT_KIND_COUNTED\x10\x02\x12\x1a\n" +
 	"\x16MOVEMENT_KIND_RESERVED\x10\x03\x12\x1a\n" +
 	"\x16MOVEMENT_KIND_RELEASED\x10\x04\x12\x19\n" +
-	"\x15MOVEMENT_KIND_EXPIRED\x10\x05*\xb7\x01\n" +
+	"\x15MOVEMENT_KIND_EXPIRED\x10\x05\x12\x19\n" +
+	"\x15MOVEMENT_KIND_SHIPPED\x10\x06\x12\x1a\n" +
+	"\x16MOVEMENT_KIND_RETURNED\x10\a*\xb7\x01\n" +
 	"\x11ReservationStatus\x12\"\n" +
 	"\x1eRESERVATION_STATUS_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17RESERVATION_STATUS_HELD\x10\x01\x12 \n" +

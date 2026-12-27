@@ -19,6 +19,7 @@ service OrderService {
   rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse);
   // 本人認証の画面から戻った後に、注文の続きを進める。何度呼んでもよい。
   rpc ResumeOrder(ResumeOrderRequest) returns (ResumeOrderResponse);
+  // 他のサービスも使える。
   rpc GetOrder(GetOrderRequest) returns (GetOrderResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
@@ -26,8 +27,11 @@ service OrderService {
   rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // 出荷の前の店舗別注文を取り消す。その店舗の分だけを返金する。
+  // 店舗が発送の準備を始める前の店舗別注文を取り消す。その店舗の分だけを返金する。
   rpc CancelSellerOrder(CancelSellerOrderRequest) returns (CancelSellerOrderResponse);
+  // 発送された商品の返品を申し込む。店舗が承認してから、商品を送り返す。
+  // 1つの店舗別注文で、同時に進められる返品は1件。配達が済んでから14日まで申し込める。
+  rpc RequestReturn(RequestReturnRequest) returns (RequestReturnResponse);
 
   // 以下は店舗が使う。支払いが済んだ店舗別注文だけを返す。
   rpc GetShopOrder(GetShopOrderRequest) returns (GetShopOrderResponse) {
@@ -36,8 +40,15 @@ service OrderService {
   rpc ListShopOrders(ListShopOrdersRequest) returns (ListShopOrdersResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
-  // 欠品などで、店舗の側から取り消す。
+  // 欠品などで、店舗の側から取り消す。発送する前だけ使える。
   rpc CancelShopOrder(CancelShopOrderRequest) returns (CancelShopOrderResponse);
+  // 返品の申し込みを新しい順に返す。
+  rpc ListShopReturns(ListShopReturnsRequest) returns (ListShopReturnsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 返品を認める。商品が届いたら FulfillmentService.InspectReturn で検品の結果を登録する。
+  rpc ApproveReturn(ApproveReturnRequest) returns (ApproveReturnResponse);
+  rpc RejectReturn(RejectReturnRequest) returns (RejectReturnResponse);
 }
 
 // カートの明細を、そのままでは注文できない理由。
@@ -121,6 +132,10 @@ enum SellerOrderStatus {
   // 注文が成立し、出荷を待っている。
   SELLER_ORDER_STATUS_CONFIRMED = 2;
   SELLER_ORDER_STATUS_CANCELED = 3;
+  // 店舗が発送の準備を始めた。お客さまの側からは取り消せない。
+  SELLER_ORDER_STATUS_PREPARING = 4;
+  SELLER_ORDER_STATUS_SHIPPED = 5;
+  SELLER_ORDER_STATUS_DELIVERED = 6;
 }
 
 enum CanceledBy {
@@ -128,6 +143,64 @@ enum CanceledBy {
   CANCELED_BY_BUYER = 1;
   CANCELED_BY_SHOP = 2;
   CANCELED_BY_STAFF = 3;
+}
+
+enum ReturnStatus {
+  RETURN_STATUS_UNSPECIFIED = 0;
+  // 店舗の返事を待っている。
+  RETURN_STATUS_REQUESTED = 1;
+  // 店舗が認めた。商品が戻るのを待っている。
+  RETURN_STATUS_APPROVED = 2;
+  RETURN_STATUS_REJECTED = 3;
+  // 検品が済み、返金を進めている。
+  RETURN_STATUS_REFUNDING = 4;
+  RETURN_STATUS_REFUNDED = 5;
+  // 検品の結果、返品を受け入れなかった。返金はない。
+  RETURN_STATUS_NOT_ACCEPTED = 6;
+}
+
+enum ReturnReason {
+  RETURN_REASON_UNSPECIFIED = 0;
+  // 壊れている、または汚れている。
+  RETURN_REASON_DEFECTIVE = 1;
+  // 注文と違う商品が届いた。
+  RETURN_REASON_WRONG_ITEM = 2;
+  // 思っていたものと違うなど、お客さまの都合。
+  RETURN_REASON_CHANGED_MIND = 3;
+}
+
+message ReturnLine {
+  string sku_id = 1;
+  int64 quantity = 2;
+  // 検品で受け入れた数。
+  int64 accepted_quantity = 3;
+}
+
+message Return {
+  string id = 1;
+  string seller_order_id = 2;
+  ReturnStatus status = 3;
+  ReturnReason reason = 4;
+  // お客さまが書いた説明。
+  string detail = 5;
+  repeated ReturnLine lines = 6;
+  // 店舗からお客さまへ。断る理由か、検品で気付いたこと。
+  string shop_note = 7;
+  // 検品で決まった返金の額。商品の代金に、店舗の責任ですべてを返すときだけ送料を加える。
+  int64 refund_yen = 8;
+  google.protobuf.Timestamp requested_at = 9;
+}
+
+// 発送の様子。
+message Delivery {
+  // 運送会社の名前。
+  string carrier_name = 1;
+  string tracking_number = 2;
+  // 運送会社の追跡の画面。案内できないときは空。
+  string tracking_url = 3;
+  google.protobuf.Timestamp shipped_at = 4;
+  // 配達が済むまで空。
+  google.protobuf.Timestamp delivered_at = 5;
 }
 
 // 注文したときの内容の写し。後から商品が変わっても変えない。
@@ -168,6 +241,14 @@ message SellerOrder {
   string cancel_reason = 11;
   // 返金が済んだ額。
   int64 refunded_yen = 12;
+  // 発送するまで空。
+  Delivery delivery = 13;
+  // 新しい順。
+  repeated Return returns = 14;
+  // お客さまが、いま取り消せるとき true。
+  bool cancelable = 15;
+  // お客さまが、いま返品を申し込めるとき true。
+  bool returnable = 16;
 }
 
 message Order {
@@ -181,6 +262,8 @@ message Order {
   int64 total_yen = 6;
   ShippingAddress shipping_address = 7;
   google.protobuf.Timestamp placed_at = 8;
+  // 注文した人のID。他のサービスにだけ返す。
+  string buyer_subject = 9;
 }
 
 // 店舗に見せる注文。自分の店舗の分と、発送に要る届け先だけを含む。
@@ -308,3 +391,59 @@ message CancelShopOrderRequest {
 message CancelShopOrderResponse {
   ShopOrder order = 1;
 }
+
+message RequestReturnRequest {
+  string seller_order_id = 1;
+  repeated RequestReturnLine lines = 2;
+  ReturnReason reason = 3;
+  // 1から500文字。
+  string detail = 4;
+  // 同じ鍵で送り直すと、二重に申し込まず最初の申し込みを含む注文を返す。
+  string idempotency_key = 5;
+}
+
+message RequestReturnLine {
+  string sku_id = 1;
+  int64 quantity = 2;
+}
+
+message RequestReturnResponse {
+  Order order = 1;
+}
+
+// 返品と、それを含む店舗別注文。返送には要らないので、届け先は入れない。
+message ShopReturn {
+  Return return = 1;
+  string order_number = 2;
+  SellerOrder seller_order = 3;
+}
+
+message ListShopReturnsRequest {
+  string shop_id = 1;
+  // UNSPECIFIED ならすべて。
+  ReturnStatus status = 2;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message ListShopReturnsResponse {
+  repeated ShopReturn returns = 1;
+  string next_page_token = 2;
+}
+
+message ApproveReturnRequest {
+  string shop_id = 1;
+  string return_id = 2;
+}
+
+message ApproveReturnResponse {}
+
+message RejectReturnRequest {
+  string shop_id = 1;
+  string return_id = 2;
+  // お客さまにも見せる。1から200文字。
+  string reason = 3;
+}
+
+message RejectReturnResponse {}

@@ -40,6 +40,13 @@ export declare type PaymentRefunded = Message<"nakamise.payment.v1.PaymentRefund
    * @generated from field: int64 amount_yen = 5;
    */
   amountYen: bigint;
+
+  /**
+   * 返品による返金で入る。取消による返金では空。
+   *
+   * @generated from field: string return_id = 6;
+   */
+  returnId: string;
 };
 
 /**
@@ -78,6 +85,13 @@ export declare type RefundFailed = Message<"nakamise.payment.v1.RefundFailed"> &
    * @generated from field: int64 amount_yen = 5;
    */
   amountYen: bigint;
+
+  /**
+   * 返品による返金で入る。取消による返金では空。
+   *
+   * @generated from field: string return_id = 6;
+   */
+  returnId: string;
 };
 
 /**

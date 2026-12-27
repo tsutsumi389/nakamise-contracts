@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package nakamise.customer.v1;
+
+// 会員の住所帳を扱う。呼び出した会員本人のものだけを扱う。
+service CustomerService {
+  // いつもの届け先を先頭に、あとは新しい順で返す。
+  rpc ListAddresses(ListAddressesRequest) returns (ListAddressesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 20件まで登録できる。最初の1件は、いつもの届け先になる。
+  rpc CreateAddress(CreateAddressRequest) returns (CreateAddressResponse);
+  rpc UpdateAddress(UpdateAddressRequest) returns (UpdateAddressResponse);
+  // いつもの届け先を消すと、残りのうち一番新しいものが、いつもの届け先になる。すでになければ何もしない。
+  rpc DeleteAddress(DeleteAddressRequest) returns (DeleteAddressResponse);
+  rpc SetDefaultAddress(SetDefaultAddressRequest) returns (SetDefaultAddressResponse);
+}
+
+// 届け先の中身。形は order の ShippingAddress と同じ。
+message AddressContent {
+  string recipient_name = 1;
+  // ハイフンなしの7桁。
+  string postal_code = 2;
+  string prefecture = 3;
+  // 市区町村と番地。
+  string address_line1 = 4;
+  // 建物名と部屋番号。なければ空。
+  string address_line2 = 5;
+  // ハイフンなしの数字。
+  string phone_number = 6;
+}
+
+message Address {
+  string id = 1;
+  AddressContent content = 2;
+  // いつもの届け先。
+  bool is_default = 3;
+}
+
+message ListAddressesRequest {}
+
+message ListAddressesResponse {
+  repeated Address addresses = 1;
+}
+
+message CreateAddressRequest {
+  AddressContent content = 1;
+  // true なら、いつもの届け先にする。
+  bool make_default = 2;
+  // 同じ鍵で送り直すと、二重に登録せず最初の住所を返す。
+  string idempotency_key = 3;
+}
+
+message CreateAddressResponse {
+  Address address = 1;
+}
+
+message UpdateAddressRequest {
+  string address_id = 1;
+  AddressContent content = 2;
+}
+
+message UpdateAddressResponse {
+  Address address = 1;
+}
+
+message DeleteAddressRequest {
+  string address_id = 1;
+}
+
+message DeleteAddressResponse {}
+
+message SetDefaultAddressRequest {
+  string address_id = 1;
+}
+
+message SetDefaultAddressResponse {}

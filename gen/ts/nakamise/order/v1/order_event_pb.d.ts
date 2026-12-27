@@ -4,7 +4,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
-import type { CanceledBy, SellerOrder } from "./order_service_pb.js";
+import type { CanceledBy, ReturnLine, SellerOrder } from "./order_service_pb.js";
 
 /**
  * Describes the file nakamise/order/v1/order_event.proto.
@@ -105,4 +105,131 @@ export declare type SellerOrderCanceled = Message<"nakamise.order.v1.SellerOrder
  * Use `create(SellerOrderCanceledSchema)` to create a new message.
  */
 export declare const SellerOrderCanceledSchema: GenMessage<SellerOrderCanceled>;
+
+/**
+ * お客さまが返品を申し込んだときに出る。返品のイベントも、店舗は封筒の shop_id で表す。
+ *
+ * @generated from message nakamise.order.v1.ReturnRequested
+ */
+export declare type ReturnRequested = Message<"nakamise.order.v1.ReturnRequested"> & {
+  /**
+   * @generated from field: string return_id = 1;
+   */
+  returnId: string;
+
+  /**
+   * @generated from field: string order_id = 2;
+   */
+  orderId: string;
+
+  /**
+   * @generated from field: string seller_order_id = 3;
+   */
+  sellerOrderId: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.ReturnRequested.
+ * Use `create(ReturnRequestedSchema)` to create a new message.
+ */
+export declare const ReturnRequestedSchema: GenMessage<ReturnRequested>;
+
+/**
+ * 店舗が返品を認めたときに出る。fulfillment は、戻る商品の検品を待つ。
+ *
+ * @generated from message nakamise.order.v1.ReturnApproved
+ */
+export declare type ReturnApproved = Message<"nakamise.order.v1.ReturnApproved"> & {
+  /**
+   * @generated from field: string return_id = 1;
+   */
+  returnId: string;
+
+  /**
+   * @generated from field: string order_id = 2;
+   */
+  orderId: string;
+
+  /**
+   * @generated from field: string seller_order_id = 3;
+   */
+  sellerOrderId: string;
+
+  /**
+   * @generated from field: repeated nakamise.order.v1.ReturnLine lines = 4;
+   */
+  lines: ReturnLine[];
+};
+
+/**
+ * Describes the message nakamise.order.v1.ReturnApproved.
+ * Use `create(ReturnApprovedSchema)` to create a new message.
+ */
+export declare const ReturnApprovedSchema: GenMessage<ReturnApproved>;
+
+/**
+ * @generated from message nakamise.order.v1.ReturnRejected
+ */
+export declare type ReturnRejected = Message<"nakamise.order.v1.ReturnRejected"> & {
+  /**
+   * @generated from field: string return_id = 1;
+   */
+  returnId: string;
+
+  /**
+   * @generated from field: string order_id = 2;
+   */
+  orderId: string;
+
+  /**
+   * @generated from field: string seller_order_id = 3;
+   */
+  sellerOrderId: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.ReturnRejected.
+ * Use `create(ReturnRejectedSchema)` to create a new message.
+ */
+export declare const ReturnRejectedSchema: GenMessage<ReturnRejected>;
+
+/**
+ * 検品の結果から、返金の額を決めたときに出る。payment は refund_yen を返金する。
+ *
+ * @generated from message nakamise.order.v1.ReturnCompleted
+ */
+export declare type ReturnCompleted = Message<"nakamise.order.v1.ReturnCompleted"> & {
+  /**
+   * @generated from field: string return_id = 1;
+   */
+  returnId: string;
+
+  /**
+   * @generated from field: string order_id = 2;
+   */
+  orderId: string;
+
+  /**
+   * @generated from field: string seller_order_id = 3;
+   */
+  sellerOrderId: string;
+
+  /**
+   * @generated from field: string payment_id = 4;
+   */
+  paymentId: string;
+
+  /**
+   * 返品を受け入れなかったときは 0。
+   *
+   * @generated from field: int64 refund_yen = 5;
+   */
+  refundYen: bigint;
+};
+
+/**
+ * Describes the message nakamise.order.v1.ReturnCompleted.
+ * Use `create(ReturnCompletedSchema)` to create a new message.
+ */
+export declare const ReturnCompletedSchema: GenMessage<ReturnCompleted>;
 

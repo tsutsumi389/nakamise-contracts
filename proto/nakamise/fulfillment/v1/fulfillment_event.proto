@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package nakamise.fulfillment.v1;
+
+import "nakamise/fulfillment/v1/fulfillment_service.proto";
+
+// どのイベントも、店舗のIDは封筒の shop_id に入る。
+
+// 店舗が発送の準備を始めたときに出る。
+message ShipmentPackingStarted {
+  string order_id = 1;
+  string seller_order_id = 2;
+}
+
+// 発送したときに出る。inventory は、引き当てた数を在庫から減らす。
+message ShipmentShipped {
+  string order_id = 1;
+  string seller_order_id = 2;
+  string reservation_id = 3;
+  Tracking tracking = 4;
+}
+
+// 運送会社か送り状の番号を直したときに出る。ShipmentShipped より先に届くことがあるため、
+// 受け取り側は、封筒の occurred_at が新しい方を正とする。
+message ShipmentTrackingCorrected {
+  string order_id = 1;
+  string seller_order_id = 2;
+  Tracking tracking = 3;
+}
+
+message ShipmentDelivered {
+  string order_id = 1;
+  string seller_order_id = 2;
+}
+
+// 取消の依頼を受けて、発送を止めたときに出る。order は、途中で止まっていても、これを受けて取消を終える。
+message ShipmentStopped {
+  string order_id = 1;
+  string seller_order_id = 2;
+  StoppedBy stopped_by = 3;
+  string requested_by = 4;
+  string reason = 5;
+}
+
+// 返品された商品の検品が済んだときに出る。inventory は販売できる数を在庫に戻し、order は返金する額を決める。
+message ReturnInspected {
+  string return_id = 1;
+  string order_id = 2;
+  string seller_order_id = 3;
+  repeated InspectedLine lines = 4;
+  // お客さまにも見せる。
+  string note = 5;
+}
