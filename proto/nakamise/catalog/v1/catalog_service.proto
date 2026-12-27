@@ -139,6 +139,8 @@ message SkuOffer {
   int64 price_yen = 6;
   TaxCategory tax_category = 7;
   bool purchasable = 8;
+  // 商品の1枚目の画像。なければ空。
+  string image_url = 9;
 }
 
 message ListCategoriesRequest {}

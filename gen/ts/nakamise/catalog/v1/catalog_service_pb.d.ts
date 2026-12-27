@@ -280,6 +280,13 @@ export declare type SkuOffer = Message<"nakamise.catalog.v1.SkuOffer"> & {
    * @generated from field: bool purchasable = 8;
    */
   purchasable: boolean;
+
+  /**
+   * 商品の1枚目の画像。なければ空。
+   *
+   * @generated from field: string image_url = 9;
+   */
+  imageUrl: string;
 };
 
 /**

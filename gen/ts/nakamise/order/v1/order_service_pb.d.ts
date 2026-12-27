@@ -551,6 +551,7 @@ export declare type PlaceOrderRequest = Message<"nakamise.order.v1.PlaceOrderReq
 
   /**
    * 本人認証の後に戻す画面のURL。許可した画面のものだけを受け付ける。
+   * 戻すときは、注文のIDを order という名前で付ける。
    *
    * @generated from field: string return_url = 5;
    */
@@ -1140,7 +1141,7 @@ export declare const OrderService: GenService<{
     output: typeof GetOrderResponseSchema;
   },
   /**
-   * 注文を新しい順に返す。
+   * 注文を新しい順に返す。成立しなかった注文は含めない。
    *
    * @generated from rpc nakamise.order.v1.OrderService.ListOrders
    */

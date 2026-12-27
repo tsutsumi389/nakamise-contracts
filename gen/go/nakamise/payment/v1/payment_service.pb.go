@@ -94,7 +94,7 @@ const (
 	PaymentFailureReason_PAYMENT_FAILURE_REASON_DECLINED PaymentFailureReason = 1
 	// 本人認証に失敗したか、お客さまがやめた。
 	PaymentFailureReason_PAYMENT_FAILURE_REASON_AUTHENTICATION_FAILED PaymentFailureReason = 2
-	// 本人認証の期限が切れた。
+	// 期限までに本人認証か決済が終わらなかった。
 	PaymentFailureReason_PAYMENT_FAILURE_REASON_EXPIRED PaymentFailureReason = 3
 )
 

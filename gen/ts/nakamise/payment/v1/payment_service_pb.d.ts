@@ -379,7 +379,7 @@ export enum PaymentFailureReason {
   AUTHENTICATION_FAILED = 2,
 
   /**
-   * 本人認証の期限が切れた。
+   * 期限までに本人認証か決済が終わらなかった。
    *
    * @generated from enum value: PAYMENT_FAILURE_REASON_EXPIRED = 3;
    */
@@ -427,7 +427,7 @@ export declare const RefundStatusSchema: GenEnum<RefundStatus>;
 
 /**
  * 決済代行会社とのやり取りを扱う。カード番号は受け取らず、代行会社の画面部品が発行したトークンだけを使う。
- * 他のサービスと運営スタッフだけが使える。
+ * 他のサービスだけが使える。GetPayment は運営スタッフも使える。
  *
  * @generated from service nakamise.payment.v1.PaymentService
  */

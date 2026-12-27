@@ -73,7 +73,7 @@ type OrderServiceClient interface {
 	// 本人認証の画面から戻った後に、注文の続きを進める。何度呼んでもよい。
 	ResumeOrder(context.Context, *connect.Request[v1.ResumeOrderRequest]) (*connect.Response[v1.ResumeOrderResponse], error)
 	GetOrder(context.Context, *connect.Request[v1.GetOrderRequest]) (*connect.Response[v1.GetOrderResponse], error)
-	// 注文を新しい順に返す。
+	// 注文を新しい順に返す。成立しなかった注文は含めない。
 	ListOrders(context.Context, *connect.Request[v1.ListOrdersRequest]) (*connect.Response[v1.ListOrdersResponse], error)
 	// 出荷の前の店舗別注文を取り消す。その店舗の分だけを返金する。
 	CancelSellerOrder(context.Context, *connect.Request[v1.CancelSellerOrderRequest]) (*connect.Response[v1.CancelSellerOrderResponse], error)
@@ -239,7 +239,7 @@ type OrderServiceHandler interface {
 	// 本人認証の画面から戻った後に、注文の続きを進める。何度呼んでもよい。
 	ResumeOrder(context.Context, *connect.Request[v1.ResumeOrderRequest]) (*connect.Response[v1.ResumeOrderResponse], error)
 	GetOrder(context.Context, *connect.Request[v1.GetOrderRequest]) (*connect.Response[v1.GetOrderResponse], error)
-	// 注文を新しい順に返す。
+	// 注文を新しい順に返す。成立しなかった注文は含めない。
 	ListOrders(context.Context, *connect.Request[v1.ListOrdersRequest]) (*connect.Response[v1.ListOrdersResponse], error)
 	// 出荷の前の店舗別注文を取り消す。その店舗の分だけを返金する。
 	CancelSellerOrder(context.Context, *connect.Request[v1.CancelSellerOrderRequest]) (*connect.Response[v1.CancelSellerOrderResponse], error)

@@ -585,15 +585,17 @@ func (x *PublicProduct) GetSkus() []*Sku {
 
 // 注文の明細に写す内容。
 type SkuOffer struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	SkuId         string                 `protobuf:"bytes,1,opt,name=sku_id,json=skuId,proto3" json:"sku_id,omitempty"`
-	ProductId     string                 `protobuf:"bytes,2,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
-	ShopId        string                 `protobuf:"bytes,3,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
-	ProductName   string                 `protobuf:"bytes,4,opt,name=product_name,json=productName,proto3" json:"product_name,omitempty"`
-	SkuName       string                 `protobuf:"bytes,5,opt,name=sku_name,json=skuName,proto3" json:"sku_name,omitempty"`
-	PriceYen      int64                  `protobuf:"varint,6,opt,name=price_yen,json=priceYen,proto3" json:"price_yen,omitempty"`
-	TaxCategory   TaxCategory            `protobuf:"varint,7,opt,name=tax_category,json=taxCategory,proto3,enum=nakamise.catalog.v1.TaxCategory" json:"tax_category,omitempty"`
-	Purchasable   bool                   `protobuf:"varint,8,opt,name=purchasable,proto3" json:"purchasable,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	SkuId       string                 `protobuf:"bytes,1,opt,name=sku_id,json=skuId,proto3" json:"sku_id,omitempty"`
+	ProductId   string                 `protobuf:"bytes,2,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	ShopId      string                 `protobuf:"bytes,3,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	ProductName string                 `protobuf:"bytes,4,opt,name=product_name,json=productName,proto3" json:"product_name,omitempty"`
+	SkuName     string                 `protobuf:"bytes,5,opt,name=sku_name,json=skuName,proto3" json:"sku_name,omitempty"`
+	PriceYen    int64                  `protobuf:"varint,6,opt,name=price_yen,json=priceYen,proto3" json:"price_yen,omitempty"`
+	TaxCategory TaxCategory            `protobuf:"varint,7,opt,name=tax_category,json=taxCategory,proto3,enum=nakamise.catalog.v1.TaxCategory" json:"tax_category,omitempty"`
+	Purchasable bool                   `protobuf:"varint,8,opt,name=purchasable,proto3" json:"purchasable,omitempty"`
+	// 商品の1枚目の画像。なければ空。
+	ImageUrl      string `protobuf:"bytes,9,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -682,6 +684,13 @@ func (x *SkuOffer) GetPurchasable() bool {
 		return x.Purchasable
 	}
 	return false
+}
+
+func (x *SkuOffer) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
+	}
+	return ""
 }
 
 type ListCategoriesRequest struct {
@@ -2442,7 +2451,7 @@ const file_nakamise_catalog_v1_catalog_service_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\ashop_id\x18\x02 \x01(\tR\x06shopId\x12=\n" +
 	"\acontent\x18\x03 \x01(\v2#.nakamise.catalog.v1.ProductContentR\acontent\x12,\n" +
-	"\x04skus\x18\x04 \x03(\v2\x18.nakamise.catalog.v1.SkuR\x04skus\"\x9b\x02\n" +
+	"\x04skus\x18\x04 \x03(\v2\x18.nakamise.catalog.v1.SkuR\x04skus\"\xb8\x02\n" +
 	"\bSkuOffer\x12\x15\n" +
 	"\x06sku_id\x18\x01 \x01(\tR\x05skuId\x12\x1d\n" +
 	"\n" +
@@ -2452,7 +2461,8 @@ const file_nakamise_catalog_v1_catalog_service_proto_rawDesc = "" +
 	"\bsku_name\x18\x05 \x01(\tR\askuName\x12\x1b\n" +
 	"\tprice_yen\x18\x06 \x01(\x03R\bpriceYen\x12C\n" +
 	"\ftax_category\x18\a \x01(\x0e2 .nakamise.catalog.v1.TaxCategoryR\vtaxCategory\x12 \n" +
-	"\vpurchasable\x18\b \x01(\bR\vpurchasable\"\x17\n" +
+	"\vpurchasable\x18\b \x01(\bR\vpurchasable\x12\x1b\n" +
+	"\timage_url\x18\t \x01(\tR\bimageUrl\"\x17\n" +
 	"\x15ListCategoriesRequest\"W\n" +
 	"\x16ListCategoriesResponse\x12=\n" +
 	"\n" +

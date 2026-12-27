@@ -5,7 +5,7 @@ package nakamise.payment.v1;
 import "google/protobuf/timestamp.proto";
 
 // 決済代行会社とのやり取りを扱う。カード番号は受け取らず、代行会社の画面部品が発行したトークンだけを使う。
-// 他のサービスと運営スタッフだけが使える。
+// 他のサービスだけが使える。GetPayment は運営スタッフも使える。
 service PaymentService {
   // 与信を取る。売上はまだ確定しない。
   // 結果は status で返す。カードが断られた場合もエラーにせず、FAILED の決済を返す。
@@ -40,7 +40,7 @@ enum PaymentFailureReason {
   PAYMENT_FAILURE_REASON_DECLINED = 1;
   // 本人認証に失敗したか、お客さまがやめた。
   PAYMENT_FAILURE_REASON_AUTHENTICATION_FAILED = 2;
-  // 本人認証の期限が切れた。
+  // 期限までに本人認証か決済が終わらなかった。
   PAYMENT_FAILURE_REASON_EXPIRED = 3;
 }
 

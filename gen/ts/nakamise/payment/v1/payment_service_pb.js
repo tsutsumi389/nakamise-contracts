@@ -135,7 +135,7 @@ export const RefundStatus = /*@__PURE__*/
 
 /**
  * 決済代行会社とのやり取りを扱う。カード番号は受け取らず、代行会社の画面部品が発行したトークンだけを使う。
- * 他のサービスと運営スタッフだけが使える。
+ * 他のサービスだけが使える。GetPayment は運営スタッフも使える。
  *
  * @generated from service nakamise.payment.v1.PaymentService
  */

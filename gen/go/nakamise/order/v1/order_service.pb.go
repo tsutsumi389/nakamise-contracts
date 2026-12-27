@@ -1313,6 +1313,7 @@ type PlaceOrderRequest struct {
 	// 決済代行会社の画面部品が発行したトークン。
 	PaymentMethodToken string `protobuf:"bytes,4,opt,name=payment_method_token,json=paymentMethodToken,proto3" json:"payment_method_token,omitempty"`
 	// 本人認証の後に戻す画面のURL。許可した画面のものだけを受け付ける。
+	// 戻すときは、注文のIDを order という名前で付ける。
 	ReturnUrl string `protobuf:"bytes,5,opt,name=return_url,json=returnUrl,proto3" json:"return_url,omitempty"`
 	// 同じ鍵で送り直すと、二重に注文せず最初の注文を返す。
 	IdempotencyKey string `protobuf:"bytes,6,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
