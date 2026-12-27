@@ -1,6 +1,6 @@
 # nakamise-contracts
 
-nakamise の全サービスが使う、API とイベントの定義です。Protocol Buffers で書き、Go のコードを生成します。
+nakamise の全サービスが使う、API とイベントの定義です。Protocol Buffers で書き、Go と TypeScript のコードを生成します。
 
 ## 使い方
 
@@ -12,10 +12,20 @@ go get github.com/tsutsumi389/nakamise-contracts@latest
 - イベント: `gen/go/nakamise/<サービス>/v1`
 - イベントの封筒: `gen/go/nakamise/event/v1`
 
+画面（TypeScript）からは、コミットを指定して取り込みます。
+
+```bash
+npm install https://codeload.github.com/tsutsumi389/nakamise-contracts/tar.gz/<コミットID>
+```
+
+```ts
+import { CatalogService } from "@nakamise/contracts/catalog/v1/catalog_service";
+```
+
 ## 定義を変えるとき
 
 1. `proto/` を編集する。
-2. `make generate` を実行し、`gen/` もコミットする。必要なのは Go だけです。
+2. `make generate` を実行し、`gen/` もコミットする。Go と Node.js が必要です。
 3. `make check` と `make breaking` を通す。
 
 サービスの実装より先に、ここの変更を取り込みます。

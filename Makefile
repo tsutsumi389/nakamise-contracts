@@ -3,10 +3,14 @@ BASE ?= .git\#branch=main
 
 .PHONY: generate lint breaking check secrets
 
-generate:
+generate: tools/es/node_modules
 	$(BUF) format -w
 	$(BUF) generate
 	go mod tidy
+
+tools/es/node_modules: tools/es/package-lock.json
+	npm ci --prefix tools/es --no-audit --no-fund
+	touch $@
 
 lint:
 	$(BUF) format -d --exit-code

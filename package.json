@@ -1,0 +1,16 @@
+{
+  "name": "@nakamise/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": ["gen/ts"],
+  "exports": {
+    "./*": {
+      "types": "./gen/ts/nakamise/*_pb.d.ts",
+      "default": "./gen/ts/nakamise/*_pb.js"
+    }
+  },
+  "peerDependencies": {
+    "@bufbuild/protobuf": "^2.17.0"
+  }
+}

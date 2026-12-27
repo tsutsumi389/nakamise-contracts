@@ -16,6 +16,9 @@ jobs:
         with:
           go-version-file: go.mod
           cache-dependency-path: "**/go.sum"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
       - run: make check
       - name: 生成コードが定義と一致しているか
         run: |
