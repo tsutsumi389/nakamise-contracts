@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package nakamise.identity.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 運営スタッフの登録と役割を扱う。役割 admin を持つ運営スタッフだけが使える。
+service StaffService {
+  rpc ListStaff(ListStaffRequest) returns (ListStaffResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 役割を置き換える。登録がなければ加える。役割を空にすると登録を消す。
+  // 自分の admin は外せない。
+  rpc SetStaffRoles(SetStaffRolesRequest) returns (SetStaffRolesResponse);
+}
+
+message Staff {
+  string email = 1;
+  // 1度もログインしていなければ空。
+  string name = 2;
+  // admin、shop_reviewer、product_reviewer。
+  repeated string roles = 3;
+  // 1度もログインしていなければ空。
+  google.protobuf.Timestamp last_login_at = 4;
+}
+
+message ListStaffRequest {}
+
+message ListStaffResponse {
+  repeated Staff staff = 1;
+}
+
+message SetStaffRolesRequest {
+  string email = 1;
+  repeated string roles = 2;
+}
+
+message SetStaffRolesResponse {}

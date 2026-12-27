@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package nakamise.identity.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 画面のサーバーが、利用者のログインを扱うために使う。
+// 画面ごとに決めた名前と秘密の値で、Basic 認証をして呼ぶ。ブラウザーからは呼ばない。
+//
+// 画面によって、ログインした人の種類が決まる。購入画面は会員、出店者の画面は出店者、運営の画面は運営スタッフ。
+service LoginService {
+  // ログインを始める。利用者を authorization_url へ移し、login_token はその利用者のブラウザーだけに持たせる。
+  rpc StartLogin(StartLoginRequest) returns (StartLoginResponse);
+  // ログイン画面から戻った後に、ログインを終える。
+  // 運営の画面では、運営スタッフとして登録のない人は PERMISSION_DENIED になる。
+  rpc CompleteLogin(CompleteLoginRequest) returns (CompleteLoginResponse);
+  // API を呼ぶための、短い期限のトークンを出す。所属する店舗や役割の変更は、出し直したときに反映する。
+  // ログインが切れているときは UNAUTHENTICATED になる。
+  rpc IssueToken(IssueTokenRequest) returns (IssueTokenResponse);
+  // ログインを終わらせる。利用者を logout_url へ移すと、ログイン画面の側も終わる。
+  rpc Logout(LogoutRequest) returns (LogoutResponse);
+  // ログインの前にカートを使うための、短い期限のトークンを出す。購入画面だけが使える。
+  rpc IssueGuestToken(IssueGuestTokenRequest) returns (IssueGuestTokenResponse);
+}
+
+// ログインしている人。
+message Viewer {
+  string account_id = 1;
+  string name = 2;
+  string email = 3;
+  // 出店者が扱える店舗。
+  repeated string shop_ids = 4;
+  // 運営スタッフの役割。
+  repeated string roles = 5;
+}
+
+message AccessToken {
+  string value = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+message StartLoginRequest {
+  // true なら、新しいアカウントを作る画面を開く。
+  bool register = 1;
+}
+
+message StartLoginResponse {
+  string authorization_url = 1;
+  // 10分で切れる。
+  string login_token = 2;
+}
+
+message CompleteLoginRequest {
+  string login_token = 1;
+  // ログイン画面から戻ったときの、URLの code と state。
+  string code = 2;
+  string state = 3;
+}
+
+message CompleteLoginResponse {
+  // ログインを続けるための値。ブラウザーのスクリプトから読めない場所に置く。
+  string session_token = 1;
+  AccessToken access_token = 2;
+  Viewer viewer = 3;
+}
+
+message IssueTokenRequest {
+  string session_token = 1;
+}
+
+message IssueTokenResponse {
+  AccessToken access_token = 1;
+  Viewer viewer = 2;
+}
+
+message LogoutRequest {
+  string session_token = 1;
+}
+
+message LogoutResponse {
+  string logout_url = 1;
+}
+
+message IssueGuestTokenRequest {
+  // ブラウザーごとの UUID。
+  string guest_id = 1;
+}
+
+message IssueGuestTokenResponse {
+  AccessToken access_token = 1;
+}
