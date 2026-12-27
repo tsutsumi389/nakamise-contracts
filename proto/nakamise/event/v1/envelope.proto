@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package nakamise.event.v1;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/timestamp.proto";
+
+// すべてのイベントを包む共通の封筒。中身の型はサービスごとに定義する。
+message Envelope {
+  // イベントの一意なID（UUIDv7）。受け取り側はこの値で二重処理を防ぐ。
+  string id = 1;
+  // イベントを出したサービス名。例: "order"
+  string source = 2;
+  // 出来事が起きた時刻。送信した時刻ではない。
+  google.protobuf.Timestamp occurred_at = 3;
+  // 出来事が属する店舗。店舗に属さない場合は空。
+  string shop_id = 4;
+  // イベント本体。型名がイベントの種類を表す。
+  google.protobuf.Any payload = 5;
+  // 処理のつながりを追うための W3C Trace Context。
+  string traceparent = 6;
+}

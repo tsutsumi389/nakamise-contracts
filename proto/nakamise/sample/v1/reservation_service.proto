@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package nakamise.sample.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 業務ルール分離型のひな型が実装する見本のサービス。
+service ReservationService {
+  // 予約を作る。同じ店舗で同じ idempotency_key を使うと、最初の結果を返す。
+  rpc CreateReservation(CreateReservationRequest) returns (CreateReservationResponse);
+  rpc GetReservation(GetReservationRequest) returns (GetReservationResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 受付中の予約を確定する。
+  rpc ConfirmReservation(ConfirmReservationRequest) returns (ConfirmReservationResponse);
+  // 予約を取り消す。
+  rpc CancelReservation(CancelReservationRequest) returns (CancelReservationResponse);
+}
+
+enum ReservationStatus {
+  RESERVATION_STATUS_UNSPECIFIED = 0;
+  RESERVATION_STATUS_PENDING = 1;
+  RESERVATION_STATUS_CONFIRMED = 2;
+  RESERVATION_STATUS_CANCELLED = 3;
+}
+
+message Reservation {
+  string id = 1;
+  string shop_id = 2;
+  string item = 3;
+  int32 quantity = 4;
+  ReservationStatus status = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message CreateReservationRequest {
+  string shop_id = 1;
+  string item = 2;
+  int32 quantity = 3;
+  string idempotency_key = 4;
+}
+
+message CreateReservationResponse {
+  Reservation reservation = 1;
+}
+
+message GetReservationRequest {
+  string shop_id = 1;
+  string reservation_id = 2;
+}
+
+message GetReservationResponse {
+  Reservation reservation = 1;
+}
+
+message ConfirmReservationRequest {
+  string shop_id = 1;
+  string reservation_id = 2;
+}
+
+message ConfirmReservationResponse {
+  Reservation reservation = 1;
+}
+
+message CancelReservationRequest {
+  string shop_id = 1;
+  string reservation_id = 2;
+}
+
+message CancelReservationResponse {
+  Reservation reservation = 1;
+}

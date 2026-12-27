@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package nakamise.sample.v1;
+
+// 予約が確定した。
+message ReservationConfirmed {
+  string reservation_id = 1;
+  string item = 2;
+  int32 quantity = 3;
+}
+
+// 予約が取り消された。
+message ReservationCancelled {
+  string reservation_id = 1;
+}

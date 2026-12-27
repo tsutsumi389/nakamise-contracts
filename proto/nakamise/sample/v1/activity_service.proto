@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package nakamise.sample.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 簡易型のひな型が実装する見本のサービス。予約のイベントを受けて履歴に残す。
+service ActivityService {
+  // 店舗の履歴を新しい順に返す。
+  rpc ListActivities(ListActivitiesRequest) returns (ListActivitiesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+message Activity {
+  // 元になったイベントのID。
+  string event_id = 1;
+  string shop_id = 2;
+  string message = 3;
+  google.protobuf.Timestamp occurred_at = 4;
+}
+
+message ListActivitiesRequest {
+  string shop_id = 1;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 2;
+}
+
+message ListActivitiesResponse {
+  repeated Activity activities = 1;
+}
