@@ -165,7 +165,8 @@ export declare type CompleteLoginResponse = Message<"nakamise.identity.v1.Comple
   viewer?: Viewer | undefined;
 
   /**
-   * 二段階認証の設定が要るときだけ入り、ほかの値は空になる。
+   * もう一度ログイン画面へ移すときだけ入り、ほかの値は空になる。二段階認証の設定が要るときと、
+   * すべての端末からログアウトしたかパスワードを変えた後に、前からログイン画面に残っていたログインで入ろうとしたとき。
    * StartLogin の返事と同じように、利用者を移して、戻った後に CompleteLogin を呼び直す。
    *
    * @generated from field: nakamise.identity.v1.StartLoginResponse second_factor = 4;
@@ -224,6 +225,14 @@ export declare type LogoutRequest = Message<"nakamise.identity.v1.LogoutRequest"
    * @generated from field: string session_token = 1;
    */
   sessionToken: string;
+
+  /**
+   * true なら、この人のすべての端末と画面のログインを終わらせる。次に入るときは、パスワードから確かめ直す。
+   * session_token のログインがすでに切れていれば UNAUTHENTICATED になり、何も終わらせない。
+   *
+   * @generated from field: bool everywhere = 2;
+   */
+  everywhere: boolean;
 };
 
 /**
@@ -304,7 +313,7 @@ export declare const LoginService: GenService<{
   /**
    * ログイン画面から戻った後に、ログインを終える。
    * 運営の画面では、運営スタッフとして登録のない人は PERMISSION_DENIED になる。
-   * 運営スタッフが二段階認証を済ませていないときは、ログインを終えずに second_factor を返す。
+   * 運営スタッフが二段階認証を済ませていないときと、パスワードから確かめ直すときは、ログインを終えずに second_factor を返す。
    *
    * @generated from rpc nakamise.identity.v1.LoginService.CompleteLogin
    */
