@@ -71,6 +71,12 @@ const (
 	// OrderServiceRejectReturnProcedure is the fully-qualified name of the OrderService's RejectReturn
 	// RPC.
 	OrderServiceRejectReturnProcedure = "/nakamise.order.v1.OrderService/RejectReturn"
+	// OrderServiceSearchOrdersProcedure is the fully-qualified name of the OrderService's SearchOrders
+	// RPC.
+	OrderServiceSearchOrdersProcedure = "/nakamise.order.v1.OrderService/SearchOrders"
+	// OrderServiceInspectOrderProcedure is the fully-qualified name of the OrderService's InspectOrder
+	// RPC.
+	OrderServiceInspectOrderProcedure = "/nakamise.order.v1.OrderService/InspectOrder"
 )
 
 // OrderServiceClient is a client for the nakamise.order.v1.OrderService service.
@@ -104,6 +110,12 @@ type OrderServiceClient interface {
 	// 返品を認める。商品が届いたら FulfillmentService.InspectReturn で検品の結果を登録する。
 	ApproveReturn(context.Context, *connect.Request[v1.ApproveReturnRequest]) (*connect.Response[v1.ApproveReturnResponse], error)
 	RejectReturn(context.Context, *connect.Request[v1.RejectReturnRequest]) (*connect.Response[v1.RejectReturnResponse], error)
+	// 以下は、運営の役割 support か admin が使う。店舗別注文の取消は CancelShopOrder を使う（admin だけ）。
+	// 条件に合う注文を新しい順に返す。成立しなかった注文も含める。届け先は入れない。
+	// 電話番号がURLに残らないよう、NO_SIDE_EFFECTS にしない。
+	SearchOrders(context.Context, *connect.Request[v1.SearchOrdersRequest]) (*connect.Response[v1.SearchOrdersResponse], error)
+	// 届け先を含む注文の内容を返す。誰がどの注文を見たかを記録するので、NO_SIDE_EFFECTS にしない。
+	InspectOrder(context.Context, *connect.Request[v1.InspectOrderRequest]) (*connect.Response[v1.InspectOrderResponse], error)
 }
 
 // NewOrderServiceClient constructs a client for the nakamise.order.v1.OrderService service. By
@@ -207,6 +219,18 @@ func NewOrderServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(orderServiceMethods.ByName("RejectReturn")),
 			connect.WithClientOptions(opts...),
 		),
+		searchOrders: connect.NewClient[v1.SearchOrdersRequest, v1.SearchOrdersResponse](
+			httpClient,
+			baseURL+OrderServiceSearchOrdersProcedure,
+			connect.WithSchema(orderServiceMethods.ByName("SearchOrders")),
+			connect.WithClientOptions(opts...),
+		),
+		inspectOrder: connect.NewClient[v1.InspectOrderRequest, v1.InspectOrderResponse](
+			httpClient,
+			baseURL+OrderServiceInspectOrderProcedure,
+			connect.WithSchema(orderServiceMethods.ByName("InspectOrder")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -226,6 +250,8 @@ type orderServiceClient struct {
 	listShopReturns   *connect.Client[v1.ListShopReturnsRequest, v1.ListShopReturnsResponse]
 	approveReturn     *connect.Client[v1.ApproveReturnRequest, v1.ApproveReturnResponse]
 	rejectReturn      *connect.Client[v1.RejectReturnRequest, v1.RejectReturnResponse]
+	searchOrders      *connect.Client[v1.SearchOrdersRequest, v1.SearchOrdersResponse]
+	inspectOrder      *connect.Client[v1.InspectOrderRequest, v1.InspectOrderResponse]
 }
 
 // GetCart calls nakamise.order.v1.OrderService.GetCart.
@@ -298,6 +324,16 @@ func (c *orderServiceClient) RejectReturn(ctx context.Context, req *connect.Requ
 	return c.rejectReturn.CallUnary(ctx, req)
 }
 
+// SearchOrders calls nakamise.order.v1.OrderService.SearchOrders.
+func (c *orderServiceClient) SearchOrders(ctx context.Context, req *connect.Request[v1.SearchOrdersRequest]) (*connect.Response[v1.SearchOrdersResponse], error) {
+	return c.searchOrders.CallUnary(ctx, req)
+}
+
+// InspectOrder calls nakamise.order.v1.OrderService.InspectOrder.
+func (c *orderServiceClient) InspectOrder(ctx context.Context, req *connect.Request[v1.InspectOrderRequest]) (*connect.Response[v1.InspectOrderResponse], error) {
+	return c.inspectOrder.CallUnary(ctx, req)
+}
+
 // OrderServiceHandler is an implementation of the nakamise.order.v1.OrderService service.
 type OrderServiceHandler interface {
 	// カートと注文は、呼び出した本人のものだけを扱う。
@@ -329,6 +365,12 @@ type OrderServiceHandler interface {
 	// 返品を認める。商品が届いたら FulfillmentService.InspectReturn で検品の結果を登録する。
 	ApproveReturn(context.Context, *connect.Request[v1.ApproveReturnRequest]) (*connect.Response[v1.ApproveReturnResponse], error)
 	RejectReturn(context.Context, *connect.Request[v1.RejectReturnRequest]) (*connect.Response[v1.RejectReturnResponse], error)
+	// 以下は、運営の役割 support か admin が使う。店舗別注文の取消は CancelShopOrder を使う（admin だけ）。
+	// 条件に合う注文を新しい順に返す。成立しなかった注文も含める。届け先は入れない。
+	// 電話番号がURLに残らないよう、NO_SIDE_EFFECTS にしない。
+	SearchOrders(context.Context, *connect.Request[v1.SearchOrdersRequest]) (*connect.Response[v1.SearchOrdersResponse], error)
+	// 届け先を含む注文の内容を返す。誰がどの注文を見たかを記録するので、NO_SIDE_EFFECTS にしない。
+	InspectOrder(context.Context, *connect.Request[v1.InspectOrderRequest]) (*connect.Response[v1.InspectOrderResponse], error)
 }
 
 // NewOrderServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -428,6 +470,18 @@ func NewOrderServiceHandler(svc OrderServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(orderServiceMethods.ByName("RejectReturn")),
 		connect.WithHandlerOptions(opts...),
 	)
+	orderServiceSearchOrdersHandler := connect.NewUnaryHandler(
+		OrderServiceSearchOrdersProcedure,
+		svc.SearchOrders,
+		connect.WithSchema(orderServiceMethods.ByName("SearchOrders")),
+		connect.WithHandlerOptions(opts...),
+	)
+	orderServiceInspectOrderHandler := connect.NewUnaryHandler(
+		OrderServiceInspectOrderProcedure,
+		svc.InspectOrder,
+		connect.WithSchema(orderServiceMethods.ByName("InspectOrder")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/nakamise.order.v1.OrderService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case OrderServiceGetCartProcedure:
@@ -458,6 +512,10 @@ func NewOrderServiceHandler(svc OrderServiceHandler, opts ...connect.HandlerOpti
 			orderServiceApproveReturnHandler.ServeHTTP(w, r)
 		case OrderServiceRejectReturnProcedure:
 			orderServiceRejectReturnHandler.ServeHTTP(w, r)
+		case OrderServiceSearchOrdersProcedure:
+			orderServiceSearchOrdersHandler.ServeHTTP(w, r)
+		case OrderServiceInspectOrderProcedure:
+			orderServiceInspectOrderHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -521,4 +579,12 @@ func (UnimplementedOrderServiceHandler) ApproveReturn(context.Context, *connect.
 
 func (UnimplementedOrderServiceHandler) RejectReturn(context.Context, *connect.Request[v1.RejectReturnRequest]) (*connect.Response[v1.RejectReturnResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.order.v1.OrderService.RejectReturn is not implemented"))
+}
+
+func (UnimplementedOrderServiceHandler) SearchOrders(context.Context, *connect.Request[v1.SearchOrdersRequest]) (*connect.Response[v1.SearchOrdersResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.order.v1.OrderService.SearchOrders is not implemented"))
+}
+
+func (UnimplementedOrderServiceHandler) InspectOrder(context.Context, *connect.Request[v1.InspectOrderRequest]) (*connect.Response[v1.InspectOrderResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.order.v1.OrderService.InspectOrder is not implemented"))
 }
