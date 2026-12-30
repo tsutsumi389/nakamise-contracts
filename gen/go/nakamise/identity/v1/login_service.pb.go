@@ -318,7 +318,8 @@ type CompleteLoginResponse struct {
 	SessionToken string       `protobuf:"bytes,1,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
 	AccessToken  *AccessToken `protobuf:"bytes,2,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
 	Viewer       *Viewer      `protobuf:"bytes,3,opt,name=viewer,proto3" json:"viewer,omitempty"`
-	// 二段階認証の設定が要るときだけ入り、ほかの値は空になる。
+	// もう一度ログイン画面へ移すときだけ入り、ほかの値は空になる。二段階認証の設定が要るときと、
+	// すべての端末からログアウトしたかパスワードを変えた後に、前からログイン画面に残っていたログインで入ろうとしたとき。
 	// StartLogin の返事と同じように、利用者を移して、戻った後に CompleteLogin を呼び直す。
 	SecondFactor  *StartLoginResponse `protobuf:"bytes,4,opt,name=second_factor,json=secondFactor,proto3" json:"second_factor,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -480,8 +481,11 @@ func (x *IssueTokenResponse) GetViewer() *Viewer {
 }
 
 type LogoutRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	SessionToken  string                 `protobuf:"bytes,1,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SessionToken string                 `protobuf:"bytes,1,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	// true なら、この人のすべての端末と画面のログインを終わらせる。次に入るときは、パスワードから確かめ直す。
+	// session_token のログインがすでに切れていれば UNAUTHENTICATED になり、何も終わらせない。
+	Everywhere    bool `protobuf:"varint,2,opt,name=everywhere,proto3" json:"everywhere,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -521,6 +525,13 @@ func (x *LogoutRequest) GetSessionToken() string {
 		return x.SessionToken
 	}
 	return ""
+}
+
+func (x *LogoutRequest) GetEverywhere() bool {
+	if x != nil {
+		return x.Everywhere
+	}
+	return false
 }
 
 type LogoutResponse struct {
@@ -692,9 +703,12 @@ const file_nakamise_identity_v1_login_service_proto_rawDesc = "" +
 	"\rsession_token\x18\x01 \x01(\tR\fsessionToken\"\x90\x01\n" +
 	"\x12IssueTokenResponse\x12D\n" +
 	"\faccess_token\x18\x01 \x01(\v2!.nakamise.identity.v1.AccessTokenR\vaccessToken\x124\n" +
-	"\x06viewer\x18\x02 \x01(\v2\x1c.nakamise.identity.v1.ViewerR\x06viewer\"4\n" +
+	"\x06viewer\x18\x02 \x01(\v2\x1c.nakamise.identity.v1.ViewerR\x06viewer\"T\n" +
 	"\rLogoutRequest\x12#\n" +
-	"\rsession_token\x18\x01 \x01(\tR\fsessionToken\"/\n" +
+	"\rsession_token\x18\x01 \x01(\tR\fsessionToken\x12\x1e\n" +
+	"\n" +
+	"everywhere\x18\x02 \x01(\bR\n" +
+	"everywhere\"/\n" +
 	"\x0eLogoutResponse\x12\x1d\n" +
 	"\n" +
 	"logout_url\x18\x01 \x01(\tR\tlogoutUrl\"3\n" +
