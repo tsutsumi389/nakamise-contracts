@@ -91,6 +91,7 @@ type OrderServiceClient interface {
 	// 店舗が発送の準備を始める前の店舗別注文を取り消す。その店舗の分だけを返金する。
 	CancelSellerOrder(context.Context, *connect.Request[v1.CancelSellerOrderRequest]) (*connect.Response[v1.CancelSellerOrderResponse], error)
 	// 発送された商品の返品を申し込む。店舗が承認してから、商品を送り返す。
+	// 文字を入れた商品は、お客さまの都合（CHANGED_MIND）では返品できない。
 	// 1つの店舗別注文で、同時に進められる返品は1件。配達が済んでから14日まで申し込める。
 	RequestReturn(context.Context, *connect.Request[v1.RequestReturnRequest]) (*connect.Response[v1.RequestReturnResponse], error)
 	// 以下は店舗が使う。支払いが済んだ店舗別注文だけを返す。
@@ -315,6 +316,7 @@ type OrderServiceHandler interface {
 	// 店舗が発送の準備を始める前の店舗別注文を取り消す。その店舗の分だけを返金する。
 	CancelSellerOrder(context.Context, *connect.Request[v1.CancelSellerOrderRequest]) (*connect.Response[v1.CancelSellerOrderResponse], error)
 	// 発送された商品の返品を申し込む。店舗が承認してから、商品を送り返す。
+	// 文字を入れた商品は、お客さまの都合（CHANGED_MIND）では返品できない。
 	// 1つの店舗別注文で、同時に進められる返品は1件。配達が済んでから14日まで申し込める。
 	RequestReturn(context.Context, *connect.Request[v1.RequestReturnRequest]) (*connect.Response[v1.RequestReturnResponse], error)
 	// 以下は店舗が使う。支払いが済んだ店舗別注文だけを返す。

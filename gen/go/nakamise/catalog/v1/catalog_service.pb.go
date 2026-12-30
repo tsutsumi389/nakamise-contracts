@@ -134,6 +134,57 @@ func (TaxCategory) EnumDescriptor() ([]byte, []int) {
 	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{1}
 }
 
+type OptionKind int32
+
+const (
+	OptionKind_OPTION_KIND_UNSPECIFIED OptionKind = 0
+	// choices から1つを選ぶ。
+	OptionKind_OPTION_KIND_CHOICE OptionKind = 1
+	// 名入れやメッセージなど、文字を入力する。
+	OptionKind_OPTION_KIND_TEXT OptionKind = 2
+)
+
+// Enum value maps for OptionKind.
+var (
+	OptionKind_name = map[int32]string{
+		0: "OPTION_KIND_UNSPECIFIED",
+		1: "OPTION_KIND_CHOICE",
+		2: "OPTION_KIND_TEXT",
+	}
+	OptionKind_value = map[string]int32{
+		"OPTION_KIND_UNSPECIFIED": 0,
+		"OPTION_KIND_CHOICE":      1,
+		"OPTION_KIND_TEXT":        2,
+	}
+)
+
+func (x OptionKind) Enum() *OptionKind {
+	p := new(OptionKind)
+	*p = x
+	return p
+}
+
+func (x OptionKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (OptionKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_nakamise_catalog_v1_catalog_service_proto_enumTypes[2].Descriptor()
+}
+
+func (OptionKind) Type() protoreflect.EnumType {
+	return &file_nakamise_catalog_v1_catalog_service_proto_enumTypes[2]
+}
+
+func (x OptionKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use OptionKind.Descriptor instead.
+func (OptionKind) EnumDescriptor() ([]byte, []int) {
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{2}
+}
+
 type Category struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -195,21 +246,175 @@ func (x *Category) GetParentId() string {
 	return ""
 }
 
+type OptionChoice struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Name  string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// 1点ごとに加える税込みの額。0 なら無料。
+	ExtraYen      int64 `protobuf:"varint,2,opt,name=extra_yen,json=extraYen,proto3" json:"extra_yen,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OptionChoice) Reset() {
+	*x = OptionChoice{}
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OptionChoice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OptionChoice) ProtoMessage() {}
+
+func (x *OptionChoice) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OptionChoice.ProtoReflect.Descriptor instead.
+func (*OptionChoice) Descriptor() ([]byte, []int) {
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *OptionChoice) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *OptionChoice) GetExtraYen() int64 {
+	if x != nil {
+		return x.ExtraYen
+	}
+	return 0
+}
+
+// のし、包装、名入れなど、注文のときにお客さまが選ぶか入力すること。在庫は分けない。
+type ProductOption struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 「のし」などの名前。1つの商品の中で重複できない。
+	Name string     `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Kind OptionKind `protobuf:"varint,2,opt,name=kind,proto3,enum=nakamise.catalog.v1.OptionKind" json:"kind,omitempty"`
+	// 選ぶか入力しないと、注文できないとき true。
+	Required bool `protobuf:"varint,3,opt,name=required,proto3" json:"required,omitempty"`
+	// kind が CHOICE のときだけ入れる。
+	Choices []*OptionChoice `protobuf:"bytes,4,rep,name=choices,proto3" json:"choices,omitempty"`
+	// kind が TEXT のときの、文字数の上限。
+	MaxLength int32 `protobuf:"varint,5,opt,name=max_length,json=maxLength,proto3" json:"max_length,omitempty"`
+	// kind が TEXT のときに、入力すると1点ごとに加える税込みの額。0 なら無料。
+	ExtraYen int64 `protobuf:"varint,6,opt,name=extra_yen,json=extraYen,proto3" json:"extra_yen,omitempty"`
+	// お客さまへの案内。なければ空。
+	Note          string `protobuf:"bytes,7,opt,name=note,proto3" json:"note,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProductOption) Reset() {
+	*x = ProductOption{}
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProductOption) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProductOption) ProtoMessage() {}
+
+func (x *ProductOption) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProductOption.ProtoReflect.Descriptor instead.
+func (*ProductOption) Descriptor() ([]byte, []int) {
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ProductOption) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ProductOption) GetKind() OptionKind {
+	if x != nil {
+		return x.Kind
+	}
+	return OptionKind_OPTION_KIND_UNSPECIFIED
+}
+
+func (x *ProductOption) GetRequired() bool {
+	if x != nil {
+		return x.Required
+	}
+	return false
+}
+
+func (x *ProductOption) GetChoices() []*OptionChoice {
+	if x != nil {
+		return x.Choices
+	}
+	return nil
+}
+
+func (x *ProductOption) GetMaxLength() int32 {
+	if x != nil {
+		return x.MaxLength
+	}
+	return 0
+}
+
+func (x *ProductOption) GetExtraYen() int64 {
+	if x != nil {
+		return x.ExtraYen
+	}
+	return 0
+}
+
+func (x *ProductOption) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
 type ProductContent struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	Name        string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	Description string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
 	CategoryId  string                 `protobuf:"bytes,3,opt,name=category_id,json=categoryId,proto3" json:"category_id,omitempty"`
 	// https の画像URL。先頭が代表画像。
-	ImageUrls     []string    `protobuf:"bytes,4,rep,name=image_urls,json=imageUrls,proto3" json:"image_urls,omitempty"`
-	TaxCategory   TaxCategory `protobuf:"varint,5,opt,name=tax_category,json=taxCategory,proto3,enum=nakamise.catalog.v1.TaxCategory" json:"tax_category,omitempty"`
+	ImageUrls   []string    `protobuf:"bytes,4,rep,name=image_urls,json=imageUrls,proto3" json:"image_urls,omitempty"`
+	TaxCategory TaxCategory `protobuf:"varint,5,opt,name=tax_category,json=taxCategory,proto3,enum=nakamise.catalog.v1.TaxCategory" json:"tax_category,omitempty"`
+	// 見せる順。なければ空。
+	Options       []*ProductOption `protobuf:"bytes,6,rep,name=options,proto3" json:"options,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ProductContent) Reset() {
 	*x = ProductContent{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[1]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -221,7 +426,7 @@ func (x *ProductContent) String() string {
 func (*ProductContent) ProtoMessage() {}
 
 func (x *ProductContent) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[1]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -234,7 +439,7 @@ func (x *ProductContent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductContent.ProtoReflect.Descriptor instead.
 func (*ProductContent) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{1}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ProductContent) GetName() string {
@@ -272,6 +477,13 @@ func (x *ProductContent) GetTaxCategory() TaxCategory {
 	return TaxCategory_TAX_CATEGORY_UNSPECIFIED
 }
 
+func (x *ProductContent) GetOptions() []*ProductOption {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
 type SkuInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 既存のSKUを変えるときに入れる。空なら新しいSKUを作る。
@@ -288,7 +500,7 @@ type SkuInput struct {
 
 func (x *SkuInput) Reset() {
 	*x = SkuInput{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[2]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -300,7 +512,7 @@ func (x *SkuInput) String() string {
 func (*SkuInput) ProtoMessage() {}
 
 func (x *SkuInput) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[2]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -313,7 +525,7 @@ func (x *SkuInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SkuInput.ProtoReflect.Descriptor instead.
 func (*SkuInput) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{2}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *SkuInput) GetId() string {
@@ -358,7 +570,7 @@ type Sku struct {
 
 func (x *Sku) Reset() {
 	*x = Sku{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[3]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -370,7 +582,7 @@ func (x *Sku) String() string {
 func (*Sku) ProtoMessage() {}
 
 func (x *Sku) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[3]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -383,7 +595,7 @@ func (x *Sku) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Sku.ProtoReflect.Descriptor instead.
 func (*Sku) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{3}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Sku) GetId() string {
@@ -437,7 +649,7 @@ type Product struct {
 
 func (x *Product) Reset() {
 	*x = Product{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[4]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -449,7 +661,7 @@ func (x *Product) String() string {
 func (*Product) ProtoMessage() {}
 
 func (x *Product) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[4]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -462,7 +674,7 @@ func (x *Product) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Product.ProtoReflect.Descriptor instead.
 func (*Product) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{4}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Product) GetId() string {
@@ -527,7 +739,7 @@ type PublicProduct struct {
 
 func (x *PublicProduct) Reset() {
 	*x = PublicProduct{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[5]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -539,7 +751,7 @@ func (x *PublicProduct) String() string {
 func (*PublicProduct) ProtoMessage() {}
 
 func (x *PublicProduct) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[5]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -552,7 +764,7 @@ func (x *PublicProduct) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicProduct.ProtoReflect.Descriptor instead.
 func (*PublicProduct) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{5}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *PublicProduct) GetId() string {
@@ -595,14 +807,15 @@ type SkuOffer struct {
 	TaxCategory TaxCategory            `protobuf:"varint,7,opt,name=tax_category,json=taxCategory,proto3,enum=nakamise.catalog.v1.TaxCategory" json:"tax_category,omitempty"`
 	Purchasable bool                   `protobuf:"varint,8,opt,name=purchasable,proto3" json:"purchasable,omitempty"`
 	// 商品の1枚目の画像。なければ空。
-	ImageUrl      string `protobuf:"bytes,9,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	ImageUrl      string           `protobuf:"bytes,9,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	Options       []*ProductOption `protobuf:"bytes,10,rep,name=options,proto3" json:"options,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SkuOffer) Reset() {
 	*x = SkuOffer{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[6]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -614,7 +827,7 @@ func (x *SkuOffer) String() string {
 func (*SkuOffer) ProtoMessage() {}
 
 func (x *SkuOffer) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[6]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -627,7 +840,7 @@ func (x *SkuOffer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SkuOffer.ProtoReflect.Descriptor instead.
 func (*SkuOffer) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{6}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *SkuOffer) GetSkuId() string {
@@ -693,6 +906,13 @@ func (x *SkuOffer) GetImageUrl() string {
 	return ""
 }
 
+func (x *SkuOffer) GetOptions() []*ProductOption {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
 type ListCategoriesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -701,7 +921,7 @@ type ListCategoriesRequest struct {
 
 func (x *ListCategoriesRequest) Reset() {
 	*x = ListCategoriesRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[7]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -713,7 +933,7 @@ func (x *ListCategoriesRequest) String() string {
 func (*ListCategoriesRequest) ProtoMessage() {}
 
 func (x *ListCategoriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[7]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -726,7 +946,7 @@ func (x *ListCategoriesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCategoriesRequest.ProtoReflect.Descriptor instead.
 func (*ListCategoriesRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{7}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{9}
 }
 
 type ListCategoriesResponse struct {
@@ -738,7 +958,7 @@ type ListCategoriesResponse struct {
 
 func (x *ListCategoriesResponse) Reset() {
 	*x = ListCategoriesResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[8]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -750,7 +970,7 @@ func (x *ListCategoriesResponse) String() string {
 func (*ListCategoriesResponse) ProtoMessage() {}
 
 func (x *ListCategoriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[8]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -763,7 +983,7 @@ func (x *ListCategoriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCategoriesResponse.ProtoReflect.Descriptor instead.
 func (*ListCategoriesResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{8}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ListCategoriesResponse) GetCategories() []*Category {
@@ -783,7 +1003,7 @@ type CreateCategoryRequest struct {
 
 func (x *CreateCategoryRequest) Reset() {
 	*x = CreateCategoryRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[9]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -795,7 +1015,7 @@ func (x *CreateCategoryRequest) String() string {
 func (*CreateCategoryRequest) ProtoMessage() {}
 
 func (x *CreateCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[9]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -808,7 +1028,7 @@ func (x *CreateCategoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCategoryRequest.ProtoReflect.Descriptor instead.
 func (*CreateCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{9}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *CreateCategoryRequest) GetName() string {
@@ -834,7 +1054,7 @@ type CreateCategoryResponse struct {
 
 func (x *CreateCategoryResponse) Reset() {
 	*x = CreateCategoryResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[10]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -846,7 +1066,7 @@ func (x *CreateCategoryResponse) String() string {
 func (*CreateCategoryResponse) ProtoMessage() {}
 
 func (x *CreateCategoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[10]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -859,7 +1079,7 @@ func (x *CreateCategoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCategoryResponse.ProtoReflect.Descriptor instead.
 func (*CreateCategoryResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{10}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *CreateCategoryResponse) GetCategory() *Category {
@@ -884,7 +1104,7 @@ type SearchProductsRequest struct {
 
 func (x *SearchProductsRequest) Reset() {
 	*x = SearchProductsRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[11]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -896,7 +1116,7 @@ func (x *SearchProductsRequest) String() string {
 func (*SearchProductsRequest) ProtoMessage() {}
 
 func (x *SearchProductsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[11]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -909,7 +1129,7 @@ func (x *SearchProductsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchProductsRequest.ProtoReflect.Descriptor instead.
 func (*SearchProductsRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{11}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *SearchProductsRequest) GetQuery() string {
@@ -958,7 +1178,7 @@ type SearchProductsResponse struct {
 
 func (x *SearchProductsResponse) Reset() {
 	*x = SearchProductsResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[12]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -970,7 +1190,7 @@ func (x *SearchProductsResponse) String() string {
 func (*SearchProductsResponse) ProtoMessage() {}
 
 func (x *SearchProductsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[12]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -983,7 +1203,7 @@ func (x *SearchProductsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchProductsResponse.ProtoReflect.Descriptor instead.
 func (*SearchProductsResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{12}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *SearchProductsResponse) GetProducts() []*PublicProduct {
@@ -1009,7 +1229,7 @@ type GetPublicProductRequest struct {
 
 func (x *GetPublicProductRequest) Reset() {
 	*x = GetPublicProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[13]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1021,7 +1241,7 @@ func (x *GetPublicProductRequest) String() string {
 func (*GetPublicProductRequest) ProtoMessage() {}
 
 func (x *GetPublicProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[13]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1034,7 +1254,7 @@ func (x *GetPublicProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPublicProductRequest.ProtoReflect.Descriptor instead.
 func (*GetPublicProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{13}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetPublicProductRequest) GetProductId() string {
@@ -1053,7 +1273,7 @@ type GetPublicProductResponse struct {
 
 func (x *GetPublicProductResponse) Reset() {
 	*x = GetPublicProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[14]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1065,7 +1285,7 @@ func (x *GetPublicProductResponse) String() string {
 func (*GetPublicProductResponse) ProtoMessage() {}
 
 func (x *GetPublicProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[14]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1078,7 +1298,7 @@ func (x *GetPublicProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPublicProductResponse.ProtoReflect.Descriptor instead.
 func (*GetPublicProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{14}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetPublicProductResponse) GetProduct() *PublicProduct {
@@ -1098,7 +1318,7 @@ type BatchGetSkusRequest struct {
 
 func (x *BatchGetSkusRequest) Reset() {
 	*x = BatchGetSkusRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[15]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1110,7 +1330,7 @@ func (x *BatchGetSkusRequest) String() string {
 func (*BatchGetSkusRequest) ProtoMessage() {}
 
 func (x *BatchGetSkusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[15]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1123,7 +1343,7 @@ func (x *BatchGetSkusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetSkusRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetSkusRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{15}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *BatchGetSkusRequest) GetSkuIds() []string {
@@ -1142,7 +1362,7 @@ type BatchGetSkusResponse struct {
 
 func (x *BatchGetSkusResponse) Reset() {
 	*x = BatchGetSkusResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[16]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1154,7 +1374,7 @@ func (x *BatchGetSkusResponse) String() string {
 func (*BatchGetSkusResponse) ProtoMessage() {}
 
 func (x *BatchGetSkusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[16]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1167,7 +1387,7 @@ func (x *BatchGetSkusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetSkusResponse.ProtoReflect.Descriptor instead.
 func (*BatchGetSkusResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{16}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *BatchGetSkusResponse) GetOffers() []*SkuOffer {
@@ -1189,7 +1409,7 @@ type CreateProductRequest struct {
 
 func (x *CreateProductRequest) Reset() {
 	*x = CreateProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[17]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1201,7 +1421,7 @@ func (x *CreateProductRequest) String() string {
 func (*CreateProductRequest) ProtoMessage() {}
 
 func (x *CreateProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[17]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1214,7 +1434,7 @@ func (x *CreateProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProductRequest.ProtoReflect.Descriptor instead.
 func (*CreateProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{17}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CreateProductRequest) GetShopId() string {
@@ -1254,7 +1474,7 @@ type CreateProductResponse struct {
 
 func (x *CreateProductResponse) Reset() {
 	*x = CreateProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[18]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1266,7 +1486,7 @@ func (x *CreateProductResponse) String() string {
 func (*CreateProductResponse) ProtoMessage() {}
 
 func (x *CreateProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[18]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1279,7 +1499,7 @@ func (x *CreateProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProductResponse.ProtoReflect.Descriptor instead.
 func (*CreateProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{18}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *CreateProductResponse) GetProduct() *Product {
@@ -1301,7 +1521,7 @@ type UpdateProductRequest struct {
 
 func (x *UpdateProductRequest) Reset() {
 	*x = UpdateProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[19]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1313,7 +1533,7 @@ func (x *UpdateProductRequest) String() string {
 func (*UpdateProductRequest) ProtoMessage() {}
 
 func (x *UpdateProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[19]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1326,7 +1546,7 @@ func (x *UpdateProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductRequest.ProtoReflect.Descriptor instead.
 func (*UpdateProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{19}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *UpdateProductRequest) GetShopId() string {
@@ -1366,7 +1586,7 @@ type UpdateProductResponse struct {
 
 func (x *UpdateProductResponse) Reset() {
 	*x = UpdateProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[20]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1378,7 +1598,7 @@ func (x *UpdateProductResponse) String() string {
 func (*UpdateProductResponse) ProtoMessage() {}
 
 func (x *UpdateProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[20]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1391,7 +1611,7 @@ func (x *UpdateProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductResponse.ProtoReflect.Descriptor instead.
 func (*UpdateProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{20}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *UpdateProductResponse) GetProduct() *Product {
@@ -1411,7 +1631,7 @@ type GetProductRequest struct {
 
 func (x *GetProductRequest) Reset() {
 	*x = GetProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[21]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1423,7 +1643,7 @@ func (x *GetProductRequest) String() string {
 func (*GetProductRequest) ProtoMessage() {}
 
 func (x *GetProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[21]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1436,7 +1656,7 @@ func (x *GetProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductRequest.ProtoReflect.Descriptor instead.
 func (*GetProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{21}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetProductRequest) GetShopId() string {
@@ -1462,7 +1682,7 @@ type GetProductResponse struct {
 
 func (x *GetProductResponse) Reset() {
 	*x = GetProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[22]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1474,7 +1694,7 @@ func (x *GetProductResponse) String() string {
 func (*GetProductResponse) ProtoMessage() {}
 
 func (x *GetProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[22]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1487,7 +1707,7 @@ func (x *GetProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductResponse.ProtoReflect.Descriptor instead.
 func (*GetProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{22}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GetProductResponse) GetProduct() *Product {
@@ -1510,7 +1730,7 @@ type ListProductsRequest struct {
 
 func (x *ListProductsRequest) Reset() {
 	*x = ListProductsRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[23]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1522,7 +1742,7 @@ func (x *ListProductsRequest) String() string {
 func (*ListProductsRequest) ProtoMessage() {}
 
 func (x *ListProductsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[23]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1535,7 +1755,7 @@ func (x *ListProductsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProductsRequest.ProtoReflect.Descriptor instead.
 func (*ListProductsRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{23}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ListProductsRequest) GetShopId() string {
@@ -1576,7 +1796,7 @@ type ListProductsResponse struct {
 
 func (x *ListProductsResponse) Reset() {
 	*x = ListProductsResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[24]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1588,7 +1808,7 @@ func (x *ListProductsResponse) String() string {
 func (*ListProductsResponse) ProtoMessage() {}
 
 func (x *ListProductsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[24]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1601,7 +1821,7 @@ func (x *ListProductsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProductsResponse.ProtoReflect.Descriptor instead.
 func (*ListProductsResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{24}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListProductsResponse) GetProducts() []*Product {
@@ -1628,7 +1848,7 @@ type SubmitProductRequest struct {
 
 func (x *SubmitProductRequest) Reset() {
 	*x = SubmitProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[25]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1640,7 +1860,7 @@ func (x *SubmitProductRequest) String() string {
 func (*SubmitProductRequest) ProtoMessage() {}
 
 func (x *SubmitProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[25]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1653,7 +1873,7 @@ func (x *SubmitProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitProductRequest.ProtoReflect.Descriptor instead.
 func (*SubmitProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{25}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *SubmitProductRequest) GetShopId() string {
@@ -1679,7 +1899,7 @@ type SubmitProductResponse struct {
 
 func (x *SubmitProductResponse) Reset() {
 	*x = SubmitProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[26]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1691,7 +1911,7 @@ func (x *SubmitProductResponse) String() string {
 func (*SubmitProductResponse) ProtoMessage() {}
 
 func (x *SubmitProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[26]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1704,7 +1924,7 @@ func (x *SubmitProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitProductResponse.ProtoReflect.Descriptor instead.
 func (*SubmitProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{26}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *SubmitProductResponse) GetProduct() *Product {
@@ -1724,7 +1944,7 @@ type UnpublishProductRequest struct {
 
 func (x *UnpublishProductRequest) Reset() {
 	*x = UnpublishProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[27]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1736,7 +1956,7 @@ func (x *UnpublishProductRequest) String() string {
 func (*UnpublishProductRequest) ProtoMessage() {}
 
 func (x *UnpublishProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[27]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1749,7 +1969,7 @@ func (x *UnpublishProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnpublishProductRequest.ProtoReflect.Descriptor instead.
 func (*UnpublishProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{27}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *UnpublishProductRequest) GetShopId() string {
@@ -1775,7 +1995,7 @@ type UnpublishProductResponse struct {
 
 func (x *UnpublishProductResponse) Reset() {
 	*x = UnpublishProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[28]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1787,7 +2007,7 @@ func (x *UnpublishProductResponse) String() string {
 func (*UnpublishProductResponse) ProtoMessage() {}
 
 func (x *UnpublishProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[28]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1800,7 +2020,7 @@ func (x *UnpublishProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnpublishProductResponse.ProtoReflect.Descriptor instead.
 func (*UnpublishProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{28}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *UnpublishProductResponse) GetProduct() *Product {
@@ -1820,7 +2040,7 @@ type ArchiveProductRequest struct {
 
 func (x *ArchiveProductRequest) Reset() {
 	*x = ArchiveProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[29]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1832,7 +2052,7 @@ func (x *ArchiveProductRequest) String() string {
 func (*ArchiveProductRequest) ProtoMessage() {}
 
 func (x *ArchiveProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[29]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1845,7 +2065,7 @@ func (x *ArchiveProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchiveProductRequest.ProtoReflect.Descriptor instead.
 func (*ArchiveProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{29}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ArchiveProductRequest) GetShopId() string {
@@ -1871,7 +2091,7 @@ type ArchiveProductResponse struct {
 
 func (x *ArchiveProductResponse) Reset() {
 	*x = ArchiveProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[30]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1883,7 +2103,7 @@ func (x *ArchiveProductResponse) String() string {
 func (*ArchiveProductResponse) ProtoMessage() {}
 
 func (x *ArchiveProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[30]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1896,7 +2116,7 @@ func (x *ArchiveProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchiveProductResponse.ProtoReflect.Descriptor instead.
 func (*ArchiveProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{30}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ArchiveProductResponse) GetProduct() *Product {
@@ -1916,7 +2136,7 @@ type ListProductsForReviewRequest struct {
 
 func (x *ListProductsForReviewRequest) Reset() {
 	*x = ListProductsForReviewRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[31]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1928,7 +2148,7 @@ func (x *ListProductsForReviewRequest) String() string {
 func (*ListProductsForReviewRequest) ProtoMessage() {}
 
 func (x *ListProductsForReviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[31]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1941,7 +2161,7 @@ func (x *ListProductsForReviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProductsForReviewRequest.ProtoReflect.Descriptor instead.
 func (*ListProductsForReviewRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{31}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ListProductsForReviewRequest) GetPageSize() int32 {
@@ -1968,7 +2188,7 @@ type ListProductsForReviewResponse struct {
 
 func (x *ListProductsForReviewResponse) Reset() {
 	*x = ListProductsForReviewResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[32]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1980,7 +2200,7 @@ func (x *ListProductsForReviewResponse) String() string {
 func (*ListProductsForReviewResponse) ProtoMessage() {}
 
 func (x *ListProductsForReviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[32]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1993,7 +2213,7 @@ func (x *ListProductsForReviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProductsForReviewResponse.ProtoReflect.Descriptor instead.
 func (*ListProductsForReviewResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{32}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ListProductsForReviewResponse) GetProducts() []*Product {
@@ -2020,7 +2240,7 @@ type ApproveProductRequest struct {
 
 func (x *ApproveProductRequest) Reset() {
 	*x = ApproveProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[33]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2032,7 +2252,7 @@ func (x *ApproveProductRequest) String() string {
 func (*ApproveProductRequest) ProtoMessage() {}
 
 func (x *ApproveProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[33]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2045,7 +2265,7 @@ func (x *ApproveProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveProductRequest.ProtoReflect.Descriptor instead.
 func (*ApproveProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{33}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ApproveProductRequest) GetShopId() string {
@@ -2071,7 +2291,7 @@ type ApproveProductResponse struct {
 
 func (x *ApproveProductResponse) Reset() {
 	*x = ApproveProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[34]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2083,7 +2303,7 @@ func (x *ApproveProductResponse) String() string {
 func (*ApproveProductResponse) ProtoMessage() {}
 
 func (x *ApproveProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[34]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2096,7 +2316,7 @@ func (x *ApproveProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveProductResponse.ProtoReflect.Descriptor instead.
 func (*ApproveProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{34}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ApproveProductResponse) GetProduct() *Product {
@@ -2117,7 +2337,7 @@ type RejectProductRequest struct {
 
 func (x *RejectProductRequest) Reset() {
 	*x = RejectProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[35]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2129,7 +2349,7 @@ func (x *RejectProductRequest) String() string {
 func (*RejectProductRequest) ProtoMessage() {}
 
 func (x *RejectProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[35]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2142,7 +2362,7 @@ func (x *RejectProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectProductRequest.ProtoReflect.Descriptor instead.
 func (*RejectProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{35}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *RejectProductRequest) GetShopId() string {
@@ -2175,7 +2395,7 @@ type RejectProductResponse struct {
 
 func (x *RejectProductResponse) Reset() {
 	*x = RejectProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[36]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2187,7 +2407,7 @@ func (x *RejectProductResponse) String() string {
 func (*RejectProductResponse) ProtoMessage() {}
 
 func (x *RejectProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[36]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2200,7 +2420,7 @@ func (x *RejectProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectProductResponse.ProtoReflect.Descriptor instead.
 func (*RejectProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{36}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *RejectProductResponse) GetProduct() *Product {
@@ -2221,7 +2441,7 @@ type StopProductRequest struct {
 
 func (x *StopProductRequest) Reset() {
 	*x = StopProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[37]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2233,7 +2453,7 @@ func (x *StopProductRequest) String() string {
 func (*StopProductRequest) ProtoMessage() {}
 
 func (x *StopProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[37]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2246,7 +2466,7 @@ func (x *StopProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopProductRequest.ProtoReflect.Descriptor instead.
 func (*StopProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{37}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *StopProductRequest) GetShopId() string {
@@ -2279,7 +2499,7 @@ type StopProductResponse struct {
 
 func (x *StopProductResponse) Reset() {
 	*x = StopProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[38]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2291,7 +2511,7 @@ func (x *StopProductResponse) String() string {
 func (*StopProductResponse) ProtoMessage() {}
 
 func (x *StopProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[38]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2304,7 +2524,7 @@ func (x *StopProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StopProductResponse.ProtoReflect.Descriptor instead.
 func (*StopProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{38}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *StopProductResponse) GetProduct() *Product {
@@ -2324,7 +2544,7 @@ type ReleaseProductRequest struct {
 
 func (x *ReleaseProductRequest) Reset() {
 	*x = ReleaseProductRequest{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[39]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2336,7 +2556,7 @@ func (x *ReleaseProductRequest) String() string {
 func (*ReleaseProductRequest) ProtoMessage() {}
 
 func (x *ReleaseProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[39]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2349,7 +2569,7 @@ func (x *ReleaseProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseProductRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseProductRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{39}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ReleaseProductRequest) GetShopId() string {
@@ -2375,7 +2595,7 @@ type ReleaseProductResponse struct {
 
 func (x *ReleaseProductResponse) Reset() {
 	*x = ReleaseProductResponse{}
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[40]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2387,7 +2607,7 @@ func (x *ReleaseProductResponse) String() string {
 func (*ReleaseProductResponse) ProtoMessage() {}
 
 func (x *ReleaseProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[40]
+	mi := &file_nakamise_catalog_v1_catalog_service_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2400,7 +2620,7 @@ func (x *ReleaseProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseProductResponse.ProtoReflect.Descriptor instead.
 func (*ReleaseProductResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{40}
+	return file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ReleaseProductResponse) GetProduct() *Product {
@@ -2418,7 +2638,19 @@ const file_nakamise_catalog_v1_catalog_service_proto_rawDesc = "" +
 	"\bCategory\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
-	"\tparent_id\x18\x03 \x01(\tR\bparentId\"\xcb\x01\n" +
+	"\tparent_id\x18\x03 \x01(\tR\bparentId\"?\n" +
+	"\fOptionChoice\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1b\n" +
+	"\textra_yen\x18\x02 \x01(\x03R\bextraYen\"\x81\x02\n" +
+	"\rProductOption\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x123\n" +
+	"\x04kind\x18\x02 \x01(\x0e2\x1f.nakamise.catalog.v1.OptionKindR\x04kind\x12\x1a\n" +
+	"\brequired\x18\x03 \x01(\bR\brequired\x12;\n" +
+	"\achoices\x18\x04 \x03(\v2!.nakamise.catalog.v1.OptionChoiceR\achoices\x12\x1d\n" +
+	"\n" +
+	"max_length\x18\x05 \x01(\x05R\tmaxLength\x12\x1b\n" +
+	"\textra_yen\x18\x06 \x01(\x03R\bextraYen\x12\x12\n" +
+	"\x04note\x18\a \x01(\tR\x04note\"\x89\x02\n" +
 	"\x0eProductContent\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1f\n" +
@@ -2426,7 +2658,8 @@ const file_nakamise_catalog_v1_catalog_service_proto_rawDesc = "" +
 	"categoryId\x12\x1d\n" +
 	"\n" +
 	"image_urls\x18\x04 \x03(\tR\timageUrls\x12C\n" +
-	"\ftax_category\x18\x05 \x01(\x0e2 .nakamise.catalog.v1.TaxCategoryR\vtaxCategory\"_\n" +
+	"\ftax_category\x18\x05 \x01(\x0e2 .nakamise.catalog.v1.TaxCategoryR\vtaxCategory\x12<\n" +
+	"\aoptions\x18\x06 \x03(\v2\".nakamise.catalog.v1.ProductOptionR\aoptions\"_\n" +
 	"\bSkuInput\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
@@ -2451,7 +2684,7 @@ const file_nakamise_catalog_v1_catalog_service_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\ashop_id\x18\x02 \x01(\tR\x06shopId\x12=\n" +
 	"\acontent\x18\x03 \x01(\v2#.nakamise.catalog.v1.ProductContentR\acontent\x12,\n" +
-	"\x04skus\x18\x04 \x03(\v2\x18.nakamise.catalog.v1.SkuR\x04skus\"\xb8\x02\n" +
+	"\x04skus\x18\x04 \x03(\v2\x18.nakamise.catalog.v1.SkuR\x04skus\"\xf6\x02\n" +
 	"\bSkuOffer\x12\x15\n" +
 	"\x06sku_id\x18\x01 \x01(\tR\x05skuId\x12\x1d\n" +
 	"\n" +
@@ -2462,7 +2695,9 @@ const file_nakamise_catalog_v1_catalog_service_proto_rawDesc = "" +
 	"\tprice_yen\x18\x06 \x01(\x03R\bpriceYen\x12C\n" +
 	"\ftax_category\x18\a \x01(\x0e2 .nakamise.catalog.v1.TaxCategoryR\vtaxCategory\x12 \n" +
 	"\vpurchasable\x18\b \x01(\bR\vpurchasable\x12\x1b\n" +
-	"\timage_url\x18\t \x01(\tR\bimageUrl\"\x17\n" +
+	"\timage_url\x18\t \x01(\tR\bimageUrl\x12<\n" +
+	"\aoptions\x18\n" +
+	" \x03(\v2\".nakamise.catalog.v1.ProductOptionR\aoptions\"\x17\n" +
 	"\x15ListCategoriesRequest\"W\n" +
 	"\x16ListCategoriesResponse\x12=\n" +
 	"\n" +
@@ -2584,7 +2819,12 @@ const file_nakamise_catalog_v1_catalog_service_proto_rawDesc = "" +
 	"\vTaxCategory\x12\x1c\n" +
 	"\x18TAX_CATEGORY_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15TAX_CATEGORY_STANDARD\x10\x01\x12\x18\n" +
-	"\x14TAX_CATEGORY_REDUCED\x10\x022\xc3\x0e\n" +
+	"\x14TAX_CATEGORY_REDUCED\x10\x02*W\n" +
+	"\n" +
+	"OptionKind\x12\x1b\n" +
+	"\x17OPTION_KIND_UNSPECIFIED\x10\x00\x12\x16\n" +
+	"\x12OPTION_KIND_CHOICE\x10\x01\x12\x14\n" +
+	"\x10OPTION_KIND_TEXT\x10\x022\xc3\x0e\n" +
 	"\x0eCatalogService\x12n\n" +
 	"\x0eListCategories\x12*.nakamise.catalog.v1.ListCategoriesRequest\x1a+.nakamise.catalog.v1.ListCategoriesResponse\"\x03\x90\x02\x01\x12n\n" +
 	"\x0eSearchProducts\x12*.nakamise.catalog.v1.SearchProductsRequest\x1a+.nakamise.catalog.v1.SearchProductsResponse\"\x03\x90\x02\x01\x12t\n" +
@@ -2618,124 +2858,131 @@ func file_nakamise_catalog_v1_catalog_service_proto_rawDescGZIP() []byte {
 	return file_nakamise_catalog_v1_catalog_service_proto_rawDescData
 }
 
-var file_nakamise_catalog_v1_catalog_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_nakamise_catalog_v1_catalog_service_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
+var file_nakamise_catalog_v1_catalog_service_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_nakamise_catalog_v1_catalog_service_proto_msgTypes = make([]protoimpl.MessageInfo, 43)
 var file_nakamise_catalog_v1_catalog_service_proto_goTypes = []any{
 	(ProductStatus)(0),                    // 0: nakamise.catalog.v1.ProductStatus
 	(TaxCategory)(0),                      // 1: nakamise.catalog.v1.TaxCategory
-	(*Category)(nil),                      // 2: nakamise.catalog.v1.Category
-	(*ProductContent)(nil),                // 3: nakamise.catalog.v1.ProductContent
-	(*SkuInput)(nil),                      // 4: nakamise.catalog.v1.SkuInput
-	(*Sku)(nil),                           // 5: nakamise.catalog.v1.Sku
-	(*Product)(nil),                       // 6: nakamise.catalog.v1.Product
-	(*PublicProduct)(nil),                 // 7: nakamise.catalog.v1.PublicProduct
-	(*SkuOffer)(nil),                      // 8: nakamise.catalog.v1.SkuOffer
-	(*ListCategoriesRequest)(nil),         // 9: nakamise.catalog.v1.ListCategoriesRequest
-	(*ListCategoriesResponse)(nil),        // 10: nakamise.catalog.v1.ListCategoriesResponse
-	(*CreateCategoryRequest)(nil),         // 11: nakamise.catalog.v1.CreateCategoryRequest
-	(*CreateCategoryResponse)(nil),        // 12: nakamise.catalog.v1.CreateCategoryResponse
-	(*SearchProductsRequest)(nil),         // 13: nakamise.catalog.v1.SearchProductsRequest
-	(*SearchProductsResponse)(nil),        // 14: nakamise.catalog.v1.SearchProductsResponse
-	(*GetPublicProductRequest)(nil),       // 15: nakamise.catalog.v1.GetPublicProductRequest
-	(*GetPublicProductResponse)(nil),      // 16: nakamise.catalog.v1.GetPublicProductResponse
-	(*BatchGetSkusRequest)(nil),           // 17: nakamise.catalog.v1.BatchGetSkusRequest
-	(*BatchGetSkusResponse)(nil),          // 18: nakamise.catalog.v1.BatchGetSkusResponse
-	(*CreateProductRequest)(nil),          // 19: nakamise.catalog.v1.CreateProductRequest
-	(*CreateProductResponse)(nil),         // 20: nakamise.catalog.v1.CreateProductResponse
-	(*UpdateProductRequest)(nil),          // 21: nakamise.catalog.v1.UpdateProductRequest
-	(*UpdateProductResponse)(nil),         // 22: nakamise.catalog.v1.UpdateProductResponse
-	(*GetProductRequest)(nil),             // 23: nakamise.catalog.v1.GetProductRequest
-	(*GetProductResponse)(nil),            // 24: nakamise.catalog.v1.GetProductResponse
-	(*ListProductsRequest)(nil),           // 25: nakamise.catalog.v1.ListProductsRequest
-	(*ListProductsResponse)(nil),          // 26: nakamise.catalog.v1.ListProductsResponse
-	(*SubmitProductRequest)(nil),          // 27: nakamise.catalog.v1.SubmitProductRequest
-	(*SubmitProductResponse)(nil),         // 28: nakamise.catalog.v1.SubmitProductResponse
-	(*UnpublishProductRequest)(nil),       // 29: nakamise.catalog.v1.UnpublishProductRequest
-	(*UnpublishProductResponse)(nil),      // 30: nakamise.catalog.v1.UnpublishProductResponse
-	(*ArchiveProductRequest)(nil),         // 31: nakamise.catalog.v1.ArchiveProductRequest
-	(*ArchiveProductResponse)(nil),        // 32: nakamise.catalog.v1.ArchiveProductResponse
-	(*ListProductsForReviewRequest)(nil),  // 33: nakamise.catalog.v1.ListProductsForReviewRequest
-	(*ListProductsForReviewResponse)(nil), // 34: nakamise.catalog.v1.ListProductsForReviewResponse
-	(*ApproveProductRequest)(nil),         // 35: nakamise.catalog.v1.ApproveProductRequest
-	(*ApproveProductResponse)(nil),        // 36: nakamise.catalog.v1.ApproveProductResponse
-	(*RejectProductRequest)(nil),          // 37: nakamise.catalog.v1.RejectProductRequest
-	(*RejectProductResponse)(nil),         // 38: nakamise.catalog.v1.RejectProductResponse
-	(*StopProductRequest)(nil),            // 39: nakamise.catalog.v1.StopProductRequest
-	(*StopProductResponse)(nil),           // 40: nakamise.catalog.v1.StopProductResponse
-	(*ReleaseProductRequest)(nil),         // 41: nakamise.catalog.v1.ReleaseProductRequest
-	(*ReleaseProductResponse)(nil),        // 42: nakamise.catalog.v1.ReleaseProductResponse
-	(*timestamppb.Timestamp)(nil),         // 43: google.protobuf.Timestamp
+	(OptionKind)(0),                       // 2: nakamise.catalog.v1.OptionKind
+	(*Category)(nil),                      // 3: nakamise.catalog.v1.Category
+	(*OptionChoice)(nil),                  // 4: nakamise.catalog.v1.OptionChoice
+	(*ProductOption)(nil),                 // 5: nakamise.catalog.v1.ProductOption
+	(*ProductContent)(nil),                // 6: nakamise.catalog.v1.ProductContent
+	(*SkuInput)(nil),                      // 7: nakamise.catalog.v1.SkuInput
+	(*Sku)(nil),                           // 8: nakamise.catalog.v1.Sku
+	(*Product)(nil),                       // 9: nakamise.catalog.v1.Product
+	(*PublicProduct)(nil),                 // 10: nakamise.catalog.v1.PublicProduct
+	(*SkuOffer)(nil),                      // 11: nakamise.catalog.v1.SkuOffer
+	(*ListCategoriesRequest)(nil),         // 12: nakamise.catalog.v1.ListCategoriesRequest
+	(*ListCategoriesResponse)(nil),        // 13: nakamise.catalog.v1.ListCategoriesResponse
+	(*CreateCategoryRequest)(nil),         // 14: nakamise.catalog.v1.CreateCategoryRequest
+	(*CreateCategoryResponse)(nil),        // 15: nakamise.catalog.v1.CreateCategoryResponse
+	(*SearchProductsRequest)(nil),         // 16: nakamise.catalog.v1.SearchProductsRequest
+	(*SearchProductsResponse)(nil),        // 17: nakamise.catalog.v1.SearchProductsResponse
+	(*GetPublicProductRequest)(nil),       // 18: nakamise.catalog.v1.GetPublicProductRequest
+	(*GetPublicProductResponse)(nil),      // 19: nakamise.catalog.v1.GetPublicProductResponse
+	(*BatchGetSkusRequest)(nil),           // 20: nakamise.catalog.v1.BatchGetSkusRequest
+	(*BatchGetSkusResponse)(nil),          // 21: nakamise.catalog.v1.BatchGetSkusResponse
+	(*CreateProductRequest)(nil),          // 22: nakamise.catalog.v1.CreateProductRequest
+	(*CreateProductResponse)(nil),         // 23: nakamise.catalog.v1.CreateProductResponse
+	(*UpdateProductRequest)(nil),          // 24: nakamise.catalog.v1.UpdateProductRequest
+	(*UpdateProductResponse)(nil),         // 25: nakamise.catalog.v1.UpdateProductResponse
+	(*GetProductRequest)(nil),             // 26: nakamise.catalog.v1.GetProductRequest
+	(*GetProductResponse)(nil),            // 27: nakamise.catalog.v1.GetProductResponse
+	(*ListProductsRequest)(nil),           // 28: nakamise.catalog.v1.ListProductsRequest
+	(*ListProductsResponse)(nil),          // 29: nakamise.catalog.v1.ListProductsResponse
+	(*SubmitProductRequest)(nil),          // 30: nakamise.catalog.v1.SubmitProductRequest
+	(*SubmitProductResponse)(nil),         // 31: nakamise.catalog.v1.SubmitProductResponse
+	(*UnpublishProductRequest)(nil),       // 32: nakamise.catalog.v1.UnpublishProductRequest
+	(*UnpublishProductResponse)(nil),      // 33: nakamise.catalog.v1.UnpublishProductResponse
+	(*ArchiveProductRequest)(nil),         // 34: nakamise.catalog.v1.ArchiveProductRequest
+	(*ArchiveProductResponse)(nil),        // 35: nakamise.catalog.v1.ArchiveProductResponse
+	(*ListProductsForReviewRequest)(nil),  // 36: nakamise.catalog.v1.ListProductsForReviewRequest
+	(*ListProductsForReviewResponse)(nil), // 37: nakamise.catalog.v1.ListProductsForReviewResponse
+	(*ApproveProductRequest)(nil),         // 38: nakamise.catalog.v1.ApproveProductRequest
+	(*ApproveProductResponse)(nil),        // 39: nakamise.catalog.v1.ApproveProductResponse
+	(*RejectProductRequest)(nil),          // 40: nakamise.catalog.v1.RejectProductRequest
+	(*RejectProductResponse)(nil),         // 41: nakamise.catalog.v1.RejectProductResponse
+	(*StopProductRequest)(nil),            // 42: nakamise.catalog.v1.StopProductRequest
+	(*StopProductResponse)(nil),           // 43: nakamise.catalog.v1.StopProductResponse
+	(*ReleaseProductRequest)(nil),         // 44: nakamise.catalog.v1.ReleaseProductRequest
+	(*ReleaseProductResponse)(nil),        // 45: nakamise.catalog.v1.ReleaseProductResponse
+	(*timestamppb.Timestamp)(nil),         // 46: google.protobuf.Timestamp
 }
 var file_nakamise_catalog_v1_catalog_service_proto_depIdxs = []int32{
-	1,  // 0: nakamise.catalog.v1.ProductContent.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
-	0,  // 1: nakamise.catalog.v1.Product.status:type_name -> nakamise.catalog.v1.ProductStatus
-	3,  // 2: nakamise.catalog.v1.Product.content:type_name -> nakamise.catalog.v1.ProductContent
-	5,  // 3: nakamise.catalog.v1.Product.skus:type_name -> nakamise.catalog.v1.Sku
-	43, // 4: nakamise.catalog.v1.Product.created_at:type_name -> google.protobuf.Timestamp
-	3,  // 5: nakamise.catalog.v1.PublicProduct.content:type_name -> nakamise.catalog.v1.ProductContent
-	5,  // 6: nakamise.catalog.v1.PublicProduct.skus:type_name -> nakamise.catalog.v1.Sku
-	1,  // 7: nakamise.catalog.v1.SkuOffer.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
-	2,  // 8: nakamise.catalog.v1.ListCategoriesResponse.categories:type_name -> nakamise.catalog.v1.Category
-	2,  // 9: nakamise.catalog.v1.CreateCategoryResponse.category:type_name -> nakamise.catalog.v1.Category
-	7,  // 10: nakamise.catalog.v1.SearchProductsResponse.products:type_name -> nakamise.catalog.v1.PublicProduct
-	7,  // 11: nakamise.catalog.v1.GetPublicProductResponse.product:type_name -> nakamise.catalog.v1.PublicProduct
-	8,  // 12: nakamise.catalog.v1.BatchGetSkusResponse.offers:type_name -> nakamise.catalog.v1.SkuOffer
-	3,  // 13: nakamise.catalog.v1.CreateProductRequest.content:type_name -> nakamise.catalog.v1.ProductContent
-	4,  // 14: nakamise.catalog.v1.CreateProductRequest.skus:type_name -> nakamise.catalog.v1.SkuInput
-	6,  // 15: nakamise.catalog.v1.CreateProductResponse.product:type_name -> nakamise.catalog.v1.Product
-	3,  // 16: nakamise.catalog.v1.UpdateProductRequest.content:type_name -> nakamise.catalog.v1.ProductContent
-	4,  // 17: nakamise.catalog.v1.UpdateProductRequest.skus:type_name -> nakamise.catalog.v1.SkuInput
-	6,  // 18: nakamise.catalog.v1.UpdateProductResponse.product:type_name -> nakamise.catalog.v1.Product
-	6,  // 19: nakamise.catalog.v1.GetProductResponse.product:type_name -> nakamise.catalog.v1.Product
-	0,  // 20: nakamise.catalog.v1.ListProductsRequest.status:type_name -> nakamise.catalog.v1.ProductStatus
-	6,  // 21: nakamise.catalog.v1.ListProductsResponse.products:type_name -> nakamise.catalog.v1.Product
-	6,  // 22: nakamise.catalog.v1.SubmitProductResponse.product:type_name -> nakamise.catalog.v1.Product
-	6,  // 23: nakamise.catalog.v1.UnpublishProductResponse.product:type_name -> nakamise.catalog.v1.Product
-	6,  // 24: nakamise.catalog.v1.ArchiveProductResponse.product:type_name -> nakamise.catalog.v1.Product
-	6,  // 25: nakamise.catalog.v1.ListProductsForReviewResponse.products:type_name -> nakamise.catalog.v1.Product
-	6,  // 26: nakamise.catalog.v1.ApproveProductResponse.product:type_name -> nakamise.catalog.v1.Product
-	6,  // 27: nakamise.catalog.v1.RejectProductResponse.product:type_name -> nakamise.catalog.v1.Product
-	6,  // 28: nakamise.catalog.v1.StopProductResponse.product:type_name -> nakamise.catalog.v1.Product
-	6,  // 29: nakamise.catalog.v1.ReleaseProductResponse.product:type_name -> nakamise.catalog.v1.Product
-	9,  // 30: nakamise.catalog.v1.CatalogService.ListCategories:input_type -> nakamise.catalog.v1.ListCategoriesRequest
-	13, // 31: nakamise.catalog.v1.CatalogService.SearchProducts:input_type -> nakamise.catalog.v1.SearchProductsRequest
-	15, // 32: nakamise.catalog.v1.CatalogService.GetPublicProduct:input_type -> nakamise.catalog.v1.GetPublicProductRequest
-	17, // 33: nakamise.catalog.v1.CatalogService.BatchGetSkus:input_type -> nakamise.catalog.v1.BatchGetSkusRequest
-	19, // 34: nakamise.catalog.v1.CatalogService.CreateProduct:input_type -> nakamise.catalog.v1.CreateProductRequest
-	21, // 35: nakamise.catalog.v1.CatalogService.UpdateProduct:input_type -> nakamise.catalog.v1.UpdateProductRequest
-	23, // 36: nakamise.catalog.v1.CatalogService.GetProduct:input_type -> nakamise.catalog.v1.GetProductRequest
-	25, // 37: nakamise.catalog.v1.CatalogService.ListProducts:input_type -> nakamise.catalog.v1.ListProductsRequest
-	27, // 38: nakamise.catalog.v1.CatalogService.SubmitProduct:input_type -> nakamise.catalog.v1.SubmitProductRequest
-	29, // 39: nakamise.catalog.v1.CatalogService.UnpublishProduct:input_type -> nakamise.catalog.v1.UnpublishProductRequest
-	31, // 40: nakamise.catalog.v1.CatalogService.ArchiveProduct:input_type -> nakamise.catalog.v1.ArchiveProductRequest
-	11, // 41: nakamise.catalog.v1.CatalogService.CreateCategory:input_type -> nakamise.catalog.v1.CreateCategoryRequest
-	33, // 42: nakamise.catalog.v1.CatalogService.ListProductsForReview:input_type -> nakamise.catalog.v1.ListProductsForReviewRequest
-	35, // 43: nakamise.catalog.v1.CatalogService.ApproveProduct:input_type -> nakamise.catalog.v1.ApproveProductRequest
-	37, // 44: nakamise.catalog.v1.CatalogService.RejectProduct:input_type -> nakamise.catalog.v1.RejectProductRequest
-	39, // 45: nakamise.catalog.v1.CatalogService.StopProduct:input_type -> nakamise.catalog.v1.StopProductRequest
-	41, // 46: nakamise.catalog.v1.CatalogService.ReleaseProduct:input_type -> nakamise.catalog.v1.ReleaseProductRequest
-	10, // 47: nakamise.catalog.v1.CatalogService.ListCategories:output_type -> nakamise.catalog.v1.ListCategoriesResponse
-	14, // 48: nakamise.catalog.v1.CatalogService.SearchProducts:output_type -> nakamise.catalog.v1.SearchProductsResponse
-	16, // 49: nakamise.catalog.v1.CatalogService.GetPublicProduct:output_type -> nakamise.catalog.v1.GetPublicProductResponse
-	18, // 50: nakamise.catalog.v1.CatalogService.BatchGetSkus:output_type -> nakamise.catalog.v1.BatchGetSkusResponse
-	20, // 51: nakamise.catalog.v1.CatalogService.CreateProduct:output_type -> nakamise.catalog.v1.CreateProductResponse
-	22, // 52: nakamise.catalog.v1.CatalogService.UpdateProduct:output_type -> nakamise.catalog.v1.UpdateProductResponse
-	24, // 53: nakamise.catalog.v1.CatalogService.GetProduct:output_type -> nakamise.catalog.v1.GetProductResponse
-	26, // 54: nakamise.catalog.v1.CatalogService.ListProducts:output_type -> nakamise.catalog.v1.ListProductsResponse
-	28, // 55: nakamise.catalog.v1.CatalogService.SubmitProduct:output_type -> nakamise.catalog.v1.SubmitProductResponse
-	30, // 56: nakamise.catalog.v1.CatalogService.UnpublishProduct:output_type -> nakamise.catalog.v1.UnpublishProductResponse
-	32, // 57: nakamise.catalog.v1.CatalogService.ArchiveProduct:output_type -> nakamise.catalog.v1.ArchiveProductResponse
-	12, // 58: nakamise.catalog.v1.CatalogService.CreateCategory:output_type -> nakamise.catalog.v1.CreateCategoryResponse
-	34, // 59: nakamise.catalog.v1.CatalogService.ListProductsForReview:output_type -> nakamise.catalog.v1.ListProductsForReviewResponse
-	36, // 60: nakamise.catalog.v1.CatalogService.ApproveProduct:output_type -> nakamise.catalog.v1.ApproveProductResponse
-	38, // 61: nakamise.catalog.v1.CatalogService.RejectProduct:output_type -> nakamise.catalog.v1.RejectProductResponse
-	40, // 62: nakamise.catalog.v1.CatalogService.StopProduct:output_type -> nakamise.catalog.v1.StopProductResponse
-	42, // 63: nakamise.catalog.v1.CatalogService.ReleaseProduct:output_type -> nakamise.catalog.v1.ReleaseProductResponse
-	47, // [47:64] is the sub-list for method output_type
-	30, // [30:47] is the sub-list for method input_type
-	30, // [30:30] is the sub-list for extension type_name
-	30, // [30:30] is the sub-list for extension extendee
-	0,  // [0:30] is the sub-list for field type_name
+	2,  // 0: nakamise.catalog.v1.ProductOption.kind:type_name -> nakamise.catalog.v1.OptionKind
+	4,  // 1: nakamise.catalog.v1.ProductOption.choices:type_name -> nakamise.catalog.v1.OptionChoice
+	1,  // 2: nakamise.catalog.v1.ProductContent.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
+	5,  // 3: nakamise.catalog.v1.ProductContent.options:type_name -> nakamise.catalog.v1.ProductOption
+	0,  // 4: nakamise.catalog.v1.Product.status:type_name -> nakamise.catalog.v1.ProductStatus
+	6,  // 5: nakamise.catalog.v1.Product.content:type_name -> nakamise.catalog.v1.ProductContent
+	8,  // 6: nakamise.catalog.v1.Product.skus:type_name -> nakamise.catalog.v1.Sku
+	46, // 7: nakamise.catalog.v1.Product.created_at:type_name -> google.protobuf.Timestamp
+	6,  // 8: nakamise.catalog.v1.PublicProduct.content:type_name -> nakamise.catalog.v1.ProductContent
+	8,  // 9: nakamise.catalog.v1.PublicProduct.skus:type_name -> nakamise.catalog.v1.Sku
+	1,  // 10: nakamise.catalog.v1.SkuOffer.tax_category:type_name -> nakamise.catalog.v1.TaxCategory
+	5,  // 11: nakamise.catalog.v1.SkuOffer.options:type_name -> nakamise.catalog.v1.ProductOption
+	3,  // 12: nakamise.catalog.v1.ListCategoriesResponse.categories:type_name -> nakamise.catalog.v1.Category
+	3,  // 13: nakamise.catalog.v1.CreateCategoryResponse.category:type_name -> nakamise.catalog.v1.Category
+	10, // 14: nakamise.catalog.v1.SearchProductsResponse.products:type_name -> nakamise.catalog.v1.PublicProduct
+	10, // 15: nakamise.catalog.v1.GetPublicProductResponse.product:type_name -> nakamise.catalog.v1.PublicProduct
+	11, // 16: nakamise.catalog.v1.BatchGetSkusResponse.offers:type_name -> nakamise.catalog.v1.SkuOffer
+	6,  // 17: nakamise.catalog.v1.CreateProductRequest.content:type_name -> nakamise.catalog.v1.ProductContent
+	7,  // 18: nakamise.catalog.v1.CreateProductRequest.skus:type_name -> nakamise.catalog.v1.SkuInput
+	9,  // 19: nakamise.catalog.v1.CreateProductResponse.product:type_name -> nakamise.catalog.v1.Product
+	6,  // 20: nakamise.catalog.v1.UpdateProductRequest.content:type_name -> nakamise.catalog.v1.ProductContent
+	7,  // 21: nakamise.catalog.v1.UpdateProductRequest.skus:type_name -> nakamise.catalog.v1.SkuInput
+	9,  // 22: nakamise.catalog.v1.UpdateProductResponse.product:type_name -> nakamise.catalog.v1.Product
+	9,  // 23: nakamise.catalog.v1.GetProductResponse.product:type_name -> nakamise.catalog.v1.Product
+	0,  // 24: nakamise.catalog.v1.ListProductsRequest.status:type_name -> nakamise.catalog.v1.ProductStatus
+	9,  // 25: nakamise.catalog.v1.ListProductsResponse.products:type_name -> nakamise.catalog.v1.Product
+	9,  // 26: nakamise.catalog.v1.SubmitProductResponse.product:type_name -> nakamise.catalog.v1.Product
+	9,  // 27: nakamise.catalog.v1.UnpublishProductResponse.product:type_name -> nakamise.catalog.v1.Product
+	9,  // 28: nakamise.catalog.v1.ArchiveProductResponse.product:type_name -> nakamise.catalog.v1.Product
+	9,  // 29: nakamise.catalog.v1.ListProductsForReviewResponse.products:type_name -> nakamise.catalog.v1.Product
+	9,  // 30: nakamise.catalog.v1.ApproveProductResponse.product:type_name -> nakamise.catalog.v1.Product
+	9,  // 31: nakamise.catalog.v1.RejectProductResponse.product:type_name -> nakamise.catalog.v1.Product
+	9,  // 32: nakamise.catalog.v1.StopProductResponse.product:type_name -> nakamise.catalog.v1.Product
+	9,  // 33: nakamise.catalog.v1.ReleaseProductResponse.product:type_name -> nakamise.catalog.v1.Product
+	12, // 34: nakamise.catalog.v1.CatalogService.ListCategories:input_type -> nakamise.catalog.v1.ListCategoriesRequest
+	16, // 35: nakamise.catalog.v1.CatalogService.SearchProducts:input_type -> nakamise.catalog.v1.SearchProductsRequest
+	18, // 36: nakamise.catalog.v1.CatalogService.GetPublicProduct:input_type -> nakamise.catalog.v1.GetPublicProductRequest
+	20, // 37: nakamise.catalog.v1.CatalogService.BatchGetSkus:input_type -> nakamise.catalog.v1.BatchGetSkusRequest
+	22, // 38: nakamise.catalog.v1.CatalogService.CreateProduct:input_type -> nakamise.catalog.v1.CreateProductRequest
+	24, // 39: nakamise.catalog.v1.CatalogService.UpdateProduct:input_type -> nakamise.catalog.v1.UpdateProductRequest
+	26, // 40: nakamise.catalog.v1.CatalogService.GetProduct:input_type -> nakamise.catalog.v1.GetProductRequest
+	28, // 41: nakamise.catalog.v1.CatalogService.ListProducts:input_type -> nakamise.catalog.v1.ListProductsRequest
+	30, // 42: nakamise.catalog.v1.CatalogService.SubmitProduct:input_type -> nakamise.catalog.v1.SubmitProductRequest
+	32, // 43: nakamise.catalog.v1.CatalogService.UnpublishProduct:input_type -> nakamise.catalog.v1.UnpublishProductRequest
+	34, // 44: nakamise.catalog.v1.CatalogService.ArchiveProduct:input_type -> nakamise.catalog.v1.ArchiveProductRequest
+	14, // 45: nakamise.catalog.v1.CatalogService.CreateCategory:input_type -> nakamise.catalog.v1.CreateCategoryRequest
+	36, // 46: nakamise.catalog.v1.CatalogService.ListProductsForReview:input_type -> nakamise.catalog.v1.ListProductsForReviewRequest
+	38, // 47: nakamise.catalog.v1.CatalogService.ApproveProduct:input_type -> nakamise.catalog.v1.ApproveProductRequest
+	40, // 48: nakamise.catalog.v1.CatalogService.RejectProduct:input_type -> nakamise.catalog.v1.RejectProductRequest
+	42, // 49: nakamise.catalog.v1.CatalogService.StopProduct:input_type -> nakamise.catalog.v1.StopProductRequest
+	44, // 50: nakamise.catalog.v1.CatalogService.ReleaseProduct:input_type -> nakamise.catalog.v1.ReleaseProductRequest
+	13, // 51: nakamise.catalog.v1.CatalogService.ListCategories:output_type -> nakamise.catalog.v1.ListCategoriesResponse
+	17, // 52: nakamise.catalog.v1.CatalogService.SearchProducts:output_type -> nakamise.catalog.v1.SearchProductsResponse
+	19, // 53: nakamise.catalog.v1.CatalogService.GetPublicProduct:output_type -> nakamise.catalog.v1.GetPublicProductResponse
+	21, // 54: nakamise.catalog.v1.CatalogService.BatchGetSkus:output_type -> nakamise.catalog.v1.BatchGetSkusResponse
+	23, // 55: nakamise.catalog.v1.CatalogService.CreateProduct:output_type -> nakamise.catalog.v1.CreateProductResponse
+	25, // 56: nakamise.catalog.v1.CatalogService.UpdateProduct:output_type -> nakamise.catalog.v1.UpdateProductResponse
+	27, // 57: nakamise.catalog.v1.CatalogService.GetProduct:output_type -> nakamise.catalog.v1.GetProductResponse
+	29, // 58: nakamise.catalog.v1.CatalogService.ListProducts:output_type -> nakamise.catalog.v1.ListProductsResponse
+	31, // 59: nakamise.catalog.v1.CatalogService.SubmitProduct:output_type -> nakamise.catalog.v1.SubmitProductResponse
+	33, // 60: nakamise.catalog.v1.CatalogService.UnpublishProduct:output_type -> nakamise.catalog.v1.UnpublishProductResponse
+	35, // 61: nakamise.catalog.v1.CatalogService.ArchiveProduct:output_type -> nakamise.catalog.v1.ArchiveProductResponse
+	15, // 62: nakamise.catalog.v1.CatalogService.CreateCategory:output_type -> nakamise.catalog.v1.CreateCategoryResponse
+	37, // 63: nakamise.catalog.v1.CatalogService.ListProductsForReview:output_type -> nakamise.catalog.v1.ListProductsForReviewResponse
+	39, // 64: nakamise.catalog.v1.CatalogService.ApproveProduct:output_type -> nakamise.catalog.v1.ApproveProductResponse
+	41, // 65: nakamise.catalog.v1.CatalogService.RejectProduct:output_type -> nakamise.catalog.v1.RejectProductResponse
+	43, // 66: nakamise.catalog.v1.CatalogService.StopProduct:output_type -> nakamise.catalog.v1.StopProductResponse
+	45, // 67: nakamise.catalog.v1.CatalogService.ReleaseProduct:output_type -> nakamise.catalog.v1.ReleaseProductResponse
+	51, // [51:68] is the sub-list for method output_type
+	34, // [34:51] is the sub-list for method input_type
+	34, // [34:34] is the sub-list for extension type_name
+	34, // [34:34] is the sub-list for extension extendee
+	0,  // [0:34] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_catalog_v1_catalog_service_proto_init() }
@@ -2748,8 +2995,8 @@ func file_nakamise_catalog_v1_catalog_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_catalog_v1_catalog_service_proto_rawDesc), len(file_nakamise_catalog_v1_catalog_service_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   41,
+			NumEnums:      3,
+			NumMessages:   43,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

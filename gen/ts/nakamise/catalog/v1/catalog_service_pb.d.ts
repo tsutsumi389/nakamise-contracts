@@ -40,6 +40,89 @@ export declare type Category = Message<"nakamise.catalog.v1.Category"> & {
 export declare const CategorySchema: GenMessage<Category>;
 
 /**
+ * @generated from message nakamise.catalog.v1.OptionChoice
+ */
+export declare type OptionChoice = Message<"nakamise.catalog.v1.OptionChoice"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * 1点ごとに加える税込みの額。0 なら無料。
+   *
+   * @generated from field: int64 extra_yen = 2;
+   */
+  extraYen: bigint;
+};
+
+/**
+ * Describes the message nakamise.catalog.v1.OptionChoice.
+ * Use `create(OptionChoiceSchema)` to create a new message.
+ */
+export declare const OptionChoiceSchema: GenMessage<OptionChoice>;
+
+/**
+ * のし、包装、名入れなど、注文のときにお客さまが選ぶか入力すること。在庫は分けない。
+ *
+ * @generated from message nakamise.catalog.v1.ProductOption
+ */
+export declare type ProductOption = Message<"nakamise.catalog.v1.ProductOption"> & {
+  /**
+   * 「のし」などの名前。1つの商品の中で重複できない。
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: nakamise.catalog.v1.OptionKind kind = 2;
+   */
+  kind: OptionKind;
+
+  /**
+   * 選ぶか入力しないと、注文できないとき true。
+   *
+   * @generated from field: bool required = 3;
+   */
+  required: boolean;
+
+  /**
+   * kind が CHOICE のときだけ入れる。
+   *
+   * @generated from field: repeated nakamise.catalog.v1.OptionChoice choices = 4;
+   */
+  choices: OptionChoice[];
+
+  /**
+   * kind が TEXT のときの、文字数の上限。
+   *
+   * @generated from field: int32 max_length = 5;
+   */
+  maxLength: number;
+
+  /**
+   * kind が TEXT のときに、入力すると1点ごとに加える税込みの額。0 なら無料。
+   *
+   * @generated from field: int64 extra_yen = 6;
+   */
+  extraYen: bigint;
+
+  /**
+   * お客さまへの案内。なければ空。
+   *
+   * @generated from field: string note = 7;
+   */
+  note: string;
+};
+
+/**
+ * Describes the message nakamise.catalog.v1.ProductOption.
+ * Use `create(ProductOptionSchema)` to create a new message.
+ */
+export declare const ProductOptionSchema: GenMessage<ProductOption>;
+
+/**
  * @generated from message nakamise.catalog.v1.ProductContent
  */
 export declare type ProductContent = Message<"nakamise.catalog.v1.ProductContent"> & {
@@ -69,6 +152,13 @@ export declare type ProductContent = Message<"nakamise.catalog.v1.ProductContent
    * @generated from field: nakamise.catalog.v1.TaxCategory tax_category = 5;
    */
   taxCategory: TaxCategory;
+
+  /**
+   * 見せる順。なければ空。
+   *
+   * @generated from field: repeated nakamise.catalog.v1.ProductOption options = 6;
+   */
+  options: ProductOption[];
 };
 
 /**
@@ -287,6 +377,11 @@ export declare type SkuOffer = Message<"nakamise.catalog.v1.SkuOffer"> & {
    * @generated from field: string image_url = 9;
    */
   imageUrl: string;
+
+  /**
+   * @generated from field: repeated nakamise.catalog.v1.ProductOption options = 10;
+   */
+  options: ProductOption[];
 };
 
 /**
@@ -1059,6 +1154,35 @@ export enum TaxCategory {
  * Describes the enum nakamise.catalog.v1.TaxCategory.
  */
 export declare const TaxCategorySchema: GenEnum<TaxCategory>;
+
+/**
+ * @generated from enum nakamise.catalog.v1.OptionKind
+ */
+export enum OptionKind {
+  /**
+   * @generated from enum value: OPTION_KIND_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * choices から1つを選ぶ。
+   *
+   * @generated from enum value: OPTION_KIND_CHOICE = 1;
+   */
+  CHOICE = 1,
+
+  /**
+   * 名入れやメッセージなど、文字を入力する。
+   *
+   * @generated from enum value: OPTION_KIND_TEXT = 2;
+   */
+  TEXT = 2,
+}
+
+/**
+ * Describes the enum nakamise.catalog.v1.OptionKind.
+ */
+export declare const OptionKindSchema: GenEnum<OptionKind>;
 
 /**
  * 店舗ごとの商品と、全店舗で共通のカテゴリを扱う。

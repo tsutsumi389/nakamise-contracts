@@ -70,16 +70,26 @@ export declare const ShopProfileSchema: GenMessage<ShopProfile>;
  */
 export declare type ShippingRule = Message<"nakamise.seller.v1.ShippingRule"> & {
   /**
+   * regional_fees にない都道府県への送料。
+   *
    * @generated from field: int64 flat_fee_yen = 1;
    */
   flatFeeYen: bigint;
 
   /**
    * 店舗の商品の合計がこの額以上なら送料無料。0 なら無料にしない。
+   * 都道府県に関わらず使う。
    *
    * @generated from field: int64 free_threshold_yen = 2;
    */
   freeThresholdYen: bigint;
+
+  /**
+   * 送料が違う都道府県。同じ都道府県は1回だけ入れる。
+   *
+   * @generated from field: repeated nakamise.seller.v1.RegionalFee regional_fees = 3;
+   */
+  regionalFees: RegionalFee[];
 };
 
 /**
@@ -87,6 +97,86 @@ export declare type ShippingRule = Message<"nakamise.seller.v1.ShippingRule"> & 
  * Use `create(ShippingRuleSchema)` to create a new message.
  */
 export declare const ShippingRuleSchema: GenMessage<ShippingRule>;
+
+/**
+ * @generated from message nakamise.seller.v1.RegionalFee
+ */
+export declare type RegionalFee = Message<"nakamise.seller.v1.RegionalFee"> & {
+  /**
+   * 「北海道」「東京都」の形。
+   *
+   * @generated from field: string prefecture = 1;
+   */
+  prefecture: string;
+
+  /**
+   * @generated from field: int64 fee_yen = 2;
+   */
+  feeYen: bigint;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.RegionalFee.
+ * Use `create(RegionalFeeSchema)` to create a new message.
+ */
+export declare const RegionalFeeSchema: GenMessage<RegionalFee>;
+
+/**
+ * 発送までの日数と休業日。日付は日本時間で、YYYY-MM-DD の形。
+ *
+ * @generated from message nakamise.seller.v1.ShippingSchedule
+ */
+export declare type ShippingSchedule = Message<"nakamise.seller.v1.ShippingSchedule"> & {
+  /**
+   * 注文の翌日から数えて、何営業日以内に発送するか。1 から 90。0 なら、日数を約束しない。
+   *
+   * @generated from field: int32 lead_days = 1;
+   */
+  leadDays: number;
+
+  /**
+   * 毎週の休業日。0 が日曜、6 が土曜。7日すべては指定できない。
+   *
+   * @generated from field: repeated int32 closed_weekdays = 2;
+   */
+  closedWeekdays: number[];
+
+  /**
+   * 年末年始などの、続けて休む期間。
+   *
+   * @generated from field: repeated nakamise.seller.v1.ClosedPeriod closed_periods = 3;
+   */
+  closedPeriods: ClosedPeriod[];
+};
+
+/**
+ * Describes the message nakamise.seller.v1.ShippingSchedule.
+ * Use `create(ShippingScheduleSchema)` to create a new message.
+ */
+export declare const ShippingScheduleSchema: GenMessage<ShippingSchedule>;
+
+/**
+ * @generated from message nakamise.seller.v1.ClosedPeriod
+ */
+export declare type ClosedPeriod = Message<"nakamise.seller.v1.ClosedPeriod"> & {
+  /**
+   * @generated from field: string first_date = 1;
+   */
+  firstDate: string;
+
+  /**
+   * この日も休む。1日だけ休むときは first_date と同じにする。
+   *
+   * @generated from field: string last_date = 2;
+   */
+  lastDate: string;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.ClosedPeriod.
+ * Use `create(ClosedPeriodSchema)` to create a new message.
+ */
+export declare const ClosedPeriodSchema: GenMessage<ClosedPeriod>;
 
 /**
  * @generated from message nakamise.seller.v1.Shop
@@ -130,6 +220,11 @@ export declare type Shop = Message<"nakamise.seller.v1.Shop"> & {
    * @generated from field: google.protobuf.Timestamp created_at = 7;
    */
   createdAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: nakamise.seller.v1.ShippingSchedule shipping_schedule = 8;
+   */
+  shippingSchedule?: ShippingSchedule | undefined;
 };
 
 /**
@@ -163,6 +258,18 @@ export declare type PublicShop = Message<"nakamise.seller.v1.PublicShop"> & {
    * @generated from field: nakamise.seller.v1.ShippingRule shipping_rule = 4;
    */
   shippingRule?: ShippingRule | undefined;
+
+  /**
+   * @generated from field: nakamise.seller.v1.ShippingSchedule shipping_schedule = 5;
+   */
+  shippingSchedule?: ShippingSchedule | undefined;
+
+  /**
+   * いま注文すると、遅くともこの日に発送する。YYYY-MM-DD の形。日数を約束しない店舗では空。
+   *
+   * @generated from field: string ship_by = 6;
+   */
+  shipBy: string;
 };
 
 /**
@@ -373,6 +480,43 @@ export declare type SetShippingRuleResponse = Message<"nakamise.seller.v1.SetShi
  * Use `create(SetShippingRuleResponseSchema)` to create a new message.
  */
 export declare const SetShippingRuleResponseSchema: GenMessage<SetShippingRuleResponse>;
+
+/**
+ * @generated from message nakamise.seller.v1.SetShippingScheduleRequest
+ */
+export declare type SetShippingScheduleRequest = Message<"nakamise.seller.v1.SetShippingScheduleRequest"> & {
+  /**
+   * @generated from field: string shop_id = 1;
+   */
+  shopId: string;
+
+  /**
+   * @generated from field: nakamise.seller.v1.ShippingSchedule shipping_schedule = 2;
+   */
+  shippingSchedule?: ShippingSchedule | undefined;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.SetShippingScheduleRequest.
+ * Use `create(SetShippingScheduleRequestSchema)` to create a new message.
+ */
+export declare const SetShippingScheduleRequestSchema: GenMessage<SetShippingScheduleRequest>;
+
+/**
+ * @generated from message nakamise.seller.v1.SetShippingScheduleResponse
+ */
+export declare type SetShippingScheduleResponse = Message<"nakamise.seller.v1.SetShippingScheduleResponse"> & {
+  /**
+   * @generated from field: nakamise.seller.v1.Shop shop = 1;
+   */
+  shop?: Shop | undefined;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.SetShippingScheduleResponse.
+ * Use `create(SetShippingScheduleResponseSchema)` to create a new message.
+ */
+export declare const SetShippingScheduleResponseSchema: GenMessage<SetShippingScheduleResponse>;
 
 /**
  * @generated from message nakamise.seller.v1.SuspendShopRequest
@@ -756,6 +900,16 @@ export declare const SellerService: GenService<{
     methodKind: "unary";
     input: typeof SetShippingRuleRequestSchema;
     output: typeof SetShippingRuleResponseSchema;
+  },
+  /**
+   * 発送までの日数と休業日を置き換える。
+   *
+   * @generated from rpc nakamise.seller.v1.SellerService.SetShippingSchedule
+   */
+  setShippingSchedule: {
+    methodKind: "unary";
+    input: typeof SetShippingScheduleRequestSchema;
+    output: typeof SetShippingScheduleResponseSchema;
   },
   /**
    * 営業を休止する。運営が休止した店舗は、運営だけが再開できる。

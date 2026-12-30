@@ -24,6 +24,8 @@ service SellerService {
   rpc UpdateShopProfile(UpdateShopProfileRequest) returns (UpdateShopProfileResponse);
   // 送料の決まりを置き換える。
   rpc SetShippingRule(SetShippingRuleRequest) returns (SetShippingRuleResponse);
+  // 発送までの日数と休業日を置き換える。
+  rpc SetShippingSchedule(SetShippingScheduleRequest) returns (SetShippingScheduleResponse);
   // 営業を休止する。運営が休止した店舗は、運営だけが再開できる。
   rpc SuspendShop(SuspendShopRequest) returns (SuspendShopResponse);
   rpc ResumeShop(ResumeShopRequest) returns (ResumeShopResponse);
@@ -69,9 +71,35 @@ message ShopProfile {
 
 // 送料の決まり。金額は税込みの円。
 message ShippingRule {
+  // regional_fees にない都道府県への送料。
   int64 flat_fee_yen = 1;
   // 店舗の商品の合計がこの額以上なら送料無料。0 なら無料にしない。
+  // 都道府県に関わらず使う。
   int64 free_threshold_yen = 2;
+  // 送料が違う都道府県。同じ都道府県は1回だけ入れる。
+  repeated RegionalFee regional_fees = 3;
+}
+
+message RegionalFee {
+  // 「北海道」「東京都」の形。
+  string prefecture = 1;
+  int64 fee_yen = 2;
+}
+
+// 発送までの日数と休業日。日付は日本時間で、YYYY-MM-DD の形。
+message ShippingSchedule {
+  // 注文の翌日から数えて、何営業日以内に発送するか。1 から 90。0 なら、日数を約束しない。
+  int32 lead_days = 1;
+  // 毎週の休業日。0 が日曜、6 が土曜。7日すべては指定できない。
+  repeated int32 closed_weekdays = 2;
+  // 年末年始などの、続けて休む期間。
+  repeated ClosedPeriod closed_periods = 3;
+}
+
+message ClosedPeriod {
+  string first_date = 1;
+  // この日も休む。1日だけ休むときは first_date と同じにする。
+  string last_date = 2;
 }
 
 message Shop {
@@ -84,6 +112,7 @@ message Shop {
   // 不承認や、運営による休止の理由。
   string status_reason = 6;
   google.protobuf.Timestamp created_at = 7;
+  ShippingSchedule shipping_schedule = 8;
 }
 
 message PublicShop {
@@ -92,6 +121,9 @@ message PublicShop {
   bool accepting_orders = 2;
   ShopProfile profile = 3;
   ShippingRule shipping_rule = 4;
+  ShippingSchedule shipping_schedule = 5;
+  // いま注文すると、遅くともこの日に発送する。YYYY-MM-DD の形。日数を約束しない店舗では空。
+  string ship_by = 6;
 }
 
 message ApplyShopRequest {
@@ -140,6 +172,15 @@ message SetShippingRuleRequest {
 }
 
 message SetShippingRuleResponse {
+  Shop shop = 1;
+}
+
+message SetShippingScheduleRequest {
+  string shop_id = 1;
+  ShippingSchedule shipping_schedule = 2;
+}
+
+message SetShippingScheduleResponse {
   Shop shop = 1;
 }
 
