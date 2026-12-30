@@ -791,7 +791,7 @@ export declare type Order = Message<"nakamise.order.v1.Order"> & {
   placedAt?: Timestamp | undefined;
 
   /**
-   * 注文した人のID。他のサービスにだけ返す。
+   * 注文した人のID。他のサービスと運営にだけ返す。
    *
    * @generated from field: string buyer_subject = 9;
    */
@@ -1584,6 +1584,145 @@ export declare type RejectReturnResponse = Message<"nakamise.order.v1.RejectRetu
 export declare const RejectReturnResponseSchema: GenMessage<RejectReturnResponse>;
 
 /**
+ * 入れた条件のすべてに合う注文を返す。空の条件では絞らない。
+ *
+ * @generated from message nakamise.order.v1.SearchOrdersRequest
+ */
+export declare type SearchOrdersRequest = Message<"nakamise.order.v1.SearchOrdersRequest"> & {
+  /**
+   * 注文番号。大文字と小文字の違いは気にしない。
+   *
+   * @generated from field: string order_number = 1;
+   */
+  orderNumber: string;
+
+  /**
+   * 届け先の電話番号。ハイフンはあってもよい。
+   *
+   * @generated from field: string phone_number = 2;
+   */
+  phoneNumber: string;
+
+  /**
+   * 注文した人のID。同じ人のほかの注文を探すときに使う。
+   *
+   * @generated from field: string buyer_subject = 3;
+   */
+  buyerSubject: string;
+
+  /**
+   * この店舗の商品を含む注文。
+   *
+   * @generated from field: string shop_id = 4;
+   */
+  shopId: string;
+
+  /**
+   * @generated from field: nakamise.order.v1.OrderStatus status = 5;
+   */
+  status: OrderStatus;
+
+  /**
+   * この状態の店舗別注文を含む注文。shop_id も入れると、その店舗の分の状態で絞る。
+   *
+   * @generated from field: nakamise.order.v1.SellerOrderStatus seller_order_status = 6;
+   */
+  sellerOrderStatus: SellerOrderStatus;
+
+  /**
+   * 注文した日。日本時間の YYYY-MM-DD。どちらの日も含む。
+   *
+   * @generated from field: string placed_from = 7;
+   */
+  placedFrom: string;
+
+  /**
+   * @generated from field: string placed_to = 8;
+   */
+  placedTo: string;
+
+  /**
+   * 返す件数。0 のときは 50、上限は 100。
+   *
+   * @generated from field: int32 page_size = 9;
+   */
+  pageSize: number;
+
+  /**
+   * @generated from field: string page_token = 10;
+   */
+  pageToken: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.SearchOrdersRequest.
+ * Use `create(SearchOrdersRequestSchema)` to create a new message.
+ */
+export declare const SearchOrdersRequestSchema: GenMessage<SearchOrdersRequest>;
+
+/**
+ * @generated from message nakamise.order.v1.SearchOrdersResponse
+ */
+export declare type SearchOrdersResponse = Message<"nakamise.order.v1.SearchOrdersResponse"> & {
+  /**
+   * @generated from field: repeated nakamise.order.v1.Order orders = 1;
+   */
+  orders: Order[];
+
+  /**
+   * 続きがなければ空。
+   *
+   * @generated from field: string next_page_token = 2;
+   */
+  nextPageToken: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.SearchOrdersResponse.
+ * Use `create(SearchOrdersResponseSchema)` to create a new message.
+ */
+export declare const SearchOrdersResponseSchema: GenMessage<SearchOrdersResponse>;
+
+/**
+ * @generated from message nakamise.order.v1.InspectOrderRequest
+ */
+export declare type InspectOrderRequest = Message<"nakamise.order.v1.InspectOrderRequest"> & {
+  /**
+   * @generated from field: string order_id = 1;
+   */
+  orderId: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.InspectOrderRequest.
+ * Use `create(InspectOrderRequestSchema)` to create a new message.
+ */
+export declare const InspectOrderRequestSchema: GenMessage<InspectOrderRequest>;
+
+/**
+ * @generated from message nakamise.order.v1.InspectOrderResponse
+ */
+export declare type InspectOrderResponse = Message<"nakamise.order.v1.InspectOrderResponse"> & {
+  /**
+   * @generated from field: nakamise.order.v1.Order order = 1;
+   */
+  order?: Order | undefined;
+
+  /**
+   * PaymentService.GetPayment で、決済と返金の様子を見るときに使う。決済を始める前は空。
+   *
+   * @generated from field: string payment_id = 2;
+   */
+  paymentId: string;
+};
+
+/**
+ * Describes the message nakamise.order.v1.InspectOrderResponse.
+ * Use `create(InspectOrderResponseSchema)` to create a new message.
+ */
+export declare const InspectOrderResponseSchema: GenMessage<InspectOrderResponse>;
+
+/**
  * カートの明細を、そのままでは注文できない理由。
  *
  * @generated from enum nakamise.order.v1.CartIssue
@@ -2058,6 +2197,28 @@ export declare const OrderService: GenService<{
     methodKind: "unary";
     input: typeof RejectReturnRequestSchema;
     output: typeof RejectReturnResponseSchema;
+  },
+  /**
+   * 以下は、運営の役割 support か admin が使う。店舗別注文の取消は CancelShopOrder を使う（admin だけ）。
+   * 条件に合う注文を新しい順に返す。成立しなかった注文も含める。届け先は入れない。
+   * 電話番号がURLに残らないよう、NO_SIDE_EFFECTS にしない。
+   *
+   * @generated from rpc nakamise.order.v1.OrderService.SearchOrders
+   */
+  searchOrders: {
+    methodKind: "unary";
+    input: typeof SearchOrdersRequestSchema;
+    output: typeof SearchOrdersResponseSchema;
+  },
+  /**
+   * 届け先を含む注文の内容を返す。誰がどの注文を見たかを記録するので、NO_SIDE_EFFECTS にしない。
+   *
+   * @generated from rpc nakamise.order.v1.OrderService.InspectOrder
+   */
+  inspectOrder: {
+    methodKind: "unary";
+    input: typeof InspectOrderRequestSchema;
+    output: typeof InspectOrderResponseSchema;
   },
 }>;
 
