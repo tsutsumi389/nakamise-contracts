@@ -21,6 +21,124 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 期間の最後の日から見た、最後の注文までの日数と、それまでの注文の数で決める。
+type CustomerSegment int32
+
+const (
+	CustomerSegment_CUSTOMER_SEGMENT_UNSPECIFIED CustomerSegment = 0
+	// 90日以内に、はじめて買った。
+	CustomerSegment_CUSTOMER_SEGMENT_NEW CustomerSegment = 1
+	// 2回買い、最後の注文が90日以内。
+	CustomerSegment_CUSTOMER_SEGMENT_REPEAT CustomerSegment = 2
+	// 3回以上買い、最後の注文が90日以内。
+	CustomerSegment_CUSTOMER_SEGMENT_LOYAL CustomerSegment = 3
+	// 最後の注文が91日から180日前。
+	CustomerSegment_CUSTOMER_SEGMENT_COOLING CustomerSegment = 4
+	// 最後の注文が181日以上前。
+	CustomerSegment_CUSTOMER_SEGMENT_LAPSED CustomerSegment = 5
+)
+
+// Enum value maps for CustomerSegment.
+var (
+	CustomerSegment_name = map[int32]string{
+		0: "CUSTOMER_SEGMENT_UNSPECIFIED",
+		1: "CUSTOMER_SEGMENT_NEW",
+		2: "CUSTOMER_SEGMENT_REPEAT",
+		3: "CUSTOMER_SEGMENT_LOYAL",
+		4: "CUSTOMER_SEGMENT_COOLING",
+		5: "CUSTOMER_SEGMENT_LAPSED",
+	}
+	CustomerSegment_value = map[string]int32{
+		"CUSTOMER_SEGMENT_UNSPECIFIED": 0,
+		"CUSTOMER_SEGMENT_NEW":         1,
+		"CUSTOMER_SEGMENT_REPEAT":      2,
+		"CUSTOMER_SEGMENT_LOYAL":       3,
+		"CUSTOMER_SEGMENT_COOLING":     4,
+		"CUSTOMER_SEGMENT_LAPSED":      5,
+	}
+)
+
+func (x CustomerSegment) Enum() *CustomerSegment {
+	p := new(CustomerSegment)
+	*p = x
+	return p
+}
+
+func (x CustomerSegment) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CustomerSegment) Descriptor() protoreflect.EnumDescriptor {
+	return file_nakamise_analytics_v1_analytics_service_proto_enumTypes[0].Descriptor()
+}
+
+func (CustomerSegment) Type() protoreflect.EnumType {
+	return &file_nakamise_analytics_v1_analytics_service_proto_enumTypes[0]
+}
+
+func (x CustomerSegment) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CustomerSegment.Descriptor instead.
+func (CustomerSegment) EnumDescriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{0}
+}
+
+type ProductRankingSort int32
+
+const (
+	// 売上の多い順にする。
+	ProductRankingSort_PRODUCT_RANKING_SORT_UNSPECIFIED ProductRankingSort = 0
+	ProductRankingSort_PRODUCT_RANKING_SORT_SALES       ProductRankingSort = 1
+	ProductRankingSort_PRODUCT_RANKING_SORT_UNITS       ProductRankingSort = 2
+	// すぐ前の、同じ長さの期間より、売上が増えた額の多い順。
+	ProductRankingSort_PRODUCT_RANKING_SORT_GROWTH ProductRankingSort = 3
+)
+
+// Enum value maps for ProductRankingSort.
+var (
+	ProductRankingSort_name = map[int32]string{
+		0: "PRODUCT_RANKING_SORT_UNSPECIFIED",
+		1: "PRODUCT_RANKING_SORT_SALES",
+		2: "PRODUCT_RANKING_SORT_UNITS",
+		3: "PRODUCT_RANKING_SORT_GROWTH",
+	}
+	ProductRankingSort_value = map[string]int32{
+		"PRODUCT_RANKING_SORT_UNSPECIFIED": 0,
+		"PRODUCT_RANKING_SORT_SALES":       1,
+		"PRODUCT_RANKING_SORT_UNITS":       2,
+		"PRODUCT_RANKING_SORT_GROWTH":      3,
+	}
+)
+
+func (x ProductRankingSort) Enum() *ProductRankingSort {
+	p := new(ProductRankingSort)
+	*p = x
+	return p
+}
+
+func (x ProductRankingSort) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ProductRankingSort) Descriptor() protoreflect.EnumDescriptor {
+	return file_nakamise_analytics_v1_analytics_service_proto_enumTypes[1].Descriptor()
+}
+
+func (ProductRankingSort) Type() protoreflect.EnumType {
+	return &file_nakamise_analytics_v1_analytics_service_proto_enumTypes[1]
+}
+
+func (x ProductRankingSort) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ProductRankingSort.Descriptor instead.
+func (ProductRankingSort) EnumDescriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{1}
+}
+
 // 日本時間の期間。どちらの日も含む。例: 2026-12-01。最長で 366 日。
 type Period struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -637,6 +755,864 @@ func (x *GetMallReportResponse) GetShops() []*ShopSales {
 	return nil
 }
 
+type GetShopCustomersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopId        string                 `protobuf:"bytes,1,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	Period        *Period                `protobuf:"bytes,2,opt,name=period,proto3" json:"period,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetShopCustomersRequest) Reset() {
+	*x = GetShopCustomersRequest{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetShopCustomersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetShopCustomersRequest) ProtoMessage() {}
+
+func (x *GetShopCustomersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetShopCustomersRequest.ProtoReflect.Descriptor instead.
+func (*GetShopCustomersRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetShopCustomersRequest) GetShopId() string {
+	if x != nil {
+		return x.ShopId
+	}
+	return ""
+}
+
+func (x *GetShopCustomersRequest) GetPeriod() *Period {
+	if x != nil {
+		return x.Period
+	}
+	return nil
+}
+
+// お客さまの集計。取り消した注文は、買わなかったものとして除く。返品した注文は含み、額からも引かない。
+// 「はじめて」と「何回目」は、この店舗での注文で数える。
+type GetShopCustomersResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 期間中の注文を、はじめての注文と2回目からの注文に分けたもの。
+	Sales *CustomerSales `protobuf:"bytes,1,opt,name=sales,proto3" json:"sales,omitempty"`
+	// すぐ前の、同じ長さの期間。
+	Previous *CustomerSales `protobuf:"bytes,2,opt,name=previous,proto3" json:"previous,omitempty"`
+	// 期間の最後の日までに買ったお客さまを、1人が1つの層に入るように分けたもの。0人の層も含み、CustomerSegment の番号の順。
+	Segments []*SegmentSummary `protobuf:"bytes,3,rep,name=segments,proto3" json:"segments,omitempty"`
+	// はじめて買った月ごとの、2回目を買った人の数。期間の最後の日の月までの12か月のうち、最初のお客さまがいた月から。古い順。
+	Months []*FirstPurchaseMonth `protobuf:"bytes,4,rep,name=months,proto3" json:"months,omitempty"`
+	// 2回目を買った人の、1回目から2回目までの日数の中央値。期間の最後の日までのすべての注文から求める。2回買った人がいなければ入らない。
+	MedianDaysToSecond *int32 `protobuf:"varint,5,opt,name=median_days_to_second,json=medianDaysToSecond,proto3,oneof" json:"median_days_to_second,omitempty"`
+	// 期間の最後の日までの1年間に、はじめての注文で買われた商品。買った人の多い順に10件。
+	FirstProducts []*FirstProduct `protobuf:"bytes,6,rep,name=first_products,json=firstProducts,proto3" json:"first_products,omitempty"`
+	// 期間中の注文の数を、日本時間の曜日と時刻で分けたもの。注文のないところは入らない。
+	Hours         []*HourOrders `protobuf:"bytes,7,rep,name=hours,proto3" json:"hours,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetShopCustomersResponse) Reset() {
+	*x = GetShopCustomersResponse{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetShopCustomersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetShopCustomersResponse) ProtoMessage() {}
+
+func (x *GetShopCustomersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetShopCustomersResponse.ProtoReflect.Descriptor instead.
+func (*GetShopCustomersResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *GetShopCustomersResponse) GetSales() *CustomerSales {
+	if x != nil {
+		return x.Sales
+	}
+	return nil
+}
+
+func (x *GetShopCustomersResponse) GetPrevious() *CustomerSales {
+	if x != nil {
+		return x.Previous
+	}
+	return nil
+}
+
+func (x *GetShopCustomersResponse) GetSegments() []*SegmentSummary {
+	if x != nil {
+		return x.Segments
+	}
+	return nil
+}
+
+func (x *GetShopCustomersResponse) GetMonths() []*FirstPurchaseMonth {
+	if x != nil {
+		return x.Months
+	}
+	return nil
+}
+
+func (x *GetShopCustomersResponse) GetMedianDaysToSecond() int32 {
+	if x != nil && x.MedianDaysToSecond != nil {
+		return *x.MedianDaysToSecond
+	}
+	return 0
+}
+
+func (x *GetShopCustomersResponse) GetFirstProducts() []*FirstProduct {
+	if x != nil {
+		return x.FirstProducts
+	}
+	return nil
+}
+
+func (x *GetShopCustomersResponse) GetHours() []*HourOrders {
+	if x != nil {
+		return x.Hours
+	}
+	return nil
+}
+
+type CustomerSales struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	FirstOrders int64                  `protobuf:"varint,1,opt,name=first_orders,json=firstOrders,proto3" json:"first_orders,omitempty"`
+	// 税込み、送料込みで、店舗の値引きを引いた額。以下の額も同じ。
+	FirstSalesYen  int64 `protobuf:"varint,2,opt,name=first_sales_yen,json=firstSalesYen,proto3" json:"first_sales_yen,omitempty"`
+	RepeatOrders   int64 `protobuf:"varint,3,opt,name=repeat_orders,json=repeatOrders,proto3" json:"repeat_orders,omitempty"`
+	RepeatSalesYen int64 `protobuf:"varint,4,opt,name=repeat_sales_yen,json=repeatSalesYen,proto3" json:"repeat_sales_yen,omitempty"`
+	// 期間中に2回目からの注文をした人の数。はじめて買った人の数は first_orders と同じ。
+	RepeatBuyers  int64 `protobuf:"varint,5,opt,name=repeat_buyers,json=repeatBuyers,proto3" json:"repeat_buyers,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CustomerSales) Reset() {
+	*x = CustomerSales{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CustomerSales) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CustomerSales) ProtoMessage() {}
+
+func (x *CustomerSales) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CustomerSales.ProtoReflect.Descriptor instead.
+func (*CustomerSales) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *CustomerSales) GetFirstOrders() int64 {
+	if x != nil {
+		return x.FirstOrders
+	}
+	return 0
+}
+
+func (x *CustomerSales) GetFirstSalesYen() int64 {
+	if x != nil {
+		return x.FirstSalesYen
+	}
+	return 0
+}
+
+func (x *CustomerSales) GetRepeatOrders() int64 {
+	if x != nil {
+		return x.RepeatOrders
+	}
+	return 0
+}
+
+func (x *CustomerSales) GetRepeatSalesYen() int64 {
+	if x != nil {
+		return x.RepeatSalesYen
+	}
+	return 0
+}
+
+func (x *CustomerSales) GetRepeatBuyers() int64 {
+	if x != nil {
+		return x.RepeatBuyers
+	}
+	return 0
+}
+
+type SegmentSummary struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Segment CustomerSegment        `protobuf:"varint,1,opt,name=segment,proto3,enum=nakamise.analytics.v1.CustomerSegment" json:"segment,omitempty"`
+	Buyers  int64                  `protobuf:"varint,2,opt,name=buyers,proto3" json:"buyers,omitempty"`
+	// この層の人の、これまでの注文の数と売上。
+	Orders        int64 `protobuf:"varint,3,opt,name=orders,proto3" json:"orders,omitempty"`
+	SalesYen      int64 `protobuf:"varint,4,opt,name=sales_yen,json=salesYen,proto3" json:"sales_yen,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SegmentSummary) Reset() {
+	*x = SegmentSummary{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SegmentSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SegmentSummary) ProtoMessage() {}
+
+func (x *SegmentSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SegmentSummary.ProtoReflect.Descriptor instead.
+func (*SegmentSummary) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *SegmentSummary) GetSegment() CustomerSegment {
+	if x != nil {
+		return x.Segment
+	}
+	return CustomerSegment_CUSTOMER_SEGMENT_UNSPECIFIED
+}
+
+func (x *SegmentSummary) GetBuyers() int64 {
+	if x != nil {
+		return x.Buyers
+	}
+	return 0
+}
+
+func (x *SegmentSummary) GetOrders() int64 {
+	if x != nil {
+		return x.Orders
+	}
+	return 0
+}
+
+func (x *SegmentSummary) GetSalesYen() int64 {
+	if x != nil {
+		return x.SalesYen
+	}
+	return 0
+}
+
+type FirstPurchaseMonth struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 日本時間の月。例: 2026-12
+	Month string `protobuf:"bytes,1,opt,name=month,proto3" json:"month,omitempty"`
+	// この月にはじめて買った人の数。
+	Buyers int64 `protobuf:"varint,2,opt,name=buyers,proto3" json:"buyers,omitempty"`
+	// はじめて買った日から30日、90日、180日以内に、2回目を買った人の数。
+	// この月の全員について、その日数がまだ過ぎていなければ入らない。
+	Within_30Days  *int64 `protobuf:"varint,3,opt,name=within_30_days,json=within30Days,proto3,oneof" json:"within_30_days,omitempty"`
+	Within_90Days  *int64 `protobuf:"varint,4,opt,name=within_90_days,json=within90Days,proto3,oneof" json:"within_90_days,omitempty"`
+	Within_180Days *int64 `protobuf:"varint,5,opt,name=within_180_days,json=within180Days,proto3,oneof" json:"within_180_days,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *FirstPurchaseMonth) Reset() {
+	*x = FirstPurchaseMonth{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FirstPurchaseMonth) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FirstPurchaseMonth) ProtoMessage() {}
+
+func (x *FirstPurchaseMonth) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FirstPurchaseMonth.ProtoReflect.Descriptor instead.
+func (*FirstPurchaseMonth) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *FirstPurchaseMonth) GetMonth() string {
+	if x != nil {
+		return x.Month
+	}
+	return ""
+}
+
+func (x *FirstPurchaseMonth) GetBuyers() int64 {
+	if x != nil {
+		return x.Buyers
+	}
+	return 0
+}
+
+func (x *FirstPurchaseMonth) GetWithin_30Days() int64 {
+	if x != nil && x.Within_30Days != nil {
+		return *x.Within_30Days
+	}
+	return 0
+}
+
+func (x *FirstPurchaseMonth) GetWithin_90Days() int64 {
+	if x != nil && x.Within_90Days != nil {
+		return *x.Within_90Days
+	}
+	return 0
+}
+
+func (x *FirstPurchaseMonth) GetWithin_180Days() int64 {
+	if x != nil && x.Within_180Days != nil {
+		return *x.Within_180Days
+	}
+	return 0
+}
+
+type FirstProduct struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	ProductId   string                 `protobuf:"bytes,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	ProductName string                 `protobuf:"bytes,2,opt,name=product_name,json=productName,proto3" json:"product_name,omitempty"`
+	// はじめての注文でこの商品を買った人の数。
+	Buyers int64 `protobuf:"varint,3,opt,name=buyers,proto3" json:"buyers,omitempty"`
+	// そのうち、期間の最後の日までに2回目を買った人の数。2回目に買った商品は問わない。
+	ReturnedBuyers int64 `protobuf:"varint,4,opt,name=returned_buyers,json=returnedBuyers,proto3" json:"returned_buyers,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *FirstProduct) Reset() {
+	*x = FirstProduct{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FirstProduct) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FirstProduct) ProtoMessage() {}
+
+func (x *FirstProduct) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FirstProduct.ProtoReflect.Descriptor instead.
+func (*FirstProduct) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *FirstProduct) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+func (x *FirstProduct) GetProductName() string {
+	if x != nil {
+		return x.ProductName
+	}
+	return ""
+}
+
+func (x *FirstProduct) GetBuyers() int64 {
+	if x != nil {
+		return x.Buyers
+	}
+	return 0
+}
+
+func (x *FirstProduct) GetReturnedBuyers() int64 {
+	if x != nil {
+		return x.ReturnedBuyers
+	}
+	return 0
+}
+
+type HourOrders struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 1 が月曜日、7 が日曜日。
+	Weekday int32 `protobuf:"varint,1,opt,name=weekday,proto3" json:"weekday,omitempty"`
+	// 0 から 23。
+	Hour          int32 `protobuf:"varint,2,opt,name=hour,proto3" json:"hour,omitempty"`
+	Orders        int64 `protobuf:"varint,3,opt,name=orders,proto3" json:"orders,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HourOrders) Reset() {
+	*x = HourOrders{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HourOrders) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HourOrders) ProtoMessage() {}
+
+func (x *HourOrders) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HourOrders.ProtoReflect.Descriptor instead.
+func (*HourOrders) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *HourOrders) GetWeekday() int32 {
+	if x != nil {
+		return x.Weekday
+	}
+	return 0
+}
+
+func (x *HourOrders) GetHour() int32 {
+	if x != nil {
+		return x.Hour
+	}
+	return 0
+}
+
+func (x *HourOrders) GetOrders() int64 {
+	if x != nil {
+		return x.Orders
+	}
+	return 0
+}
+
+type ListProductRankingRequest struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Period *Period                `protobuf:"bytes,1,opt,name=period,proto3" json:"period,omitempty"`
+	// 空ならすべてのカテゴリ。下の階層のカテゴリは含まないので、含めるときはそのIDも入れる。
+	CategoryIds []string           `protobuf:"bytes,2,rep,name=category_ids,json=categoryIds,proto3" json:"category_ids,omitempty"`
+	Sort        ProductRankingSort `protobuf:"varint,3,opt,name=sort,proto3,enum=nakamise.analytics.v1.ProductRankingSort" json:"sort,omitempty"`
+	// 返す件数。0 のときは 50、上限は 100。
+	PageSize      int32  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string `protobuf:"bytes,5,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProductRankingRequest) Reset() {
+	*x = ListProductRankingRequest{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProductRankingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProductRankingRequest) ProtoMessage() {}
+
+func (x *ListProductRankingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProductRankingRequest.ProtoReflect.Descriptor instead.
+func (*ListProductRankingRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListProductRankingRequest) GetPeriod() *Period {
+	if x != nil {
+		return x.Period
+	}
+	return nil
+}
+
+func (x *ListProductRankingRequest) GetCategoryIds() []string {
+	if x != nil {
+		return x.CategoryIds
+	}
+	return nil
+}
+
+func (x *ListProductRankingRequest) GetSort() ProductRankingSort {
+	if x != nil {
+		return x.Sort
+	}
+	return ProductRankingSort_PRODUCT_RANKING_SORT_UNSPECIFIED
+}
+
+func (x *ListProductRankingRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListProductRankingRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+type ListProductRankingResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 期間中に売れた商品。売上は、送料を除き、店舗の値引きを引いた額。後から取り消した分と返品も含む。
+	Products []*RankedProduct `protobuf:"bytes,1,rep,name=products,proto3" json:"products,omitempty"`
+	// 続きがなければ空。
+	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	// カテゴリごとの売上。category_ids で絞らず、売上の多い順。最初のページにだけ入る。
+	Categories    []*CategorySales `protobuf:"bytes,3,rep,name=categories,proto3" json:"categories,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProductRankingResponse) Reset() {
+	*x = ListProductRankingResponse{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProductRankingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProductRankingResponse) ProtoMessage() {}
+
+func (x *ListProductRankingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProductRankingResponse.ProtoReflect.Descriptor instead.
+func (*ListProductRankingResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *ListProductRankingResponse) GetProducts() []*RankedProduct {
+	if x != nil {
+		return x.Products
+	}
+	return nil
+}
+
+func (x *ListProductRankingResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+func (x *ListProductRankingResponse) GetCategories() []*CategorySales {
+	if x != nil {
+		return x.Categories
+	}
+	return nil
+}
+
+type RankedProduct struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 1 から始まる順位。
+	Rank        int64  `protobuf:"varint,1,opt,name=rank,proto3" json:"rank,omitempty"`
+	ProductId   string `protobuf:"bytes,2,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	ProductName string `protobuf:"bytes,3,opt,name=product_name,json=productName,proto3" json:"product_name,omitempty"`
+	ShopId      string `protobuf:"bytes,4,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	ShopName    string `protobuf:"bytes,5,opt,name=shop_name,json=shopName,proto3" json:"shop_name,omitempty"`
+	// いまのカテゴリ。まだ分からなければ空。
+	CategoryId string `protobuf:"bytes,6,opt,name=category_id,json=categoryId,proto3" json:"category_id,omitempty"`
+	Units      int64  `protobuf:"varint,7,opt,name=units,proto3" json:"units,omitempty"`
+	SalesYen   int64  `protobuf:"varint,8,opt,name=sales_yen,json=salesYen,proto3" json:"sales_yen,omitempty"`
+	Buyers     int64  `protobuf:"varint,9,opt,name=buyers,proto3" json:"buyers,omitempty"`
+	// すぐ前の、同じ長さの期間。
+	PreviousUnits    int64 `protobuf:"varint,10,opt,name=previous_units,json=previousUnits,proto3" json:"previous_units,omitempty"`
+	PreviousSalesYen int64 `protobuf:"varint,11,opt,name=previous_sales_yen,json=previousSalesYen,proto3" json:"previous_sales_yen,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RankedProduct) Reset() {
+	*x = RankedProduct{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RankedProduct) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RankedProduct) ProtoMessage() {}
+
+func (x *RankedProduct) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RankedProduct.ProtoReflect.Descriptor instead.
+func (*RankedProduct) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *RankedProduct) GetRank() int64 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+func (x *RankedProduct) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+func (x *RankedProduct) GetProductName() string {
+	if x != nil {
+		return x.ProductName
+	}
+	return ""
+}
+
+func (x *RankedProduct) GetShopId() string {
+	if x != nil {
+		return x.ShopId
+	}
+	return ""
+}
+
+func (x *RankedProduct) GetShopName() string {
+	if x != nil {
+		return x.ShopName
+	}
+	return ""
+}
+
+func (x *RankedProduct) GetCategoryId() string {
+	if x != nil {
+		return x.CategoryId
+	}
+	return ""
+}
+
+func (x *RankedProduct) GetUnits() int64 {
+	if x != nil {
+		return x.Units
+	}
+	return 0
+}
+
+func (x *RankedProduct) GetSalesYen() int64 {
+	if x != nil {
+		return x.SalesYen
+	}
+	return 0
+}
+
+func (x *RankedProduct) GetBuyers() int64 {
+	if x != nil {
+		return x.Buyers
+	}
+	return 0
+}
+
+func (x *RankedProduct) GetPreviousUnits() int64 {
+	if x != nil {
+		return x.PreviousUnits
+	}
+	return 0
+}
+
+func (x *RankedProduct) GetPreviousSalesYen() int64 {
+	if x != nil {
+		return x.PreviousSalesYen
+	}
+	return 0
+}
+
+type CategorySales struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// まだ分からない商品の分は空。
+	CategoryId string `protobuf:"bytes,1,opt,name=category_id,json=categoryId,proto3" json:"category_id,omitempty"`
+	// 期間中に売れた商品の種類の数。
+	Products         int64 `protobuf:"varint,2,opt,name=products,proto3" json:"products,omitempty"`
+	Units            int64 `protobuf:"varint,3,opt,name=units,proto3" json:"units,omitempty"`
+	SalesYen         int64 `protobuf:"varint,4,opt,name=sales_yen,json=salesYen,proto3" json:"sales_yen,omitempty"`
+	PreviousSalesYen int64 `protobuf:"varint,5,opt,name=previous_sales_yen,json=previousSalesYen,proto3" json:"previous_sales_yen,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CategorySales) Reset() {
+	*x = CategorySales{}
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CategorySales) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CategorySales) ProtoMessage() {}
+
+func (x *CategorySales) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_analytics_service_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CategorySales.ProtoReflect.Descriptor instead.
+func (*CategorySales) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *CategorySales) GetCategoryId() string {
+	if x != nil {
+		return x.CategoryId
+	}
+	return ""
+}
+
+func (x *CategorySales) GetProducts() int64 {
+	if x != nil {
+		return x.Products
+	}
+	return 0
+}
+
+func (x *CategorySales) GetUnits() int64 {
+	if x != nil {
+		return x.Units
+	}
+	return 0
+}
+
+func (x *CategorySales) GetSalesYen() int64 {
+	if x != nil {
+		return x.SalesYen
+	}
+	return 0
+}
+
+func (x *CategorySales) GetPreviousSalesYen() int64 {
+	if x != nil {
+		return x.PreviousSalesYen
+	}
+	return 0
+}
+
 var File_nakamise_analytics_v1_analytics_service_proto protoreflect.FileDescriptor
 
 const file_nakamise_analytics_v1_analytics_service_proto_rawDesc = "" +
@@ -689,10 +1665,102 @@ const file_nakamise_analytics_v1_analytics_service_proto_rawDesc = "" +
 	"\bprevious\x18\x02 \x01(\v2\x1d.nakamise.analytics.v1.TotalsR\bprevious\x12.\n" +
 	"\x04days\x18\x03 \x03(\v2\x1a.nakamise.analytics.v1.DayR\x04days\x12?\n" +
 	"\bproducts\x18\x04 \x03(\v2#.nakamise.analytics.v1.ProductSalesR\bproducts\x126\n" +
-	"\x05shops\x18\x05 \x03(\v2 .nakamise.analytics.v1.ShopSalesR\x05shops2\xf4\x01\n" +
+	"\x05shops\x18\x05 \x03(\v2 .nakamise.analytics.v1.ShopSalesR\x05shops\"i\n" +
+	"\x17GetShopCustomersRequest\x12\x17\n" +
+	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x125\n" +
+	"\x06period\x18\x02 \x01(\v2\x1d.nakamise.analytics.v1.PeriodR\x06period\"\xf5\x03\n" +
+	"\x18GetShopCustomersResponse\x12:\n" +
+	"\x05sales\x18\x01 \x01(\v2$.nakamise.analytics.v1.CustomerSalesR\x05sales\x12@\n" +
+	"\bprevious\x18\x02 \x01(\v2$.nakamise.analytics.v1.CustomerSalesR\bprevious\x12A\n" +
+	"\bsegments\x18\x03 \x03(\v2%.nakamise.analytics.v1.SegmentSummaryR\bsegments\x12A\n" +
+	"\x06months\x18\x04 \x03(\v2).nakamise.analytics.v1.FirstPurchaseMonthR\x06months\x126\n" +
+	"\x15median_days_to_second\x18\x05 \x01(\x05H\x00R\x12medianDaysToSecond\x88\x01\x01\x12J\n" +
+	"\x0efirst_products\x18\x06 \x03(\v2#.nakamise.analytics.v1.FirstProductR\rfirstProducts\x127\n" +
+	"\x05hours\x18\a \x03(\v2!.nakamise.analytics.v1.HourOrdersR\x05hoursB\x18\n" +
+	"\x16_median_days_to_second\"\xce\x01\n" +
+	"\rCustomerSales\x12!\n" +
+	"\ffirst_orders\x18\x01 \x01(\x03R\vfirstOrders\x12&\n" +
+	"\x0ffirst_sales_yen\x18\x02 \x01(\x03R\rfirstSalesYen\x12#\n" +
+	"\rrepeat_orders\x18\x03 \x01(\x03R\frepeatOrders\x12(\n" +
+	"\x10repeat_sales_yen\x18\x04 \x01(\x03R\x0erepeatSalesYen\x12#\n" +
+	"\rrepeat_buyers\x18\x05 \x01(\x03R\frepeatBuyers\"\x9f\x01\n" +
+	"\x0eSegmentSummary\x12@\n" +
+	"\asegment\x18\x01 \x01(\x0e2&.nakamise.analytics.v1.CustomerSegmentR\asegment\x12\x16\n" +
+	"\x06buyers\x18\x02 \x01(\x03R\x06buyers\x12\x16\n" +
+	"\x06orders\x18\x03 \x01(\x03R\x06orders\x12\x1b\n" +
+	"\tsales_yen\x18\x04 \x01(\x03R\bsalesYen\"\xff\x01\n" +
+	"\x12FirstPurchaseMonth\x12\x14\n" +
+	"\x05month\x18\x01 \x01(\tR\x05month\x12\x16\n" +
+	"\x06buyers\x18\x02 \x01(\x03R\x06buyers\x12)\n" +
+	"\x0ewithin_30_days\x18\x03 \x01(\x03H\x00R\fwithin30Days\x88\x01\x01\x12)\n" +
+	"\x0ewithin_90_days\x18\x04 \x01(\x03H\x01R\fwithin90Days\x88\x01\x01\x12+\n" +
+	"\x0fwithin_180_days\x18\x05 \x01(\x03H\x02R\rwithin180Days\x88\x01\x01B\x11\n" +
+	"\x0f_within_30_daysB\x11\n" +
+	"\x0f_within_90_daysB\x12\n" +
+	"\x10_within_180_days\"\x91\x01\n" +
+	"\fFirstProduct\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x01 \x01(\tR\tproductId\x12!\n" +
+	"\fproduct_name\x18\x02 \x01(\tR\vproductName\x12\x16\n" +
+	"\x06buyers\x18\x03 \x01(\x03R\x06buyers\x12'\n" +
+	"\x0freturned_buyers\x18\x04 \x01(\x03R\x0ereturnedBuyers\"R\n" +
+	"\n" +
+	"HourOrders\x12\x18\n" +
+	"\aweekday\x18\x01 \x01(\x05R\aweekday\x12\x12\n" +
+	"\x04hour\x18\x02 \x01(\x05R\x04hour\x12\x16\n" +
+	"\x06orders\x18\x03 \x01(\x03R\x06orders\"\xf0\x01\n" +
+	"\x19ListProductRankingRequest\x125\n" +
+	"\x06period\x18\x01 \x01(\v2\x1d.nakamise.analytics.v1.PeriodR\x06period\x12!\n" +
+	"\fcategory_ids\x18\x02 \x03(\tR\vcategoryIds\x12=\n" +
+	"\x04sort\x18\x03 \x01(\x0e2).nakamise.analytics.v1.ProductRankingSortR\x04sort\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x05 \x01(\tR\tpageToken\"\xcc\x01\n" +
+	"\x1aListProductRankingResponse\x12@\n" +
+	"\bproducts\x18\x01 \x03(\v2$.nakamise.analytics.v1.RankedProductR\bproducts\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12D\n" +
+	"\n" +
+	"categories\x18\x03 \x03(\v2$.nakamise.analytics.v1.CategorySalesR\n" +
+	"categories\"\xdc\x02\n" +
+	"\rRankedProduct\x12\x12\n" +
+	"\x04rank\x18\x01 \x01(\x03R\x04rank\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x02 \x01(\tR\tproductId\x12!\n" +
+	"\fproduct_name\x18\x03 \x01(\tR\vproductName\x12\x17\n" +
+	"\ashop_id\x18\x04 \x01(\tR\x06shopId\x12\x1b\n" +
+	"\tshop_name\x18\x05 \x01(\tR\bshopName\x12\x1f\n" +
+	"\vcategory_id\x18\x06 \x01(\tR\n" +
+	"categoryId\x12\x14\n" +
+	"\x05units\x18\a \x01(\x03R\x05units\x12\x1b\n" +
+	"\tsales_yen\x18\b \x01(\x03R\bsalesYen\x12\x16\n" +
+	"\x06buyers\x18\t \x01(\x03R\x06buyers\x12%\n" +
+	"\x0eprevious_units\x18\n" +
+	" \x01(\x03R\rpreviousUnits\x12,\n" +
+	"\x12previous_sales_yen\x18\v \x01(\x03R\x10previousSalesYen\"\xad\x01\n" +
+	"\rCategorySales\x12\x1f\n" +
+	"\vcategory_id\x18\x01 \x01(\tR\n" +
+	"categoryId\x12\x1a\n" +
+	"\bproducts\x18\x02 \x01(\x03R\bproducts\x12\x14\n" +
+	"\x05units\x18\x03 \x01(\x03R\x05units\x12\x1b\n" +
+	"\tsales_yen\x18\x04 \x01(\x03R\bsalesYen\x12,\n" +
+	"\x12previous_sales_yen\x18\x05 \x01(\x03R\x10previousSalesYen*\xc1\x01\n" +
+	"\x0fCustomerSegment\x12 \n" +
+	"\x1cCUSTOMER_SEGMENT_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14CUSTOMER_SEGMENT_NEW\x10\x01\x12\x1b\n" +
+	"\x17CUSTOMER_SEGMENT_REPEAT\x10\x02\x12\x1a\n" +
+	"\x16CUSTOMER_SEGMENT_LOYAL\x10\x03\x12\x1c\n" +
+	"\x18CUSTOMER_SEGMENT_COOLING\x10\x04\x12\x1b\n" +
+	"\x17CUSTOMER_SEGMENT_LAPSED\x10\x05*\x9b\x01\n" +
+	"\x12ProductRankingSort\x12$\n" +
+	" PRODUCT_RANKING_SORT_UNSPECIFIED\x10\x00\x12\x1e\n" +
+	"\x1aPRODUCT_RANKING_SORT_SALES\x10\x01\x12\x1e\n" +
+	"\x1aPRODUCT_RANKING_SORT_UNITS\x10\x02\x12\x1f\n" +
+	"\x1bPRODUCT_RANKING_SORT_GROWTH\x10\x032\xee\x03\n" +
 	"\x10AnalyticsService\x12o\n" +
-	"\rGetShopReport\x12+.nakamise.analytics.v1.GetShopReportRequest\x1a,.nakamise.analytics.v1.GetShopReportResponse\"\x03\x90\x02\x01\x12o\n" +
-	"\rGetMallReport\x12+.nakamise.analytics.v1.GetMallReportRequest\x1a,.nakamise.analytics.v1.GetMallReportResponse\"\x03\x90\x02\x01B\xfc\x01\n" +
+	"\rGetShopReport\x12+.nakamise.analytics.v1.GetShopReportRequest\x1a,.nakamise.analytics.v1.GetShopReportResponse\"\x03\x90\x02\x01\x12x\n" +
+	"\x10GetShopCustomers\x12..nakamise.analytics.v1.GetShopCustomersRequest\x1a/.nakamise.analytics.v1.GetShopCustomersResponse\"\x03\x90\x02\x01\x12o\n" +
+	"\rGetMallReport\x12+.nakamise.analytics.v1.GetMallReportRequest\x1a,.nakamise.analytics.v1.GetMallReportResponse\"\x03\x90\x02\x01\x12~\n" +
+	"\x12ListProductRanking\x120.nakamise.analytics.v1.ListProductRankingRequest\x1a1.nakamise.analytics.v1.ListProductRankingResponse\"\x03\x90\x02\x01B\xfc\x01\n" +
 	"\x19com.nakamise.analytics.v1B\x15AnalyticsServiceProtoP\x01ZRgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/analytics/v1;analyticsv1\xa2\x02\x03NAX\xaa\x02\x15Nakamise.Analytics.V1\xca\x02\x15Nakamise\\Analytics\\V1\xe2\x02!Nakamise\\Analytics\\V1\\GPBMetadata\xea\x02\x17Nakamise::Analytics::V1b\x06proto3"
 
 var (
@@ -707,39 +1775,69 @@ func file_nakamise_analytics_v1_analytics_service_proto_rawDescGZIP() []byte {
 	return file_nakamise_analytics_v1_analytics_service_proto_rawDescData
 }
 
-var file_nakamise_analytics_v1_analytics_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_nakamise_analytics_v1_analytics_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_nakamise_analytics_v1_analytics_service_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_nakamise_analytics_v1_analytics_service_proto_goTypes = []any{
-	(*Period)(nil),                // 0: nakamise.analytics.v1.Period
-	(*Totals)(nil),                // 1: nakamise.analytics.v1.Totals
-	(*Day)(nil),                   // 2: nakamise.analytics.v1.Day
-	(*ProductSales)(nil),          // 3: nakamise.analytics.v1.ProductSales
-	(*ShopSales)(nil),             // 4: nakamise.analytics.v1.ShopSales
-	(*GetShopReportRequest)(nil),  // 5: nakamise.analytics.v1.GetShopReportRequest
-	(*GetShopReportResponse)(nil), // 6: nakamise.analytics.v1.GetShopReportResponse
-	(*GetMallReportRequest)(nil),  // 7: nakamise.analytics.v1.GetMallReportRequest
-	(*GetMallReportResponse)(nil), // 8: nakamise.analytics.v1.GetMallReportResponse
+	(CustomerSegment)(0),               // 0: nakamise.analytics.v1.CustomerSegment
+	(ProductRankingSort)(0),            // 1: nakamise.analytics.v1.ProductRankingSort
+	(*Period)(nil),                     // 2: nakamise.analytics.v1.Period
+	(*Totals)(nil),                     // 3: nakamise.analytics.v1.Totals
+	(*Day)(nil),                        // 4: nakamise.analytics.v1.Day
+	(*ProductSales)(nil),               // 5: nakamise.analytics.v1.ProductSales
+	(*ShopSales)(nil),                  // 6: nakamise.analytics.v1.ShopSales
+	(*GetShopReportRequest)(nil),       // 7: nakamise.analytics.v1.GetShopReportRequest
+	(*GetShopReportResponse)(nil),      // 8: nakamise.analytics.v1.GetShopReportResponse
+	(*GetMallReportRequest)(nil),       // 9: nakamise.analytics.v1.GetMallReportRequest
+	(*GetMallReportResponse)(nil),      // 10: nakamise.analytics.v1.GetMallReportResponse
+	(*GetShopCustomersRequest)(nil),    // 11: nakamise.analytics.v1.GetShopCustomersRequest
+	(*GetShopCustomersResponse)(nil),   // 12: nakamise.analytics.v1.GetShopCustomersResponse
+	(*CustomerSales)(nil),              // 13: nakamise.analytics.v1.CustomerSales
+	(*SegmentSummary)(nil),             // 14: nakamise.analytics.v1.SegmentSummary
+	(*FirstPurchaseMonth)(nil),         // 15: nakamise.analytics.v1.FirstPurchaseMonth
+	(*FirstProduct)(nil),               // 16: nakamise.analytics.v1.FirstProduct
+	(*HourOrders)(nil),                 // 17: nakamise.analytics.v1.HourOrders
+	(*ListProductRankingRequest)(nil),  // 18: nakamise.analytics.v1.ListProductRankingRequest
+	(*ListProductRankingResponse)(nil), // 19: nakamise.analytics.v1.ListProductRankingResponse
+	(*RankedProduct)(nil),              // 20: nakamise.analytics.v1.RankedProduct
+	(*CategorySales)(nil),              // 21: nakamise.analytics.v1.CategorySales
 }
 var file_nakamise_analytics_v1_analytics_service_proto_depIdxs = []int32{
-	0,  // 0: nakamise.analytics.v1.GetShopReportRequest.period:type_name -> nakamise.analytics.v1.Period
-	1,  // 1: nakamise.analytics.v1.GetShopReportResponse.totals:type_name -> nakamise.analytics.v1.Totals
-	1,  // 2: nakamise.analytics.v1.GetShopReportResponse.previous:type_name -> nakamise.analytics.v1.Totals
-	2,  // 3: nakamise.analytics.v1.GetShopReportResponse.days:type_name -> nakamise.analytics.v1.Day
-	3,  // 4: nakamise.analytics.v1.GetShopReportResponse.products:type_name -> nakamise.analytics.v1.ProductSales
-	0,  // 5: nakamise.analytics.v1.GetMallReportRequest.period:type_name -> nakamise.analytics.v1.Period
-	1,  // 6: nakamise.analytics.v1.GetMallReportResponse.totals:type_name -> nakamise.analytics.v1.Totals
-	1,  // 7: nakamise.analytics.v1.GetMallReportResponse.previous:type_name -> nakamise.analytics.v1.Totals
-	2,  // 8: nakamise.analytics.v1.GetMallReportResponse.days:type_name -> nakamise.analytics.v1.Day
-	3,  // 9: nakamise.analytics.v1.GetMallReportResponse.products:type_name -> nakamise.analytics.v1.ProductSales
-	4,  // 10: nakamise.analytics.v1.GetMallReportResponse.shops:type_name -> nakamise.analytics.v1.ShopSales
-	5,  // 11: nakamise.analytics.v1.AnalyticsService.GetShopReport:input_type -> nakamise.analytics.v1.GetShopReportRequest
-	7,  // 12: nakamise.analytics.v1.AnalyticsService.GetMallReport:input_type -> nakamise.analytics.v1.GetMallReportRequest
-	6,  // 13: nakamise.analytics.v1.AnalyticsService.GetShopReport:output_type -> nakamise.analytics.v1.GetShopReportResponse
-	8,  // 14: nakamise.analytics.v1.AnalyticsService.GetMallReport:output_type -> nakamise.analytics.v1.GetMallReportResponse
-	13, // [13:15] is the sub-list for method output_type
-	11, // [11:13] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	2,  // 0: nakamise.analytics.v1.GetShopReportRequest.period:type_name -> nakamise.analytics.v1.Period
+	3,  // 1: nakamise.analytics.v1.GetShopReportResponse.totals:type_name -> nakamise.analytics.v1.Totals
+	3,  // 2: nakamise.analytics.v1.GetShopReportResponse.previous:type_name -> nakamise.analytics.v1.Totals
+	4,  // 3: nakamise.analytics.v1.GetShopReportResponse.days:type_name -> nakamise.analytics.v1.Day
+	5,  // 4: nakamise.analytics.v1.GetShopReportResponse.products:type_name -> nakamise.analytics.v1.ProductSales
+	2,  // 5: nakamise.analytics.v1.GetMallReportRequest.period:type_name -> nakamise.analytics.v1.Period
+	3,  // 6: nakamise.analytics.v1.GetMallReportResponse.totals:type_name -> nakamise.analytics.v1.Totals
+	3,  // 7: nakamise.analytics.v1.GetMallReportResponse.previous:type_name -> nakamise.analytics.v1.Totals
+	4,  // 8: nakamise.analytics.v1.GetMallReportResponse.days:type_name -> nakamise.analytics.v1.Day
+	5,  // 9: nakamise.analytics.v1.GetMallReportResponse.products:type_name -> nakamise.analytics.v1.ProductSales
+	6,  // 10: nakamise.analytics.v1.GetMallReportResponse.shops:type_name -> nakamise.analytics.v1.ShopSales
+	2,  // 11: nakamise.analytics.v1.GetShopCustomersRequest.period:type_name -> nakamise.analytics.v1.Period
+	13, // 12: nakamise.analytics.v1.GetShopCustomersResponse.sales:type_name -> nakamise.analytics.v1.CustomerSales
+	13, // 13: nakamise.analytics.v1.GetShopCustomersResponse.previous:type_name -> nakamise.analytics.v1.CustomerSales
+	14, // 14: nakamise.analytics.v1.GetShopCustomersResponse.segments:type_name -> nakamise.analytics.v1.SegmentSummary
+	15, // 15: nakamise.analytics.v1.GetShopCustomersResponse.months:type_name -> nakamise.analytics.v1.FirstPurchaseMonth
+	16, // 16: nakamise.analytics.v1.GetShopCustomersResponse.first_products:type_name -> nakamise.analytics.v1.FirstProduct
+	17, // 17: nakamise.analytics.v1.GetShopCustomersResponse.hours:type_name -> nakamise.analytics.v1.HourOrders
+	0,  // 18: nakamise.analytics.v1.SegmentSummary.segment:type_name -> nakamise.analytics.v1.CustomerSegment
+	2,  // 19: nakamise.analytics.v1.ListProductRankingRequest.period:type_name -> nakamise.analytics.v1.Period
+	1,  // 20: nakamise.analytics.v1.ListProductRankingRequest.sort:type_name -> nakamise.analytics.v1.ProductRankingSort
+	20, // 21: nakamise.analytics.v1.ListProductRankingResponse.products:type_name -> nakamise.analytics.v1.RankedProduct
+	21, // 22: nakamise.analytics.v1.ListProductRankingResponse.categories:type_name -> nakamise.analytics.v1.CategorySales
+	7,  // 23: nakamise.analytics.v1.AnalyticsService.GetShopReport:input_type -> nakamise.analytics.v1.GetShopReportRequest
+	11, // 24: nakamise.analytics.v1.AnalyticsService.GetShopCustomers:input_type -> nakamise.analytics.v1.GetShopCustomersRequest
+	9,  // 25: nakamise.analytics.v1.AnalyticsService.GetMallReport:input_type -> nakamise.analytics.v1.GetMallReportRequest
+	18, // 26: nakamise.analytics.v1.AnalyticsService.ListProductRanking:input_type -> nakamise.analytics.v1.ListProductRankingRequest
+	8,  // 27: nakamise.analytics.v1.AnalyticsService.GetShopReport:output_type -> nakamise.analytics.v1.GetShopReportResponse
+	12, // 28: nakamise.analytics.v1.AnalyticsService.GetShopCustomers:output_type -> nakamise.analytics.v1.GetShopCustomersResponse
+	10, // 29: nakamise.analytics.v1.AnalyticsService.GetMallReport:output_type -> nakamise.analytics.v1.GetMallReportResponse
+	19, // 30: nakamise.analytics.v1.AnalyticsService.ListProductRanking:output_type -> nakamise.analytics.v1.ListProductRankingResponse
+	27, // [27:31] is the sub-list for method output_type
+	23, // [23:27] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_analytics_v1_analytics_service_proto_init() }
@@ -747,18 +1845,21 @@ func file_nakamise_analytics_v1_analytics_service_proto_init() {
 	if File_nakamise_analytics_v1_analytics_service_proto != nil {
 		return
 	}
+	file_nakamise_analytics_v1_analytics_service_proto_msgTypes[10].OneofWrappers = []any{}
+	file_nakamise_analytics_v1_analytics_service_proto_msgTypes[13].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_analytics_v1_analytics_service_proto_rawDesc), len(file_nakamise_analytics_v1_analytics_service_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   9,
+			NumEnums:      2,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_nakamise_analytics_v1_analytics_service_proto_goTypes,
 		DependencyIndexes: file_nakamise_analytics_v1_analytics_service_proto_depIdxs,
+		EnumInfos:         file_nakamise_analytics_v1_analytics_service_proto_enumTypes,
 		MessageInfos:      file_nakamise_analytics_v1_analytics_service_proto_msgTypes,
 	}.Build()
 	File_nakamise_analytics_v1_analytics_service_proto = out.File
