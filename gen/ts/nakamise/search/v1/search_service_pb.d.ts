@@ -249,6 +249,82 @@ export declare type ListRelatedProductsResponse = Message<"nakamise.search.v1.Li
 export declare const ListRelatedProductsResponseSchema: GenMessage<ListRelatedProductsResponse>;
 
 /**
+ * @generated from message nakamise.search.v1.ListRecommendedProductsRequest
+ */
+export declare type ListRecommendedProductsRequest = Message<"nakamise.search.v1.ListRecommendedProductsRequest"> & {
+  /**
+   * もとにする商品。先にあるものほど重くみる。20件まで。
+   * 空なら、直近90日に売れた商品を、売れた数の順で返す。
+   *
+   * @generated from field: repeated string product_ids = 1;
+   */
+  productIds: string[];
+
+  /**
+   * 返す件数。0 のときは 8、上限は 20。
+   *
+   * @generated from field: int32 limit = 2;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message nakamise.search.v1.ListRecommendedProductsRequest.
+ * Use `create(ListRecommendedProductsRequestSchema)` to create a new message.
+ */
+export declare const ListRecommendedProductsRequestSchema: GenMessage<ListRecommendedProductsRequest>;
+
+/**
+ * @generated from message nakamise.search.v1.ListRecommendedProductsResponse
+ */
+export declare type ListRecommendedProductsResponse = Message<"nakamise.search.v1.ListRecommendedProductsResponse"> & {
+  /**
+   * @generated from field: repeated nakamise.search.v1.ProductHit products = 1;
+   */
+  products: ProductHit[];
+};
+
+/**
+ * Describes the message nakamise.search.v1.ListRecommendedProductsResponse.
+ * Use `create(ListRecommendedProductsResponseSchema)` to create a new message.
+ */
+export declare const ListRecommendedProductsResponseSchema: GenMessage<ListRecommendedProductsResponse>;
+
+/**
+ * @generated from message nakamise.search.v1.BatchGetProductsRequest
+ */
+export declare type BatchGetProductsRequest = Message<"nakamise.search.v1.BatchGetProductsRequest"> & {
+  /**
+   * 100件まで。同じIDは1回だけ返す。
+   *
+   * @generated from field: repeated string product_ids = 1;
+   */
+  productIds: string[];
+};
+
+/**
+ * Describes the message nakamise.search.v1.BatchGetProductsRequest.
+ * Use `create(BatchGetProductsRequestSchema)` to create a new message.
+ */
+export declare const BatchGetProductsRequestSchema: GenMessage<BatchGetProductsRequest>;
+
+/**
+ * @generated from message nakamise.search.v1.BatchGetProductsResponse
+ */
+export declare type BatchGetProductsResponse = Message<"nakamise.search.v1.BatchGetProductsResponse"> & {
+  /**
+   * @generated from field: repeated nakamise.search.v1.ProductHit products = 1;
+   */
+  products: ProductHit[];
+};
+
+/**
+ * Describes the message nakamise.search.v1.BatchGetProductsResponse.
+ * Use `create(BatchGetProductsResponseSchema)` to create a new message.
+ */
+export declare const BatchGetProductsResponseSchema: GenMessage<BatchGetProductsResponse>;
+
+/**
  * @generated from enum nakamise.search.v1.SortOrder
  */
 export enum SortOrder {
@@ -317,6 +393,27 @@ export declare const SearchService: GenService<{
     methodKind: "unary";
     input: typeof ListRelatedProductsRequestSchema;
     output: typeof ListRelatedProductsResponseSchema;
+  },
+  /**
+   * 見た商品やカートの商品など、いくつかの商品をもとに、近い商品を返す。
+   * 一緒に買われている商品と、同じカテゴリの商品から、在庫のあるものだけを選ぶ。もとの商品は返さない。
+   *
+   * @generated from rpc nakamise.search.v1.SearchService.ListRecommendedProducts
+   */
+  listRecommendedProducts: {
+    methodKind: "unary";
+    input: typeof ListRecommendedProductsRequestSchema;
+    output: typeof ListRecommendedProductsResponseSchema;
+  },
+  /**
+   * IDで選んだ商品を、渡した順で返す。公開していない商品と、営業していない店舗の商品は除く。
+   *
+   * @generated from rpc nakamise.search.v1.SearchService.BatchGetProducts
+   */
+  batchGetProducts: {
+    methodKind: "unary";
+    input: typeof BatchGetProductsRequestSchema;
+    output: typeof BatchGetProductsResponseSchema;
   },
 }>;
 
