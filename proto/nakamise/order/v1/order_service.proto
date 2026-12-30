@@ -88,6 +88,8 @@ message CartShop {
   int64 discount_yen = 7;
   // いま注文すると、遅くともこの日に発送する。日本時間の YYYY-MM-DD。店舗が日数を約束していなければ空。
   string ship_by = 8;
+  // 届け先によって送料が変わるのに、届け先が決まっていないとき true。shipping_fee_yen は、基本の送料で計算している。
+  bool shipping_fee_varies = 9;
 }
 
 message Cart {
@@ -331,6 +333,8 @@ message GetCartRequest {
   string coupon_code = 1;
   // 使いたいポイント。
   int64 points = 2;
+  // 届け先の都道府県。「東京都」の形。空なら、基本の送料で計算する。
+  string prefecture = 3;
 }
 
 message GetCartResponse {

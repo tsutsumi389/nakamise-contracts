@@ -71,9 +71,19 @@ message ShopProfile {
 
 // 送料の決まり。金額は税込みの円。
 message ShippingRule {
+  // regional_fees にない都道府県への送料。
   int64 flat_fee_yen = 1;
   // 店舗の商品の合計がこの額以上なら送料無料。0 なら無料にしない。
+  // 都道府県に関わらず使う。
   int64 free_threshold_yen = 2;
+  // 送料が違う都道府県。同じ都道府県は1回だけ入れる。
+  repeated RegionalFee regional_fees = 3;
+}
+
+message RegionalFee {
+  // 「北海道」「東京都」の形。
+  string prefecture = 1;
+  int64 fee_yen = 2;
 }
 
 // 発送までの日数と休業日。日付は日本時間で、YYYY-MM-DD の形。

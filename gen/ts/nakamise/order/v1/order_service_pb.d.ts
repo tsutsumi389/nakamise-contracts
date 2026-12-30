@@ -123,6 +123,13 @@ export declare type CartShop = Message<"nakamise.order.v1.CartShop"> & {
    * @generated from field: string ship_by = 8;
    */
   shipBy: string;
+
+  /**
+   * 届け先によって送料が変わるのに、届け先が決まっていないとき true。shipping_fee_yen は、基本の送料で計算している。
+   *
+   * @generated from field: bool shipping_fee_varies = 9;
+   */
+  shippingFeeVaries: boolean;
 };
 
 /**
@@ -762,6 +769,13 @@ export declare type GetCartRequest = Message<"nakamise.order.v1.GetCartRequest">
    * @generated from field: int64 points = 2;
    */
   points: bigint;
+
+  /**
+   * 届け先の都道府県。「東京都」の形。空なら、基本の送料で計算する。
+   *
+   * @generated from field: string prefecture = 3;
+   */
+  prefecture: string;
 };
 
 /**

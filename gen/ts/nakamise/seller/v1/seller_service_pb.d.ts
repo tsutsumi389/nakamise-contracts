@@ -70,16 +70,26 @@ export declare const ShopProfileSchema: GenMessage<ShopProfile>;
  */
 export declare type ShippingRule = Message<"nakamise.seller.v1.ShippingRule"> & {
   /**
+   * regional_fees にない都道府県への送料。
+   *
    * @generated from field: int64 flat_fee_yen = 1;
    */
   flatFeeYen: bigint;
 
   /**
    * 店舗の商品の合計がこの額以上なら送料無料。0 なら無料にしない。
+   * 都道府県に関わらず使う。
    *
    * @generated from field: int64 free_threshold_yen = 2;
    */
   freeThresholdYen: bigint;
+
+  /**
+   * 送料が違う都道府県。同じ都道府県は1回だけ入れる。
+   *
+   * @generated from field: repeated nakamise.seller.v1.RegionalFee regional_fees = 3;
+   */
+  regionalFees: RegionalFee[];
 };
 
 /**
@@ -87,6 +97,29 @@ export declare type ShippingRule = Message<"nakamise.seller.v1.ShippingRule"> & 
  * Use `create(ShippingRuleSchema)` to create a new message.
  */
 export declare const ShippingRuleSchema: GenMessage<ShippingRule>;
+
+/**
+ * @generated from message nakamise.seller.v1.RegionalFee
+ */
+export declare type RegionalFee = Message<"nakamise.seller.v1.RegionalFee"> & {
+  /**
+   * 「北海道」「東京都」の形。
+   *
+   * @generated from field: string prefecture = 1;
+   */
+  prefecture: string;
+
+  /**
+   * @generated from field: int64 fee_yen = 2;
+   */
+  feeYen: bigint;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.RegionalFee.
+ * Use `create(RegionalFeeSchema)` to create a new message.
+ */
+export declare const RegionalFeeSchema: GenMessage<RegionalFee>;
 
 /**
  * 発送までの日数と休業日。日付は日本時間で、YYYY-MM-DD の形。
