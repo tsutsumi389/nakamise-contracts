@@ -13,6 +13,7 @@ service LoginService {
   rpc StartLogin(StartLoginRequest) returns (StartLoginResponse);
   // ログイン画面から戻った後に、ログインを終える。
   // 運営の画面では、運営スタッフとして登録のない人は PERMISSION_DENIED になる。
+  // 運営スタッフが二段階認証を済ませていないときは、ログインを終えずに second_factor を返す。
   rpc CompleteLogin(CompleteLoginRequest) returns (CompleteLoginResponse);
   // API を呼ぶための、短い期限のトークンを出す。所属する店舗や役割の変更は、出し直したときに反映する。
   // ログインが切れているときは UNAUTHENTICATED になる。
@@ -62,6 +63,9 @@ message CompleteLoginResponse {
   string session_token = 1;
   AccessToken access_token = 2;
   Viewer viewer = 3;
+  // 二段階認証の設定が要るときだけ入り、ほかの値は空になる。
+  // StartLogin の返事と同じように、利用者を移して、戻った後に CompleteLogin を呼び直す。
+  StartLoginResponse second_factor = 4;
 }
 
 message IssueTokenRequest {
