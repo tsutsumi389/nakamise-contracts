@@ -13,6 +13,72 @@ import type { TaxCategory } from "../../catalog/v1/catalog_service_pb.js";
 export declare const file_nakamise_order_v1_order_service: GenFile;
 
 /**
+ * 商品の選択肢（nakamise.catalog.v1.ProductOption）への答え。
+ *
+ * @generated from message nakamise.order.v1.OptionAnswer
+ */
+export declare type OptionAnswer = Message<"nakamise.order.v1.OptionAnswer"> & {
+  /**
+   * 選択肢の名前。
+   *
+   * @generated from field: string option = 1;
+   */
+  option: string;
+
+  /**
+   * 選んだものの名前か、入力した文字。
+   *
+   * @generated from field: string value = 2;
+   */
+  value: string;
+
+  /**
+   * 1点ごとに加わる税込みの額。返すときだけ入る。
+   *
+   * @generated from field: int64 extra_yen = 3;
+   */
+  extraYen: bigint;
+
+  /**
+   * 入力した文字のとき true。返すときだけ入る。
+   *
+   * @generated from field: bool text = 4;
+   */
+  text: boolean;
+};
+
+/**
+ * Describes the message nakamise.order.v1.OptionAnswer.
+ * Use `create(OptionAnswerSchema)` to create a new message.
+ */
+export declare const OptionAnswerSchema: GenMessage<OptionAnswer>;
+
+/**
+ * 明細のうち、同じ答えの分。
+ *
+ * @generated from message nakamise.order.v1.Customization
+ */
+export declare type Customization = Message<"nakamise.order.v1.Customization"> & {
+  /**
+   * @generated from field: int64 quantity = 1;
+   */
+  quantity: bigint;
+
+  /**
+   * 選ばなかった選択肢は入らない。空のこともある。
+   *
+   * @generated from field: repeated nakamise.order.v1.OptionAnswer answers = 2;
+   */
+  answers: OptionAnswer[];
+};
+
+/**
+ * Describes the message nakamise.order.v1.Customization.
+ * Use `create(CustomizationSchema)` to create a new message.
+ */
+export declare const CustomizationSchema: GenMessage<Customization>;
+
+/**
  * @generated from message nakamise.order.v1.CartLine
  */
 export declare type CartLine = Message<"nakamise.order.v1.CartLine"> & {
@@ -64,6 +130,20 @@ export declare type CartLine = Message<"nakamise.order.v1.CartLine"> & {
    * @generated from field: int64 available = 9;
    */
   available: bigint;
+
+  /**
+   * 選んだことと、その数。数の合計は quantity と同じ。何も選んでいなければ空。
+   *
+   * @generated from field: repeated nakamise.order.v1.Customization customizations = 10;
+   */
+  customizations: Customization[];
+
+  /**
+   * 選んだことで加わる額の合計。明細の額は unit_price_yen × quantity + options_yen。
+   *
+   * @generated from field: int64 options_yen = 11;
+   */
+  optionsYen: bigint;
 };
 
 /**
@@ -450,7 +530,7 @@ export declare type OrderLine = Message<"nakamise.order.v1.OrderLine"> & {
   quantity: bigint;
 
   /**
-   * unit_price_yen × quantity。値引きの前の額。
+   * unit_price_yen × quantity + options_yen。値引きの前の額。
    *
    * @generated from field: int64 amount_yen = 8;
    */
@@ -467,6 +547,20 @@ export declare type OrderLine = Message<"nakamise.order.v1.OrderLine"> & {
    * @generated from field: int64 discount_yen = 10;
    */
   discountYen: bigint;
+
+  /**
+   * 選んだことと、その数。人の名前を含むことがあるため、イベントには入れない。
+   *
+   * @generated from field: repeated nakamise.order.v1.Customization customizations = 11;
+   */
+  customizations: Customization[];
+
+  /**
+   * 選んだことで加わった額の合計。消費税は、商品の区分にかかわらず標準税率で計算する。
+   *
+   * @generated from field: int64 options_yen = 12;
+   */
+  optionsYen: bigint;
 };
 
 /**
@@ -815,6 +909,14 @@ export declare type SetCartItemRequest = Message<"nakamise.order.v1.SetCartItemR
    * @generated from field: int64 quantity = 2;
    */
   quantity: bigint;
+
+  /**
+   * 選んだことと、その数。いまあるものと置き換える。数の合計は quantity と同じにする。
+   * 空なら、すべて何も選ばなかったものとする。
+   *
+   * @generated from field: repeated nakamise.order.v1.Customization customizations = 3;
+   */
+  customizations: Customization[];
 };
 
 /**
@@ -914,6 +1016,13 @@ export declare type PlaceOrderLine = Message<"nakamise.order.v1.PlaceOrderLine">
    * @generated from field: int64 quantity = 2;
    */
   quantity: bigint;
+
+  /**
+   * カートで返したものをそのまま入れる。
+   *
+   * @generated from field: repeated nakamise.order.v1.Customization customizations = 3;
+   */
+  customizations: Customization[];
 };
 
 /**
@@ -1503,6 +1612,13 @@ export enum CartIssue {
    * @generated from enum value: CART_ISSUE_INSUFFICIENT_STOCK = 3;
    */
   INSUFFICIENT_STOCK = 3,
+
+  /**
+   * 商品の選択肢が変わったか、必要なものを選んでいない。カートから外して、入れ直してもらう。
+   *
+   * @generated from enum value: CART_ISSUE_OPTIONS_CHANGED = 4;
+   */
+  OPTIONS_CHANGED = 4,
 }
 
 /**
@@ -1877,6 +1993,7 @@ export declare const OrderService: GenService<{
   },
   /**
    * 発送された商品の返品を申し込む。店舗が承認してから、商品を送り返す。
+   * 文字を入れた商品は、お客さまの都合（CHANGED_MIND）では返品できない。
    * 1つの店舗別注文で、同時に進められる返品は1件。配達が済んでから14日まで申し込める。
    *
    * @generated from rpc nakamise.order.v1.OrderService.RequestReturn

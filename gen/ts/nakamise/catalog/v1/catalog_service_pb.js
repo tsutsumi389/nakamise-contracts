@@ -9,7 +9,7 @@ import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
  * Describes the file nakamise/catalog/v1/catalog_service.proto.
  */
 export const file_nakamise_catalog_v1_catalog_service = /*@__PURE__*/
-  fileDesc("CiluYWthbWlzZS9jYXRhbG9nL3YxL2NhdGFsb2dfc2VydmljZS5wcm90bxITbmFrYW1pc2UuY2F0YWxvZy52MSI3CghDYXRlZ29yeRIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhEKCXBhcmVudF9pZBgDIAEoCSKUAQoOUHJvZHVjdENvbnRlbnQSDAoEbmFtZRgBIAEoCRITCgtkZXNjcmlwdGlvbhgCIAEoCRITCgtjYXRlZ29yeV9pZBgDIAEoCRISCgppbWFnZV91cmxzGAQgAygJEjYKDHRheF9jYXRlZ29yeRgFIAEoDjIgLm5ha2FtaXNlLmNhdGFsb2cudjEuVGF4Q2F0ZWdvcnkiRQoIU2t1SW5wdXQSCgoCaWQYASABKAkSDAoEY29kZRgCIAEoCRIMCgRuYW1lGAMgASgJEhEKCXByaWNlX3llbhgEIAEoAyJQCgNTa3USCgoCaWQYASABKAkSDAoEY29kZRgCIAEoCRIMCgRuYW1lGAMgASgJEhEKCXByaWNlX3llbhgEIAEoAxIOCgZhY3RpdmUYBSABKAgi/wEKB1Byb2R1Y3QSCgoCaWQYASABKAkSDwoHc2hvcF9pZBgCIAEoCRIyCgZzdGF0dXMYAyABKA4yIi5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3RTdGF0dXMSNAoHY29udGVudBgEIAEoCzIjLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdENvbnRlbnQSJgoEc2t1cxgFIAMoCzIYLm5ha2FtaXNlLmNhdGFsb2cudjEuU2t1EhUKDXN0YXR1c19yZWFzb24YBiABKAkSLgoKY3JlYXRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiigEKDVB1YmxpY1Byb2R1Y3QSCgoCaWQYASABKAkSDwoHc2hvcF9pZBgCIAEoCRI0Cgdjb250ZW50GAMgASgLMiMubmFrYW1pc2UuY2F0YWxvZy52MS5Qcm9kdWN0Q29udGVudBImCgRza3VzGAQgAygLMhgubmFrYW1pc2UuY2F0YWxvZy52MS5Ta3Ui2gEKCFNrdU9mZmVyEg4KBnNrdV9pZBgBIAEoCRISCgpwcm9kdWN0X2lkGAIgASgJEg8KB3Nob3BfaWQYAyABKAkSFAoMcHJvZHVjdF9uYW1lGAQgASgJEhAKCHNrdV9uYW1lGAUgASgJEhEKCXByaWNlX3llbhgGIAEoAxI2Cgx0YXhfY2F0ZWdvcnkYByABKA4yIC5uYWthbWlzZS5jYXRhbG9nLnYxLlRheENhdGVnb3J5EhMKC3B1cmNoYXNhYmxlGAggASgIEhEKCWltYWdlX3VybBgJIAEoCSIXChVMaXN0Q2F0ZWdvcmllc1JlcXVlc3QiSwoWTGlzdENhdGVnb3JpZXNSZXNwb25zZRIxCgpjYXRlZ29yaWVzGAEgAygLMh0ubmFrYW1pc2UuY2F0YWxvZy52MS5DYXRlZ29yeSI4ChVDcmVhdGVDYXRlZ29yeVJlcXVlc3QSDAoEbmFtZRgBIAEoCRIRCglwYXJlbnRfaWQYAiABKAkiSQoWQ3JlYXRlQ2F0ZWdvcnlSZXNwb25zZRIvCghjYXRlZ29yeRgBIAEoCzIdLm5ha2FtaXNlLmNhdGFsb2cudjEuQ2F0ZWdvcnkicwoVU2VhcmNoUHJvZHVjdHNSZXF1ZXN0Eg0KBXF1ZXJ5GAEgASgJEhMKC2NhdGVnb3J5X2lkGAIgASgJEg8KB3Nob3BfaWQYAyABKAkSEQoJcGFnZV9zaXplGAQgASgFEhIKCnBhZ2VfdG9rZW4YBSABKAkiZwoWU2VhcmNoUHJvZHVjdHNSZXNwb25zZRI0Cghwcm9kdWN0cxgBIAMoCzIiLm5ha2FtaXNlLmNhdGFsb2cudjEuUHVibGljUHJvZHVjdBIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiLQoXR2V0UHVibGljUHJvZHVjdFJlcXVlc3QSEgoKcHJvZHVjdF9pZBgBIAEoCSJPChhHZXRQdWJsaWNQcm9kdWN0UmVzcG9uc2USMwoHcHJvZHVjdBgBIAEoCzIiLm5ha2FtaXNlLmNhdGFsb2cudjEuUHVibGljUHJvZHVjdCImChNCYXRjaEdldFNrdXNSZXF1ZXN0Eg8KB3NrdV9pZHMYASADKAkiRQoUQmF0Y2hHZXRTa3VzUmVzcG9uc2USLQoGb2ZmZXJzGAEgAygLMh0ubmFrYW1pc2UuY2F0YWxvZy52MS5Ta3VPZmZlciKjAQoUQ3JlYXRlUHJvZHVjdFJlcXVlc3QSDwoHc2hvcF9pZBgBIAEoCRI0Cgdjb250ZW50GAIgASgLMiMubmFrYW1pc2UuY2F0YWxvZy52MS5Qcm9kdWN0Q29udGVudBIrCgRza3VzGAMgAygLMh0ubmFrYW1pc2UuY2F0YWxvZy52MS5Ta3VJbnB1dBIXCg9pZGVtcG90ZW5jeV9rZXkYBCABKAkiRgoVQ3JlYXRlUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QingEKFFVwZGF0ZVByb2R1Y3RSZXF1ZXN0Eg8KB3Nob3BfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCRI0Cgdjb250ZW50GAMgASgLMiMubmFrYW1pc2UuY2F0YWxvZy52MS5Qcm9kdWN0Q29udGVudBIrCgRza3VzGAQgAygLMh0ubmFrYW1pc2UuY2F0YWxvZy52MS5Ta3VJbnB1dCJGChVVcGRhdGVQcm9kdWN0UmVzcG9uc2USLQoHcHJvZHVjdBgBIAEoCzIcLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdCI4ChFHZXRQcm9kdWN0UmVxdWVzdBIPCgdzaG9wX2lkGAEgASgJEhIKCnByb2R1Y3RfaWQYAiABKAkiQwoSR2V0UHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QigQEKE0xpc3RQcm9kdWN0c1JlcXVlc3QSDwoHc2hvcF9pZBgBIAEoCRIyCgZzdGF0dXMYAiABKA4yIi5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3RTdGF0dXMSEQoJcGFnZV9zaXplGAMgASgFEhIKCnBhZ2VfdG9rZW4YBCABKAkiXwoUTGlzdFByb2R1Y3RzUmVzcG9uc2USLgoIcHJvZHVjdHMYASADKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QSFwoPbmV4dF9wYWdlX3Rva2VuGAIgASgJIjsKFFN1Ym1pdFByb2R1Y3RSZXF1ZXN0Eg8KB3Nob3BfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCSJGChVTdWJtaXRQcm9kdWN0UmVzcG9uc2USLQoHcHJvZHVjdBgBIAEoCzIcLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdCI+ChdVbnB1Ymxpc2hQcm9kdWN0UmVxdWVzdBIPCgdzaG9wX2lkGAEgASgJEhIKCnByb2R1Y3RfaWQYAiABKAkiSQoYVW5wdWJsaXNoUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QiPAoVQXJjaGl2ZVByb2R1Y3RSZXF1ZXN0Eg8KB3Nob3BfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCSJHChZBcmNoaXZlUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QiRQocTGlzdFByb2R1Y3RzRm9yUmV2aWV3UmVxdWVzdBIRCglwYWdlX3NpemUYASABKAUSEgoKcGFnZV90b2tlbhgCIAEoCSJoCh1MaXN0UHJvZHVjdHNGb3JSZXZpZXdSZXNwb25zZRIuCghwcm9kdWN0cxgBIAMoCzIcLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdBIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiPAoVQXBwcm92ZVByb2R1Y3RSZXF1ZXN0Eg8KB3Nob3BfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCSJHChZBcHByb3ZlUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QiSwoUUmVqZWN0UHJvZHVjdFJlcXVlc3QSDwoHc2hvcF9pZBgBIAEoCRISCgpwcm9kdWN0X2lkGAIgASgJEg4KBnJlYXNvbhgDIAEoCSJGChVSZWplY3RQcm9kdWN0UmVzcG9uc2USLQoHcHJvZHVjdBgBIAEoCzIcLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdCJJChJTdG9wUHJvZHVjdFJlcXVlc3QSDwoHc2hvcF9pZBgBIAEoCRISCgpwcm9kdWN0X2lkGAIgASgJEg4KBnJlYXNvbhgDIAEoCSJEChNTdG9wUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QiPAoVUmVsZWFzZVByb2R1Y3RSZXF1ZXN0Eg8KB3Nob3BfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCSJHChZSZWxlYXNlUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QqvgEKDVByb2R1Y3RTdGF0dXMSHgoaUFJPRFVDVF9TVEFUVVNfVU5TUEVDSUZJRUQQABIYChRQUk9EVUNUX1NUQVRVU19EUkFGVBABEhwKGFBST0RVQ1RfU1RBVFVTX0lOX1JFVklFVxACEhwKGFBST0RVQ1RfU1RBVFVTX1BVQkxJU0hFRBADEhoKFlBST0RVQ1RfU1RBVFVTX1NUT1BQRUQQBBIbChdQUk9EVUNUX1NUQVRVU19BUkNISVZFRBAFKmAKC1RheENhdGVnb3J5EhwKGFRBWF9DQVRFR09SWV9VTlNQRUNJRklFRBAAEhkKFVRBWF9DQVRFR09SWV9TVEFOREFSRBABEhgKFFRBWF9DQVRFR09SWV9SRURVQ0VEEAIyww4KDkNhdGFsb2dTZXJ2aWNlEm4KDkxpc3RDYXRlZ29yaWVzEioubmFrYW1pc2UuY2F0YWxvZy52MS5MaXN0Q2F0ZWdvcmllc1JlcXVlc3QaKy5uYWthbWlzZS5jYXRhbG9nLnYxLkxpc3RDYXRlZ29yaWVzUmVzcG9uc2UiA5ACARJuCg5TZWFyY2hQcm9kdWN0cxIqLm5ha2FtaXNlLmNhdGFsb2cudjEuU2VhcmNoUHJvZHVjdHNSZXF1ZXN0GisubmFrYW1pc2UuY2F0YWxvZy52MS5TZWFyY2hQcm9kdWN0c1Jlc3BvbnNlIgOQAgESdAoQR2V0UHVibGljUHJvZHVjdBIsLm5ha2FtaXNlLmNhdGFsb2cudjEuR2V0UHVibGljUHJvZHVjdFJlcXVlc3QaLS5uYWthbWlzZS5jYXRhbG9nLnYxLkdldFB1YmxpY1Byb2R1Y3RSZXNwb25zZSIDkAIBEmgKDEJhdGNoR2V0U2t1cxIoLm5ha2FtaXNlLmNhdGFsb2cudjEuQmF0Y2hHZXRTa3VzUmVxdWVzdBopLm5ha2FtaXNlLmNhdGFsb2cudjEuQmF0Y2hHZXRTa3VzUmVzcG9uc2UiA5ACARJmCg1DcmVhdGVQcm9kdWN0EikubmFrYW1pc2UuY2F0YWxvZy52MS5DcmVhdGVQcm9kdWN0UmVxdWVzdBoqLm5ha2FtaXNlLmNhdGFsb2cudjEuQ3JlYXRlUHJvZHVjdFJlc3BvbnNlEmYKDVVwZGF0ZVByb2R1Y3QSKS5uYWthbWlzZS5jYXRhbG9nLnYxLlVwZGF0ZVByb2R1Y3RSZXF1ZXN0GioubmFrYW1pc2UuY2F0YWxvZy52MS5VcGRhdGVQcm9kdWN0UmVzcG9uc2USYgoKR2V0UHJvZHVjdBImLm5ha2FtaXNlLmNhdGFsb2cudjEuR2V0UHJvZHVjdFJlcXVlc3QaJy5uYWthbWlzZS5jYXRhbG9nLnYxLkdldFByb2R1Y3RSZXNwb25zZSIDkAIBEmgKDExpc3RQcm9kdWN0cxIoLm5ha2FtaXNlLmNhdGFsb2cudjEuTGlzdFByb2R1Y3RzUmVxdWVzdBopLm5ha2FtaXNlLmNhdGFsb2cudjEuTGlzdFByb2R1Y3RzUmVzcG9uc2UiA5ACARJmCg1TdWJtaXRQcm9kdWN0EikubmFrYW1pc2UuY2F0YWxvZy52MS5TdWJtaXRQcm9kdWN0UmVxdWVzdBoqLm5ha2FtaXNlLmNhdGFsb2cudjEuU3VibWl0UHJvZHVjdFJlc3BvbnNlEm8KEFVucHVibGlzaFByb2R1Y3QSLC5uYWthbWlzZS5jYXRhbG9nLnYxLlVucHVibGlzaFByb2R1Y3RSZXF1ZXN0Gi0ubmFrYW1pc2UuY2F0YWxvZy52MS5VbnB1Ymxpc2hQcm9kdWN0UmVzcG9uc2USaQoOQXJjaGl2ZVByb2R1Y3QSKi5uYWthbWlzZS5jYXRhbG9nLnYxLkFyY2hpdmVQcm9kdWN0UmVxdWVzdBorLm5ha2FtaXNlLmNhdGFsb2cudjEuQXJjaGl2ZVByb2R1Y3RSZXNwb25zZRJpCg5DcmVhdGVDYXRlZ29yeRIqLm5ha2FtaXNlLmNhdGFsb2cudjEuQ3JlYXRlQ2F0ZWdvcnlSZXF1ZXN0GisubmFrYW1pc2UuY2F0YWxvZy52MS5DcmVhdGVDYXRlZ29yeVJlc3BvbnNlEoMBChVMaXN0UHJvZHVjdHNGb3JSZXZpZXcSMS5uYWthbWlzZS5jYXRhbG9nLnYxLkxpc3RQcm9kdWN0c0ZvclJldmlld1JlcXVlc3QaMi5uYWthbWlzZS5jYXRhbG9nLnYxLkxpc3RQcm9kdWN0c0ZvclJldmlld1Jlc3BvbnNlIgOQAgESaQoOQXBwcm92ZVByb2R1Y3QSKi5uYWthbWlzZS5jYXRhbG9nLnYxLkFwcHJvdmVQcm9kdWN0UmVxdWVzdBorLm5ha2FtaXNlLmNhdGFsb2cudjEuQXBwcm92ZVByb2R1Y3RSZXNwb25zZRJmCg1SZWplY3RQcm9kdWN0EikubmFrYW1pc2UuY2F0YWxvZy52MS5SZWplY3RQcm9kdWN0UmVxdWVzdBoqLm5ha2FtaXNlLmNhdGFsb2cudjEuUmVqZWN0UHJvZHVjdFJlc3BvbnNlEmAKC1N0b3BQcm9kdWN0EicubmFrYW1pc2UuY2F0YWxvZy52MS5TdG9wUHJvZHVjdFJlcXVlc3QaKC5uYWthbWlzZS5jYXRhbG9nLnYxLlN0b3BQcm9kdWN0UmVzcG9uc2USaQoOUmVsZWFzZVByb2R1Y3QSKi5uYWthbWlzZS5jYXRhbG9nLnYxLlJlbGVhc2VQcm9kdWN0UmVxdWVzdBorLm5ha2FtaXNlLmNhdGFsb2cudjEuUmVsZWFzZVByb2R1Y3RSZXNwb25zZULsAQoXY29tLm5ha2FtaXNlLmNhdGFsb2cudjFCE0NhdGFsb2dTZXJ2aWNlUHJvdG9QAVpOZ2l0aHViLmNvbS90c3V0c3VtaTM4OS9uYWthbWlzZS1jb250cmFjdHMvZ2VuL2dvL25ha2FtaXNlL2NhdGFsb2cvdjE7Y2F0YWxvZ3YxogIDTkNYqgITTmFrYW1pc2UuQ2F0YWxvZy5WMcoCE05ha2FtaXNlXENhdGFsb2dcVjHiAh9OYWthbWlzZVxDYXRhbG9nXFYxXEdQQk1ldGFkYXRh6gIVTmFrYW1pc2U6OkNhdGFsb2c6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+  fileDesc("CiluYWthbWlzZS9jYXRhbG9nL3YxL2NhdGFsb2dfc2VydmljZS5wcm90bxITbmFrYW1pc2UuY2F0YWxvZy52MSI3CghDYXRlZ29yeRIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhEKCXBhcmVudF9pZBgDIAEoCSIvCgxPcHRpb25DaG9pY2USDAoEbmFtZRgBIAEoCRIRCglleHRyYV95ZW4YAiABKAMixwEKDVByb2R1Y3RPcHRpb24SDAoEbmFtZRgBIAEoCRItCgRraW5kGAIgASgOMh8ubmFrYW1pc2UuY2F0YWxvZy52MS5PcHRpb25LaW5kEhAKCHJlcXVpcmVkGAMgASgIEjIKB2Nob2ljZXMYBCADKAsyIS5uYWthbWlzZS5jYXRhbG9nLnYxLk9wdGlvbkNob2ljZRISCgptYXhfbGVuZ3RoGAUgASgFEhEKCWV4dHJhX3llbhgGIAEoAxIMCgRub3RlGAcgASgJIskBCg5Qcm9kdWN0Q29udGVudBIMCgRuYW1lGAEgASgJEhMKC2Rlc2NyaXB0aW9uGAIgASgJEhMKC2NhdGVnb3J5X2lkGAMgASgJEhIKCmltYWdlX3VybHMYBCADKAkSNgoMdGF4X2NhdGVnb3J5GAUgASgOMiAubmFrYW1pc2UuY2F0YWxvZy52MS5UYXhDYXRlZ29yeRIzCgdvcHRpb25zGAYgAygLMiIubmFrYW1pc2UuY2F0YWxvZy52MS5Qcm9kdWN0T3B0aW9uIkUKCFNrdUlucHV0EgoKAmlkGAEgASgJEgwKBGNvZGUYAiABKAkSDAoEbmFtZRgDIAEoCRIRCglwcmljZV95ZW4YBCABKAMiUAoDU2t1EgoKAmlkGAEgASgJEgwKBGNvZGUYAiABKAkSDAoEbmFtZRgDIAEoCRIRCglwcmljZV95ZW4YBCABKAMSDgoGYWN0aXZlGAUgASgIIv8BCgdQcm9kdWN0EgoKAmlkGAEgASgJEg8KB3Nob3BfaWQYAiABKAkSMgoGc3RhdHVzGAMgASgOMiIubmFrYW1pc2UuY2F0YWxvZy52MS5Qcm9kdWN0U3RhdHVzEjQKB2NvbnRlbnQYBCABKAsyIy5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3RDb250ZW50EiYKBHNrdXMYBSADKAsyGC5uYWthbWlzZS5jYXRhbG9nLnYxLlNrdRIVCg1zdGF0dXNfcmVhc29uGAYgASgJEi4KCmNyZWF0ZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIooBCg1QdWJsaWNQcm9kdWN0EgoKAmlkGAEgASgJEg8KB3Nob3BfaWQYAiABKAkSNAoHY29udGVudBgDIAEoCzIjLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdENvbnRlbnQSJgoEc2t1cxgEIAMoCzIYLm5ha2FtaXNlLmNhdGFsb2cudjEuU2t1Io8CCghTa3VPZmZlchIOCgZza3VfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCRIPCgdzaG9wX2lkGAMgASgJEhQKDHByb2R1Y3RfbmFtZRgEIAEoCRIQCghza3VfbmFtZRgFIAEoCRIRCglwcmljZV95ZW4YBiABKAMSNgoMdGF4X2NhdGVnb3J5GAcgASgOMiAubmFrYW1pc2UuY2F0YWxvZy52MS5UYXhDYXRlZ29yeRITCgtwdXJjaGFzYWJsZRgIIAEoCBIRCglpbWFnZV91cmwYCSABKAkSMwoHb3B0aW9ucxgKIAMoCzIiLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdE9wdGlvbiIXChVMaXN0Q2F0ZWdvcmllc1JlcXVlc3QiSwoWTGlzdENhdGVnb3JpZXNSZXNwb25zZRIxCgpjYXRlZ29yaWVzGAEgAygLMh0ubmFrYW1pc2UuY2F0YWxvZy52MS5DYXRlZ29yeSI4ChVDcmVhdGVDYXRlZ29yeVJlcXVlc3QSDAoEbmFtZRgBIAEoCRIRCglwYXJlbnRfaWQYAiABKAkiSQoWQ3JlYXRlQ2F0ZWdvcnlSZXNwb25zZRIvCghjYXRlZ29yeRgBIAEoCzIdLm5ha2FtaXNlLmNhdGFsb2cudjEuQ2F0ZWdvcnkicwoVU2VhcmNoUHJvZHVjdHNSZXF1ZXN0Eg0KBXF1ZXJ5GAEgASgJEhMKC2NhdGVnb3J5X2lkGAIgASgJEg8KB3Nob3BfaWQYAyABKAkSEQoJcGFnZV9zaXplGAQgASgFEhIKCnBhZ2VfdG9rZW4YBSABKAkiZwoWU2VhcmNoUHJvZHVjdHNSZXNwb25zZRI0Cghwcm9kdWN0cxgBIAMoCzIiLm5ha2FtaXNlLmNhdGFsb2cudjEuUHVibGljUHJvZHVjdBIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiLQoXR2V0UHVibGljUHJvZHVjdFJlcXVlc3QSEgoKcHJvZHVjdF9pZBgBIAEoCSJPChhHZXRQdWJsaWNQcm9kdWN0UmVzcG9uc2USMwoHcHJvZHVjdBgBIAEoCzIiLm5ha2FtaXNlLmNhdGFsb2cudjEuUHVibGljUHJvZHVjdCImChNCYXRjaEdldFNrdXNSZXF1ZXN0Eg8KB3NrdV9pZHMYASADKAkiRQoUQmF0Y2hHZXRTa3VzUmVzcG9uc2USLQoGb2ZmZXJzGAEgAygLMh0ubmFrYW1pc2UuY2F0YWxvZy52MS5Ta3VPZmZlciKjAQoUQ3JlYXRlUHJvZHVjdFJlcXVlc3QSDwoHc2hvcF9pZBgBIAEoCRI0Cgdjb250ZW50GAIgASgLMiMubmFrYW1pc2UuY2F0YWxvZy52MS5Qcm9kdWN0Q29udGVudBIrCgRza3VzGAMgAygLMh0ubmFrYW1pc2UuY2F0YWxvZy52MS5Ta3VJbnB1dBIXCg9pZGVtcG90ZW5jeV9rZXkYBCABKAkiRgoVQ3JlYXRlUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QingEKFFVwZGF0ZVByb2R1Y3RSZXF1ZXN0Eg8KB3Nob3BfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCRI0Cgdjb250ZW50GAMgASgLMiMubmFrYW1pc2UuY2F0YWxvZy52MS5Qcm9kdWN0Q29udGVudBIrCgRza3VzGAQgAygLMh0ubmFrYW1pc2UuY2F0YWxvZy52MS5Ta3VJbnB1dCJGChVVcGRhdGVQcm9kdWN0UmVzcG9uc2USLQoHcHJvZHVjdBgBIAEoCzIcLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdCI4ChFHZXRQcm9kdWN0UmVxdWVzdBIPCgdzaG9wX2lkGAEgASgJEhIKCnByb2R1Y3RfaWQYAiABKAkiQwoSR2V0UHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QigQEKE0xpc3RQcm9kdWN0c1JlcXVlc3QSDwoHc2hvcF9pZBgBIAEoCRIyCgZzdGF0dXMYAiABKA4yIi5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3RTdGF0dXMSEQoJcGFnZV9zaXplGAMgASgFEhIKCnBhZ2VfdG9rZW4YBCABKAkiXwoUTGlzdFByb2R1Y3RzUmVzcG9uc2USLgoIcHJvZHVjdHMYASADKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QSFwoPbmV4dF9wYWdlX3Rva2VuGAIgASgJIjsKFFN1Ym1pdFByb2R1Y3RSZXF1ZXN0Eg8KB3Nob3BfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCSJGChVTdWJtaXRQcm9kdWN0UmVzcG9uc2USLQoHcHJvZHVjdBgBIAEoCzIcLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdCI+ChdVbnB1Ymxpc2hQcm9kdWN0UmVxdWVzdBIPCgdzaG9wX2lkGAEgASgJEhIKCnByb2R1Y3RfaWQYAiABKAkiSQoYVW5wdWJsaXNoUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QiPAoVQXJjaGl2ZVByb2R1Y3RSZXF1ZXN0Eg8KB3Nob3BfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCSJHChZBcmNoaXZlUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QiRQocTGlzdFByb2R1Y3RzRm9yUmV2aWV3UmVxdWVzdBIRCglwYWdlX3NpemUYASABKAUSEgoKcGFnZV90b2tlbhgCIAEoCSJoCh1MaXN0UHJvZHVjdHNGb3JSZXZpZXdSZXNwb25zZRIuCghwcm9kdWN0cxgBIAMoCzIcLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdBIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiPAoVQXBwcm92ZVByb2R1Y3RSZXF1ZXN0Eg8KB3Nob3BfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCSJHChZBcHByb3ZlUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QiSwoUUmVqZWN0UHJvZHVjdFJlcXVlc3QSDwoHc2hvcF9pZBgBIAEoCRISCgpwcm9kdWN0X2lkGAIgASgJEg4KBnJlYXNvbhgDIAEoCSJGChVSZWplY3RQcm9kdWN0UmVzcG9uc2USLQoHcHJvZHVjdBgBIAEoCzIcLm5ha2FtaXNlLmNhdGFsb2cudjEuUHJvZHVjdCJJChJTdG9wUHJvZHVjdFJlcXVlc3QSDwoHc2hvcF9pZBgBIAEoCRISCgpwcm9kdWN0X2lkGAIgASgJEg4KBnJlYXNvbhgDIAEoCSJEChNTdG9wUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QiPAoVUmVsZWFzZVByb2R1Y3RSZXF1ZXN0Eg8KB3Nob3BfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCSJHChZSZWxlYXNlUHJvZHVjdFJlc3BvbnNlEi0KB3Byb2R1Y3QYASABKAsyHC5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3QqvgEKDVByb2R1Y3RTdGF0dXMSHgoaUFJPRFVDVF9TVEFUVVNfVU5TUEVDSUZJRUQQABIYChRQUk9EVUNUX1NUQVRVU19EUkFGVBABEhwKGFBST0RVQ1RfU1RBVFVTX0lOX1JFVklFVxACEhwKGFBST0RVQ1RfU1RBVFVTX1BVQkxJU0hFRBADEhoKFlBST0RVQ1RfU1RBVFVTX1NUT1BQRUQQBBIbChdQUk9EVUNUX1NUQVRVU19BUkNISVZFRBAFKmAKC1RheENhdGVnb3J5EhwKGFRBWF9DQVRFR09SWV9VTlNQRUNJRklFRBAAEhkKFVRBWF9DQVRFR09SWV9TVEFOREFSRBABEhgKFFRBWF9DQVRFR09SWV9SRURVQ0VEEAIqVwoKT3B0aW9uS2luZBIbChdPUFRJT05fS0lORF9VTlNQRUNJRklFRBAAEhYKEk9QVElPTl9LSU5EX0NIT0lDRRABEhQKEE9QVElPTl9LSU5EX1RFWFQQAjLDDgoOQ2F0YWxvZ1NlcnZpY2USbgoOTGlzdENhdGVnb3JpZXMSKi5uYWthbWlzZS5jYXRhbG9nLnYxLkxpc3RDYXRlZ29yaWVzUmVxdWVzdBorLm5ha2FtaXNlLmNhdGFsb2cudjEuTGlzdENhdGVnb3JpZXNSZXNwb25zZSIDkAIBEm4KDlNlYXJjaFByb2R1Y3RzEioubmFrYW1pc2UuY2F0YWxvZy52MS5TZWFyY2hQcm9kdWN0c1JlcXVlc3QaKy5uYWthbWlzZS5jYXRhbG9nLnYxLlNlYXJjaFByb2R1Y3RzUmVzcG9uc2UiA5ACARJ0ChBHZXRQdWJsaWNQcm9kdWN0EiwubmFrYW1pc2UuY2F0YWxvZy52MS5HZXRQdWJsaWNQcm9kdWN0UmVxdWVzdBotLm5ha2FtaXNlLmNhdGFsb2cudjEuR2V0UHVibGljUHJvZHVjdFJlc3BvbnNlIgOQAgESaAoMQmF0Y2hHZXRTa3VzEigubmFrYW1pc2UuY2F0YWxvZy52MS5CYXRjaEdldFNrdXNSZXF1ZXN0GikubmFrYW1pc2UuY2F0YWxvZy52MS5CYXRjaEdldFNrdXNSZXNwb25zZSIDkAIBEmYKDUNyZWF0ZVByb2R1Y3QSKS5uYWthbWlzZS5jYXRhbG9nLnYxLkNyZWF0ZVByb2R1Y3RSZXF1ZXN0GioubmFrYW1pc2UuY2F0YWxvZy52MS5DcmVhdGVQcm9kdWN0UmVzcG9uc2USZgoNVXBkYXRlUHJvZHVjdBIpLm5ha2FtaXNlLmNhdGFsb2cudjEuVXBkYXRlUHJvZHVjdFJlcXVlc3QaKi5uYWthbWlzZS5jYXRhbG9nLnYxLlVwZGF0ZVByb2R1Y3RSZXNwb25zZRJiCgpHZXRQcm9kdWN0EiYubmFrYW1pc2UuY2F0YWxvZy52MS5HZXRQcm9kdWN0UmVxdWVzdBonLm5ha2FtaXNlLmNhdGFsb2cudjEuR2V0UHJvZHVjdFJlc3BvbnNlIgOQAgESaAoMTGlzdFByb2R1Y3RzEigubmFrYW1pc2UuY2F0YWxvZy52MS5MaXN0UHJvZHVjdHNSZXF1ZXN0GikubmFrYW1pc2UuY2F0YWxvZy52MS5MaXN0UHJvZHVjdHNSZXNwb25zZSIDkAIBEmYKDVN1Ym1pdFByb2R1Y3QSKS5uYWthbWlzZS5jYXRhbG9nLnYxLlN1Ym1pdFByb2R1Y3RSZXF1ZXN0GioubmFrYW1pc2UuY2F0YWxvZy52MS5TdWJtaXRQcm9kdWN0UmVzcG9uc2USbwoQVW5wdWJsaXNoUHJvZHVjdBIsLm5ha2FtaXNlLmNhdGFsb2cudjEuVW5wdWJsaXNoUHJvZHVjdFJlcXVlc3QaLS5uYWthbWlzZS5jYXRhbG9nLnYxLlVucHVibGlzaFByb2R1Y3RSZXNwb25zZRJpCg5BcmNoaXZlUHJvZHVjdBIqLm5ha2FtaXNlLmNhdGFsb2cudjEuQXJjaGl2ZVByb2R1Y3RSZXF1ZXN0GisubmFrYW1pc2UuY2F0YWxvZy52MS5BcmNoaXZlUHJvZHVjdFJlc3BvbnNlEmkKDkNyZWF0ZUNhdGVnb3J5EioubmFrYW1pc2UuY2F0YWxvZy52MS5DcmVhdGVDYXRlZ29yeVJlcXVlc3QaKy5uYWthbWlzZS5jYXRhbG9nLnYxLkNyZWF0ZUNhdGVnb3J5UmVzcG9uc2USgwEKFUxpc3RQcm9kdWN0c0ZvclJldmlldxIxLm5ha2FtaXNlLmNhdGFsb2cudjEuTGlzdFByb2R1Y3RzRm9yUmV2aWV3UmVxdWVzdBoyLm5ha2FtaXNlLmNhdGFsb2cudjEuTGlzdFByb2R1Y3RzRm9yUmV2aWV3UmVzcG9uc2UiA5ACARJpCg5BcHByb3ZlUHJvZHVjdBIqLm5ha2FtaXNlLmNhdGFsb2cudjEuQXBwcm92ZVByb2R1Y3RSZXF1ZXN0GisubmFrYW1pc2UuY2F0YWxvZy52MS5BcHByb3ZlUHJvZHVjdFJlc3BvbnNlEmYKDVJlamVjdFByb2R1Y3QSKS5uYWthbWlzZS5jYXRhbG9nLnYxLlJlamVjdFByb2R1Y3RSZXF1ZXN0GioubmFrYW1pc2UuY2F0YWxvZy52MS5SZWplY3RQcm9kdWN0UmVzcG9uc2USYAoLU3RvcFByb2R1Y3QSJy5uYWthbWlzZS5jYXRhbG9nLnYxLlN0b3BQcm9kdWN0UmVxdWVzdBooLm5ha2FtaXNlLmNhdGFsb2cudjEuU3RvcFByb2R1Y3RSZXNwb25zZRJpCg5SZWxlYXNlUHJvZHVjdBIqLm5ha2FtaXNlLmNhdGFsb2cudjEuUmVsZWFzZVByb2R1Y3RSZXF1ZXN0GisubmFrYW1pc2UuY2F0YWxvZy52MS5SZWxlYXNlUHJvZHVjdFJlc3BvbnNlQuwBChdjb20ubmFrYW1pc2UuY2F0YWxvZy52MUITQ2F0YWxvZ1NlcnZpY2VQcm90b1ABWk5naXRodWIuY29tL3RzdXRzdW1pMzg5L25ha2FtaXNlLWNvbnRyYWN0cy9nZW4vZ28vbmFrYW1pc2UvY2F0YWxvZy92MTtjYXRhbG9ndjGiAgNOQ1iqAhNOYWthbWlzZS5DYXRhbG9nLlYxygITTmFrYW1pc2VcQ2F0YWxvZ1xWMeICH05ha2FtaXNlXENhdGFsb2dcVjFcR1BCTWV0YWRhdGHqAhVOYWthbWlzZTo6Q2F0YWxvZzo6VjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * Describes the message nakamise.catalog.v1.Category.
@@ -19,284 +19,298 @@ export const CategorySchema = /*@__PURE__*/
   messageDesc(file_nakamise_catalog_v1_catalog_service, 0);
 
 /**
+ * Describes the message nakamise.catalog.v1.OptionChoice.
+ * Use `create(OptionChoiceSchema)` to create a new message.
+ */
+export const OptionChoiceSchema = /*@__PURE__*/
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 1);
+
+/**
+ * Describes the message nakamise.catalog.v1.ProductOption.
+ * Use `create(ProductOptionSchema)` to create a new message.
+ */
+export const ProductOptionSchema = /*@__PURE__*/
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 2);
+
+/**
  * Describes the message nakamise.catalog.v1.ProductContent.
  * Use `create(ProductContentSchema)` to create a new message.
  */
 export const ProductContentSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 1);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 3);
 
 /**
  * Describes the message nakamise.catalog.v1.SkuInput.
  * Use `create(SkuInputSchema)` to create a new message.
  */
 export const SkuInputSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 2);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 4);
 
 /**
  * Describes the message nakamise.catalog.v1.Sku.
  * Use `create(SkuSchema)` to create a new message.
  */
 export const SkuSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 3);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 5);
 
 /**
  * Describes the message nakamise.catalog.v1.Product.
  * Use `create(ProductSchema)` to create a new message.
  */
 export const ProductSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 4);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 6);
 
 /**
  * Describes the message nakamise.catalog.v1.PublicProduct.
  * Use `create(PublicProductSchema)` to create a new message.
  */
 export const PublicProductSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 5);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 7);
 
 /**
  * Describes the message nakamise.catalog.v1.SkuOffer.
  * Use `create(SkuOfferSchema)` to create a new message.
  */
 export const SkuOfferSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 6);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 8);
 
 /**
  * Describes the message nakamise.catalog.v1.ListCategoriesRequest.
  * Use `create(ListCategoriesRequestSchema)` to create a new message.
  */
 export const ListCategoriesRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 7);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 9);
 
 /**
  * Describes the message nakamise.catalog.v1.ListCategoriesResponse.
  * Use `create(ListCategoriesResponseSchema)` to create a new message.
  */
 export const ListCategoriesResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 8);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 10);
 
 /**
  * Describes the message nakamise.catalog.v1.CreateCategoryRequest.
  * Use `create(CreateCategoryRequestSchema)` to create a new message.
  */
 export const CreateCategoryRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 9);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 11);
 
 /**
  * Describes the message nakamise.catalog.v1.CreateCategoryResponse.
  * Use `create(CreateCategoryResponseSchema)` to create a new message.
  */
 export const CreateCategoryResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 10);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 12);
 
 /**
  * Describes the message nakamise.catalog.v1.SearchProductsRequest.
  * Use `create(SearchProductsRequestSchema)` to create a new message.
  */
 export const SearchProductsRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 11);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 13);
 
 /**
  * Describes the message nakamise.catalog.v1.SearchProductsResponse.
  * Use `create(SearchProductsResponseSchema)` to create a new message.
  */
 export const SearchProductsResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 12);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 14);
 
 /**
  * Describes the message nakamise.catalog.v1.GetPublicProductRequest.
  * Use `create(GetPublicProductRequestSchema)` to create a new message.
  */
 export const GetPublicProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 13);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 15);
 
 /**
  * Describes the message nakamise.catalog.v1.GetPublicProductResponse.
  * Use `create(GetPublicProductResponseSchema)` to create a new message.
  */
 export const GetPublicProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 14);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 16);
 
 /**
  * Describes the message nakamise.catalog.v1.BatchGetSkusRequest.
  * Use `create(BatchGetSkusRequestSchema)` to create a new message.
  */
 export const BatchGetSkusRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 15);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 17);
 
 /**
  * Describes the message nakamise.catalog.v1.BatchGetSkusResponse.
  * Use `create(BatchGetSkusResponseSchema)` to create a new message.
  */
 export const BatchGetSkusResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 16);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 18);
 
 /**
  * Describes the message nakamise.catalog.v1.CreateProductRequest.
  * Use `create(CreateProductRequestSchema)` to create a new message.
  */
 export const CreateProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 17);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 19);
 
 /**
  * Describes the message nakamise.catalog.v1.CreateProductResponse.
  * Use `create(CreateProductResponseSchema)` to create a new message.
  */
 export const CreateProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 18);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 20);
 
 /**
  * Describes the message nakamise.catalog.v1.UpdateProductRequest.
  * Use `create(UpdateProductRequestSchema)` to create a new message.
  */
 export const UpdateProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 19);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 21);
 
 /**
  * Describes the message nakamise.catalog.v1.UpdateProductResponse.
  * Use `create(UpdateProductResponseSchema)` to create a new message.
  */
 export const UpdateProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 20);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 22);
 
 /**
  * Describes the message nakamise.catalog.v1.GetProductRequest.
  * Use `create(GetProductRequestSchema)` to create a new message.
  */
 export const GetProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 21);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 23);
 
 /**
  * Describes the message nakamise.catalog.v1.GetProductResponse.
  * Use `create(GetProductResponseSchema)` to create a new message.
  */
 export const GetProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 22);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 24);
 
 /**
  * Describes the message nakamise.catalog.v1.ListProductsRequest.
  * Use `create(ListProductsRequestSchema)` to create a new message.
  */
 export const ListProductsRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 23);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 25);
 
 /**
  * Describes the message nakamise.catalog.v1.ListProductsResponse.
  * Use `create(ListProductsResponseSchema)` to create a new message.
  */
 export const ListProductsResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 24);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 26);
 
 /**
  * Describes the message nakamise.catalog.v1.SubmitProductRequest.
  * Use `create(SubmitProductRequestSchema)` to create a new message.
  */
 export const SubmitProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 25);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 27);
 
 /**
  * Describes the message nakamise.catalog.v1.SubmitProductResponse.
  * Use `create(SubmitProductResponseSchema)` to create a new message.
  */
 export const SubmitProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 26);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 28);
 
 /**
  * Describes the message nakamise.catalog.v1.UnpublishProductRequest.
  * Use `create(UnpublishProductRequestSchema)` to create a new message.
  */
 export const UnpublishProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 27);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 29);
 
 /**
  * Describes the message nakamise.catalog.v1.UnpublishProductResponse.
  * Use `create(UnpublishProductResponseSchema)` to create a new message.
  */
 export const UnpublishProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 28);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 30);
 
 /**
  * Describes the message nakamise.catalog.v1.ArchiveProductRequest.
  * Use `create(ArchiveProductRequestSchema)` to create a new message.
  */
 export const ArchiveProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 29);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 31);
 
 /**
  * Describes the message nakamise.catalog.v1.ArchiveProductResponse.
  * Use `create(ArchiveProductResponseSchema)` to create a new message.
  */
 export const ArchiveProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 30);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 32);
 
 /**
  * Describes the message nakamise.catalog.v1.ListProductsForReviewRequest.
  * Use `create(ListProductsForReviewRequestSchema)` to create a new message.
  */
 export const ListProductsForReviewRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 31);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 33);
 
 /**
  * Describes the message nakamise.catalog.v1.ListProductsForReviewResponse.
  * Use `create(ListProductsForReviewResponseSchema)` to create a new message.
  */
 export const ListProductsForReviewResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 32);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 34);
 
 /**
  * Describes the message nakamise.catalog.v1.ApproveProductRequest.
  * Use `create(ApproveProductRequestSchema)` to create a new message.
  */
 export const ApproveProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 33);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 35);
 
 /**
  * Describes the message nakamise.catalog.v1.ApproveProductResponse.
  * Use `create(ApproveProductResponseSchema)` to create a new message.
  */
 export const ApproveProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 34);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 36);
 
 /**
  * Describes the message nakamise.catalog.v1.RejectProductRequest.
  * Use `create(RejectProductRequestSchema)` to create a new message.
  */
 export const RejectProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 35);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 37);
 
 /**
  * Describes the message nakamise.catalog.v1.RejectProductResponse.
  * Use `create(RejectProductResponseSchema)` to create a new message.
  */
 export const RejectProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 36);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 38);
 
 /**
  * Describes the message nakamise.catalog.v1.StopProductRequest.
  * Use `create(StopProductRequestSchema)` to create a new message.
  */
 export const StopProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 37);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 39);
 
 /**
  * Describes the message nakamise.catalog.v1.StopProductResponse.
  * Use `create(StopProductResponseSchema)` to create a new message.
  */
 export const StopProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 38);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 40);
 
 /**
  * Describes the message nakamise.catalog.v1.ReleaseProductRequest.
  * Use `create(ReleaseProductRequestSchema)` to create a new message.
  */
 export const ReleaseProductRequestSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 39);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 41);
 
 /**
  * Describes the message nakamise.catalog.v1.ReleaseProductResponse.
  * Use `create(ReleaseProductResponseSchema)` to create a new message.
  */
 export const ReleaseProductResponseSchema = /*@__PURE__*/
-  messageDesc(file_nakamise_catalog_v1_catalog_service, 40);
+  messageDesc(file_nakamise_catalog_v1_catalog_service, 42);
 
 /**
  * Describes the enum nakamise.catalog.v1.ProductStatus.
@@ -323,6 +337,18 @@ export const TaxCategorySchema = /*@__PURE__*/
  */
 export const TaxCategory = /*@__PURE__*/
   tsEnum(TaxCategorySchema);
+
+/**
+ * Describes the enum nakamise.catalog.v1.OptionKind.
+ */
+export const OptionKindSchema = /*@__PURE__*/
+  enumDesc(file_nakamise_catalog_v1_catalog_service, 2);
+
+/**
+ * @generated from enum nakamise.catalog.v1.OptionKind
+ */
+export const OptionKind = /*@__PURE__*/
+  tsEnum(OptionKindSchema);
 
 /**
  * 店舗ごとの商品と、全店舗で共通のカテゴリを扱う。

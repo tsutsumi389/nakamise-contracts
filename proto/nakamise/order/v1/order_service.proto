@@ -30,6 +30,7 @@ service OrderService {
   // 店舗が発送の準備を始める前の店舗別注文を取り消す。その店舗の分だけを返金する。
   rpc CancelSellerOrder(CancelSellerOrderRequest) returns (CancelSellerOrderResponse);
   // 発送された商品の返品を申し込む。店舗が承認してから、商品を送り返す。
+  // 文字を入れた商品は、お客さまの都合（CHANGED_MIND）では返品できない。
   // 1つの店舗別注文で、同時に進められる返品は1件。配達が済んでから14日まで申し込める。
   rpc RequestReturn(RequestReturnRequest) returns (RequestReturnResponse);
 
@@ -59,6 +60,27 @@ enum CartIssue {
   CART_ISSUE_OUT_OF_STOCK = 2;
   // 在庫はあるが、数量に足りない。
   CART_ISSUE_INSUFFICIENT_STOCK = 3;
+  // 商品の選択肢が変わったか、必要なものを選んでいない。カートから外して、入れ直してもらう。
+  CART_ISSUE_OPTIONS_CHANGED = 4;
+}
+
+// 商品の選択肢（nakamise.catalog.v1.ProductOption）への答え。
+message OptionAnswer {
+  // 選択肢の名前。
+  string option = 1;
+  // 選んだものの名前か、入力した文字。
+  string value = 2;
+  // 1点ごとに加わる税込みの額。返すときだけ入る。
+  int64 extra_yen = 3;
+  // 入力した文字のとき true。返すときだけ入る。
+  bool text = 4;
+}
+
+// 明細のうち、同じ答えの分。
+message Customization {
+  int64 quantity = 1;
+  // 選ばなかった選択肢は入らない。空のこともある。
+  repeated OptionAnswer answers = 2;
 }
 
 message CartLine {
@@ -73,6 +95,10 @@ message CartLine {
   CartIssue issue = 8;
   // issue が INSUFFICIENT_STOCK のときの、いま買える数。
   int64 available = 9;
+  // 選んだことと、その数。数の合計は quantity と同じ。何も選んでいなければ空。
+  repeated Customization customizations = 10;
+  // 選んだことで加わる額の合計。明細の額は unit_price_yen × quantity + options_yen。
+  int64 options_yen = 11;
 }
 
 message CartShop {
@@ -249,11 +275,15 @@ message OrderLine {
   string image_url = 5;
   int64 unit_price_yen = 6;
   int64 quantity = 7;
-  // unit_price_yen × quantity。値引きの前の額。
+  // unit_price_yen × quantity + options_yen。値引きの前の額。
   int64 amount_yen = 8;
   nakamise.catalog.v1.TaxCategory tax_category = 9;
   // 店舗が負担する値引きのうち、この明細の分。
   int64 discount_yen = 10;
+  // 選んだことと、その数。人の名前を含むことがあるため、イベントには入れない。
+  repeated Customization customizations = 11;
+  // 選んだことで加わった額の合計。消費税は、商品の区分にかかわらず標準税率で計算する。
+  int64 options_yen = 12;
 }
 
 // 税率ごとの内訳。端数の処理は、店舗別注文と税率の組ごとに1回だけ行う。
@@ -345,6 +375,9 @@ message SetCartItemRequest {
   string sku_id = 1;
   // 0 から 99。
   int64 quantity = 2;
+  // 選んだことと、その数。いまあるものと置き換える。数の合計は quantity と同じにする。
+  // 空なら、すべて何も選ばなかったものとする。
+  repeated Customization customizations = 3;
 }
 
 message SetCartItemResponse {
@@ -371,6 +404,8 @@ message PlaceOrderRequest {
 message PlaceOrderLine {
   string sku_id = 1;
   int64 quantity = 2;
+  // カートで返したものをそのまま入れる。
+  repeated Customization customizations = 3;
 }
 
 message PlaceOrderResponse {
