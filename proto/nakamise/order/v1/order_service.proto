@@ -86,6 +86,8 @@ message CartShop {
   int64 total_yen = 6;
   // 店舗が負担するクーポンの値引き。
   int64 discount_yen = 7;
+  // いま注文すると、遅くともこの日に発送する。日本時間の YYYY-MM-DD。店舗が日数を約束していなければ空。
+  string ship_by = 8;
 }
 
 message Cart {
@@ -293,6 +295,8 @@ message SellerOrder {
   int64 mall_discount_yen = 18;
   // 使ったポイント。
   int64 points = 19;
+  // 注文したときに約束した、発送の期限。日本時間の YYYY-MM-DD。約束がなければ空。
+  string ship_by = 20;
 }
 
 message Order {

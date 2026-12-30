@@ -49,6 +49,9 @@ const (
 	// SellerServiceSetShippingRuleProcedure is the fully-qualified name of the SellerService's
 	// SetShippingRule RPC.
 	SellerServiceSetShippingRuleProcedure = "/nakamise.seller.v1.SellerService/SetShippingRule"
+	// SellerServiceSetShippingScheduleProcedure is the fully-qualified name of the SellerService's
+	// SetShippingSchedule RPC.
+	SellerServiceSetShippingScheduleProcedure = "/nakamise.seller.v1.SellerService/SetShippingSchedule"
 	// SellerServiceSuspendShopProcedure is the fully-qualified name of the SellerService's SuspendShop
 	// RPC.
 	SellerServiceSuspendShopProcedure = "/nakamise.seller.v1.SellerService/SuspendShop"
@@ -84,6 +87,8 @@ type SellerServiceClient interface {
 	UpdateShopProfile(context.Context, *connect.Request[v1.UpdateShopProfileRequest]) (*connect.Response[v1.UpdateShopProfileResponse], error)
 	// 送料の決まりを置き換える。
 	SetShippingRule(context.Context, *connect.Request[v1.SetShippingRuleRequest]) (*connect.Response[v1.SetShippingRuleResponse], error)
+	// 発送までの日数と休業日を置き換える。
+	SetShippingSchedule(context.Context, *connect.Request[v1.SetShippingScheduleRequest]) (*connect.Response[v1.SetShippingScheduleResponse], error)
 	// 営業を休止する。運営が休止した店舗は、運営だけが再開できる。
 	SuspendShop(context.Context, *connect.Request[v1.SuspendShopRequest]) (*connect.Response[v1.SuspendShopResponse], error)
 	ResumeShop(context.Context, *connect.Request[v1.ResumeShopRequest]) (*connect.Response[v1.ResumeShopResponse], error)
@@ -147,6 +152,12 @@ func NewSellerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(sellerServiceMethods.ByName("SetShippingRule")),
 			connect.WithClientOptions(opts...),
 		),
+		setShippingSchedule: connect.NewClient[v1.SetShippingScheduleRequest, v1.SetShippingScheduleResponse](
+			httpClient,
+			baseURL+SellerServiceSetShippingScheduleProcedure,
+			connect.WithSchema(sellerServiceMethods.ByName("SetShippingSchedule")),
+			connect.WithClientOptions(opts...),
+		),
 		suspendShop: connect.NewClient[v1.SuspendShopRequest, v1.SuspendShopResponse](
 			httpClient,
 			baseURL+SellerServiceSuspendShopProcedure,
@@ -195,19 +206,20 @@ func NewSellerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 
 // sellerServiceClient implements SellerServiceClient.
 type sellerServiceClient struct {
-	applyShop         *connect.Client[v1.ApplyShopRequest, v1.ApplyShopResponse]
-	listMyShops       *connect.Client[v1.ListMyShopsRequest, v1.ListMyShopsResponse]
-	getShop           *connect.Client[v1.GetShopRequest, v1.GetShopResponse]
-	getPublicShop     *connect.Client[v1.GetPublicShopRequest, v1.GetPublicShopResponse]
-	updateShopProfile *connect.Client[v1.UpdateShopProfileRequest, v1.UpdateShopProfileResponse]
-	setShippingRule   *connect.Client[v1.SetShippingRuleRequest, v1.SetShippingRuleResponse]
-	suspendShop       *connect.Client[v1.SuspendShopRequest, v1.SuspendShopResponse]
-	resumeShop        *connect.Client[v1.ResumeShopRequest, v1.ResumeShopResponse]
-	closeShop         *connect.Client[v1.CloseShopRequest, v1.CloseShopResponse]
-	listShops         *connect.Client[v1.ListShopsRequest, v1.ListShopsResponse]
-	approveShop       *connect.Client[v1.ApproveShopRequest, v1.ApproveShopResponse]
-	rejectShop        *connect.Client[v1.RejectShopRequest, v1.RejectShopResponse]
-	setCommissionRate *connect.Client[v1.SetCommissionRateRequest, v1.SetCommissionRateResponse]
+	applyShop           *connect.Client[v1.ApplyShopRequest, v1.ApplyShopResponse]
+	listMyShops         *connect.Client[v1.ListMyShopsRequest, v1.ListMyShopsResponse]
+	getShop             *connect.Client[v1.GetShopRequest, v1.GetShopResponse]
+	getPublicShop       *connect.Client[v1.GetPublicShopRequest, v1.GetPublicShopResponse]
+	updateShopProfile   *connect.Client[v1.UpdateShopProfileRequest, v1.UpdateShopProfileResponse]
+	setShippingRule     *connect.Client[v1.SetShippingRuleRequest, v1.SetShippingRuleResponse]
+	setShippingSchedule *connect.Client[v1.SetShippingScheduleRequest, v1.SetShippingScheduleResponse]
+	suspendShop         *connect.Client[v1.SuspendShopRequest, v1.SuspendShopResponse]
+	resumeShop          *connect.Client[v1.ResumeShopRequest, v1.ResumeShopResponse]
+	closeShop           *connect.Client[v1.CloseShopRequest, v1.CloseShopResponse]
+	listShops           *connect.Client[v1.ListShopsRequest, v1.ListShopsResponse]
+	approveShop         *connect.Client[v1.ApproveShopRequest, v1.ApproveShopResponse]
+	rejectShop          *connect.Client[v1.RejectShopRequest, v1.RejectShopResponse]
+	setCommissionRate   *connect.Client[v1.SetCommissionRateRequest, v1.SetCommissionRateResponse]
 }
 
 // ApplyShop calls nakamise.seller.v1.SellerService.ApplyShop.
@@ -238,6 +250,11 @@ func (c *sellerServiceClient) UpdateShopProfile(ctx context.Context, req *connec
 // SetShippingRule calls nakamise.seller.v1.SellerService.SetShippingRule.
 func (c *sellerServiceClient) SetShippingRule(ctx context.Context, req *connect.Request[v1.SetShippingRuleRequest]) (*connect.Response[v1.SetShippingRuleResponse], error) {
 	return c.setShippingRule.CallUnary(ctx, req)
+}
+
+// SetShippingSchedule calls nakamise.seller.v1.SellerService.SetShippingSchedule.
+func (c *sellerServiceClient) SetShippingSchedule(ctx context.Context, req *connect.Request[v1.SetShippingScheduleRequest]) (*connect.Response[v1.SetShippingScheduleResponse], error) {
+	return c.setShippingSchedule.CallUnary(ctx, req)
 }
 
 // SuspendShop calls nakamise.seller.v1.SellerService.SuspendShop.
@@ -289,6 +306,8 @@ type SellerServiceHandler interface {
 	UpdateShopProfile(context.Context, *connect.Request[v1.UpdateShopProfileRequest]) (*connect.Response[v1.UpdateShopProfileResponse], error)
 	// 送料の決まりを置き換える。
 	SetShippingRule(context.Context, *connect.Request[v1.SetShippingRuleRequest]) (*connect.Response[v1.SetShippingRuleResponse], error)
+	// 発送までの日数と休業日を置き換える。
+	SetShippingSchedule(context.Context, *connect.Request[v1.SetShippingScheduleRequest]) (*connect.Response[v1.SetShippingScheduleResponse], error)
 	// 営業を休止する。運営が休止した店舗は、運営だけが再開できる。
 	SuspendShop(context.Context, *connect.Request[v1.SuspendShopRequest]) (*connect.Response[v1.SuspendShopResponse], error)
 	ResumeShop(context.Context, *connect.Request[v1.ResumeShopRequest]) (*connect.Response[v1.ResumeShopResponse], error)
@@ -348,6 +367,12 @@ func NewSellerServiceHandler(svc SellerServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(sellerServiceMethods.ByName("SetShippingRule")),
 		connect.WithHandlerOptions(opts...),
 	)
+	sellerServiceSetShippingScheduleHandler := connect.NewUnaryHandler(
+		SellerServiceSetShippingScheduleProcedure,
+		svc.SetShippingSchedule,
+		connect.WithSchema(sellerServiceMethods.ByName("SetShippingSchedule")),
+		connect.WithHandlerOptions(opts...),
+	)
 	sellerServiceSuspendShopHandler := connect.NewUnaryHandler(
 		SellerServiceSuspendShopProcedure,
 		svc.SuspendShop,
@@ -405,6 +430,8 @@ func NewSellerServiceHandler(svc SellerServiceHandler, opts ...connect.HandlerOp
 			sellerServiceUpdateShopProfileHandler.ServeHTTP(w, r)
 		case SellerServiceSetShippingRuleProcedure:
 			sellerServiceSetShippingRuleHandler.ServeHTTP(w, r)
+		case SellerServiceSetShippingScheduleProcedure:
+			sellerServiceSetShippingScheduleHandler.ServeHTTP(w, r)
 		case SellerServiceSuspendShopProcedure:
 			sellerServiceSuspendShopHandler.ServeHTTP(w, r)
 		case SellerServiceResumeShopProcedure:
@@ -450,6 +477,10 @@ func (UnimplementedSellerServiceHandler) UpdateShopProfile(context.Context, *con
 
 func (UnimplementedSellerServiceHandler) SetShippingRule(context.Context, *connect.Request[v1.SetShippingRuleRequest]) (*connect.Response[v1.SetShippingRuleResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.seller.v1.SellerService.SetShippingRule is not implemented"))
+}
+
+func (UnimplementedSellerServiceHandler) SetShippingSchedule(context.Context, *connect.Request[v1.SetShippingScheduleRequest]) (*connect.Response[v1.SetShippingScheduleResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.seller.v1.SellerService.SetShippingSchedule is not implemented"))
 }
 
 func (UnimplementedSellerServiceHandler) SuspendShop(context.Context, *connect.Request[v1.SuspendShopRequest]) (*connect.Response[v1.SuspendShopResponse], error) {

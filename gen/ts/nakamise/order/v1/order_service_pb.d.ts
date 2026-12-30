@@ -116,6 +116,13 @@ export declare type CartShop = Message<"nakamise.order.v1.CartShop"> & {
    * @generated from field: int64 discount_yen = 7;
    */
   discountYen: bigint;
+
+  /**
+   * いま注文すると、遅くともこの日に発送する。日本時間の YYYY-MM-DD。店舗が日数を約束していなければ空。
+   *
+   * @generated from field: string ship_by = 8;
+   */
+  shipBy: string;
 };
 
 /**
@@ -617,6 +624,13 @@ export declare type SellerOrder = Message<"nakamise.order.v1.SellerOrder"> & {
    * @generated from field: int64 points = 19;
    */
   points: bigint;
+
+  /**
+   * 注文したときに約束した、発送の期限。日本時間の YYYY-MM-DD。約束がなければ空。
+   *
+   * @generated from field: string ship_by = 20;
+   */
+  shipBy: string;
 };
 
 /**

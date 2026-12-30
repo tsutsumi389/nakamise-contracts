@@ -606,7 +606,9 @@ type CartShop struct {
 	// items_total_yen + shipping_fee_yen - discount_yen。
 	TotalYen int64 `protobuf:"varint,6,opt,name=total_yen,json=totalYen,proto3" json:"total_yen,omitempty"`
 	// 店舗が負担するクーポンの値引き。
-	DiscountYen   int64 `protobuf:"varint,7,opt,name=discount_yen,json=discountYen,proto3" json:"discount_yen,omitempty"`
+	DiscountYen int64 `protobuf:"varint,7,opt,name=discount_yen,json=discountYen,proto3" json:"discount_yen,omitempty"`
+	// いま注文すると、遅くともこの日に発送する。日本時間の YYYY-MM-DD。店舗が日数を約束していなければ空。
+	ShipBy        string `protobuf:"bytes,8,opt,name=ship_by,json=shipBy,proto3" json:"ship_by,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -688,6 +690,13 @@ func (x *CartShop) GetDiscountYen() int64 {
 		return x.DiscountYen
 	}
 	return 0
+}
+
+func (x *CartShop) GetShipBy() string {
+	if x != nil {
+		return x.ShipBy
+	}
+	return ""
 }
 
 type Cart struct {
@@ -1386,7 +1395,9 @@ type SellerOrder struct {
 	// モールが負担するクーポンの値引き。
 	MallDiscountYen int64 `protobuf:"varint,18,opt,name=mall_discount_yen,json=mallDiscountYen,proto3" json:"mall_discount_yen,omitempty"`
 	// 使ったポイント。
-	Points        int64 `protobuf:"varint,19,opt,name=points,proto3" json:"points,omitempty"`
+	Points int64 `protobuf:"varint,19,opt,name=points,proto3" json:"points,omitempty"`
+	// 注文したときに約束した、発送の期限。日本時間の YYYY-MM-DD。約束がなければ空。
+	ShipBy        string `protobuf:"bytes,20,opt,name=ship_by,json=shipBy,proto3" json:"ship_by,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1552,6 +1563,13 @@ func (x *SellerOrder) GetPoints() int64 {
 		return x.Points
 	}
 	return 0
+}
+
+func (x *SellerOrder) GetShipBy() string {
+	if x != nil {
+		return x.ShipBy
+	}
+	return ""
 }
 
 type Order struct {
@@ -3420,7 +3438,7 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\x0eunit_price_yen\x18\x06 \x01(\x03R\funitPriceYen\x12\x1a\n" +
 	"\bquantity\x18\a \x01(\x03R\bquantity\x122\n" +
 	"\x05issue\x18\b \x01(\x0e2\x1c.nakamise.order.v1.CartIssueR\x05issue\x12\x1c\n" +
-	"\tavailable\x18\t \x01(\x03R\tavailable\"\x85\x02\n" +
+	"\tavailable\x18\t \x01(\x03R\tavailable\"\x9e\x02\n" +
 	"\bCartShop\x12\x17\n" +
 	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12\x1b\n" +
 	"\tshop_name\x18\x02 \x01(\tR\bshopName\x121\n" +
@@ -3428,7 +3446,8 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\x0fitems_total_yen\x18\x04 \x01(\x03R\ritemsTotalYen\x12(\n" +
 	"\x10shipping_fee_yen\x18\x05 \x01(\x03R\x0eshippingFeeYen\x12\x1b\n" +
 	"\ttotal_yen\x18\x06 \x01(\x03R\btotalYen\x12!\n" +
-	"\fdiscount_yen\x18\a \x01(\x03R\vdiscountYen\"\x88\x03\n" +
+	"\fdiscount_yen\x18\a \x01(\x03R\vdiscountYen\x12\x17\n" +
+	"\aship_by\x18\b \x01(\tR\x06shipBy\"\x88\x03\n" +
 	"\x04Cart\x121\n" +
 	"\x05shops\x18\x01 \x03(\v2\x1b.nakamise.order.v1.CartShopR\x05shops\x12\x1b\n" +
 	"\ttotal_yen\x18\x02 \x01(\x03R\btotalYen\x12\x1c\n" +
@@ -3498,7 +3517,7 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"\brate_bps\x18\x02 \x01(\x05R\arateBps\x12\x1f\n" +
 	"\vtaxable_yen\x18\x03 \x01(\x03R\n" +
 	"taxableYen\x12\x17\n" +
-	"\atax_yen\x18\x04 \x01(\x03R\x06taxYen\"\x86\x06\n" +
+	"\atax_yen\x18\x04 \x01(\x03R\x06taxYen\"\x9f\x06\n" +
 	"\vSellerOrder\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\ashop_id\x18\x02 \x01(\tR\x06shopId\x12\x1b\n" +
@@ -3524,7 +3543,8 @@ const file_nakamise_order_v1_order_service_proto_rawDesc = "" +
 	"returnable\x12!\n" +
 	"\fdiscount_yen\x18\x11 \x01(\x03R\vdiscountYen\x12*\n" +
 	"\x11mall_discount_yen\x18\x12 \x01(\x03R\x0fmallDiscountYen\x12\x16\n" +
-	"\x06points\x18\x13 \x01(\x03R\x06points\"\xe5\x03\n" +
+	"\x06points\x18\x13 \x01(\x03R\x06points\x12\x17\n" +
+	"\aship_by\x18\x14 \x01(\tR\x06shipBy\"\xe5\x03\n" +
 	"\x05Order\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06number\x18\x02 \x01(\tR\x06number\x126\n" +
