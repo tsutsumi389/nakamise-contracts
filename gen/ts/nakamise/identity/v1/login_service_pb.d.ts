@@ -163,6 +163,14 @@ export declare type CompleteLoginResponse = Message<"nakamise.identity.v1.Comple
    * @generated from field: nakamise.identity.v1.Viewer viewer = 3;
    */
   viewer?: Viewer | undefined;
+
+  /**
+   * 二段階認証の設定が要るときだけ入り、ほかの値は空になる。
+   * StartLogin の返事と同じように、利用者を移して、戻った後に CompleteLogin を呼び直す。
+   *
+   * @generated from field: nakamise.identity.v1.StartLoginResponse second_factor = 4;
+   */
+  secondFactor?: StartLoginResponse | undefined;
 };
 
 /**
@@ -296,6 +304,7 @@ export declare const LoginService: GenService<{
   /**
    * ログイン画面から戻った後に、ログインを終える。
    * 運営の画面では、運営スタッフとして登録のない人は PERMISSION_DENIED になる。
+   * 運営スタッフが二段階認証を済ませていないときは、ログインを終えずに second_factor を返す。
    *
    * @generated from rpc nakamise.identity.v1.LoginService.CompleteLogin
    */

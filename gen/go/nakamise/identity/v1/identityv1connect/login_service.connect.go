@@ -53,6 +53,7 @@ type LoginServiceClient interface {
 	StartLogin(context.Context, *connect.Request[v1.StartLoginRequest]) (*connect.Response[v1.StartLoginResponse], error)
 	// ログイン画面から戻った後に、ログインを終える。
 	// 運営の画面では、運営スタッフとして登録のない人は PERMISSION_DENIED になる。
+	// 運営スタッフが二段階認証を済ませていないときは、ログインを終えずに second_factor を返す。
 	CompleteLogin(context.Context, *connect.Request[v1.CompleteLoginRequest]) (*connect.Response[v1.CompleteLoginResponse], error)
 	// API を呼ぶための、短い期限のトークンを出す。所属する店舗や役割の変更は、出し直したときに反映する。
 	// ログインが切れているときは UNAUTHENTICATED になる。
@@ -147,6 +148,7 @@ type LoginServiceHandler interface {
 	StartLogin(context.Context, *connect.Request[v1.StartLoginRequest]) (*connect.Response[v1.StartLoginResponse], error)
 	// ログイン画面から戻った後に、ログインを終える。
 	// 運営の画面では、運営スタッフとして登録のない人は PERMISSION_DENIED になる。
+	// 運営スタッフが二段階認証を済ませていないときは、ログインを終えずに second_factor を返す。
 	CompleteLogin(context.Context, *connect.Request[v1.CompleteLoginRequest]) (*connect.Response[v1.CompleteLoginResponse], error)
 	// API を呼ぶための、短い期限のトークンを出す。所属する店舗や役割の変更は、出し直したときに反映する。
 	// ログインが切れているときは UNAUTHENTICATED になる。

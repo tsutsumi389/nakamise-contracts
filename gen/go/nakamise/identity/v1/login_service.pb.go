@@ -315,9 +315,12 @@ func (x *CompleteLoginRequest) GetState() string {
 type CompleteLoginResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ログインを続けるための値。ブラウザーのスクリプトから読めない場所に置く。
-	SessionToken  string       `protobuf:"bytes,1,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
-	AccessToken   *AccessToken `protobuf:"bytes,2,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
-	Viewer        *Viewer      `protobuf:"bytes,3,opt,name=viewer,proto3" json:"viewer,omitempty"`
+	SessionToken string       `protobuf:"bytes,1,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	AccessToken  *AccessToken `protobuf:"bytes,2,opt,name=access_token,json=accessToken,proto3" json:"access_token,omitempty"`
+	Viewer       *Viewer      `protobuf:"bytes,3,opt,name=viewer,proto3" json:"viewer,omitempty"`
+	// 二段階認証の設定が要るときだけ入り、ほかの値は空になる。
+	// StartLogin の返事と同じように、利用者を移して、戻った後に CompleteLogin を呼び直す。
+	SecondFactor  *StartLoginResponse `protobuf:"bytes,4,opt,name=second_factor,json=secondFactor,proto3" json:"second_factor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -369,6 +372,13 @@ func (x *CompleteLoginResponse) GetAccessToken() *AccessToken {
 func (x *CompleteLoginResponse) GetViewer() *Viewer {
 	if x != nil {
 		return x.Viewer
+	}
+	return nil
+}
+
+func (x *CompleteLoginResponse) GetSecondFactor() *StartLoginResponse {
+	if x != nil {
+		return x.SecondFactor
 	}
 	return nil
 }
@@ -672,11 +682,12 @@ const file_nakamise_identity_v1_login_service_proto_rawDesc = "" +
 	"\vlogin_token\x18\x01 \x01(\tR\n" +
 	"loginToken\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x14\n" +
-	"\x05state\x18\x03 \x01(\tR\x05state\"\xb8\x01\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\"\x87\x02\n" +
 	"\x15CompleteLoginResponse\x12#\n" +
 	"\rsession_token\x18\x01 \x01(\tR\fsessionToken\x12D\n" +
 	"\faccess_token\x18\x02 \x01(\v2!.nakamise.identity.v1.AccessTokenR\vaccessToken\x124\n" +
-	"\x06viewer\x18\x03 \x01(\v2\x1c.nakamise.identity.v1.ViewerR\x06viewer\"8\n" +
+	"\x06viewer\x18\x03 \x01(\v2\x1c.nakamise.identity.v1.ViewerR\x06viewer\x12M\n" +
+	"\rsecond_factor\x18\x04 \x01(\v2(.nakamise.identity.v1.StartLoginResponseR\fsecondFactor\"8\n" +
 	"\x11IssueTokenRequest\x12#\n" +
 	"\rsession_token\x18\x01 \x01(\tR\fsessionToken\"\x90\x01\n" +
 	"\x12IssueTokenResponse\x12D\n" +
@@ -733,24 +744,25 @@ var file_nakamise_identity_v1_login_service_proto_depIdxs = []int32{
 	12, // 0: nakamise.identity.v1.AccessToken.expires_at:type_name -> google.protobuf.Timestamp
 	1,  // 1: nakamise.identity.v1.CompleteLoginResponse.access_token:type_name -> nakamise.identity.v1.AccessToken
 	0,  // 2: nakamise.identity.v1.CompleteLoginResponse.viewer:type_name -> nakamise.identity.v1.Viewer
-	1,  // 3: nakamise.identity.v1.IssueTokenResponse.access_token:type_name -> nakamise.identity.v1.AccessToken
-	0,  // 4: nakamise.identity.v1.IssueTokenResponse.viewer:type_name -> nakamise.identity.v1.Viewer
-	1,  // 5: nakamise.identity.v1.IssueGuestTokenResponse.access_token:type_name -> nakamise.identity.v1.AccessToken
-	2,  // 6: nakamise.identity.v1.LoginService.StartLogin:input_type -> nakamise.identity.v1.StartLoginRequest
-	4,  // 7: nakamise.identity.v1.LoginService.CompleteLogin:input_type -> nakamise.identity.v1.CompleteLoginRequest
-	6,  // 8: nakamise.identity.v1.LoginService.IssueToken:input_type -> nakamise.identity.v1.IssueTokenRequest
-	8,  // 9: nakamise.identity.v1.LoginService.Logout:input_type -> nakamise.identity.v1.LogoutRequest
-	10, // 10: nakamise.identity.v1.LoginService.IssueGuestToken:input_type -> nakamise.identity.v1.IssueGuestTokenRequest
-	3,  // 11: nakamise.identity.v1.LoginService.StartLogin:output_type -> nakamise.identity.v1.StartLoginResponse
-	5,  // 12: nakamise.identity.v1.LoginService.CompleteLogin:output_type -> nakamise.identity.v1.CompleteLoginResponse
-	7,  // 13: nakamise.identity.v1.LoginService.IssueToken:output_type -> nakamise.identity.v1.IssueTokenResponse
-	9,  // 14: nakamise.identity.v1.LoginService.Logout:output_type -> nakamise.identity.v1.LogoutResponse
-	11, // 15: nakamise.identity.v1.LoginService.IssueGuestToken:output_type -> nakamise.identity.v1.IssueGuestTokenResponse
-	11, // [11:16] is the sub-list for method output_type
-	6,  // [6:11] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	3,  // 3: nakamise.identity.v1.CompleteLoginResponse.second_factor:type_name -> nakamise.identity.v1.StartLoginResponse
+	1,  // 4: nakamise.identity.v1.IssueTokenResponse.access_token:type_name -> nakamise.identity.v1.AccessToken
+	0,  // 5: nakamise.identity.v1.IssueTokenResponse.viewer:type_name -> nakamise.identity.v1.Viewer
+	1,  // 6: nakamise.identity.v1.IssueGuestTokenResponse.access_token:type_name -> nakamise.identity.v1.AccessToken
+	2,  // 7: nakamise.identity.v1.LoginService.StartLogin:input_type -> nakamise.identity.v1.StartLoginRequest
+	4,  // 8: nakamise.identity.v1.LoginService.CompleteLogin:input_type -> nakamise.identity.v1.CompleteLoginRequest
+	6,  // 9: nakamise.identity.v1.LoginService.IssueToken:input_type -> nakamise.identity.v1.IssueTokenRequest
+	8,  // 10: nakamise.identity.v1.LoginService.Logout:input_type -> nakamise.identity.v1.LogoutRequest
+	10, // 11: nakamise.identity.v1.LoginService.IssueGuestToken:input_type -> nakamise.identity.v1.IssueGuestTokenRequest
+	3,  // 12: nakamise.identity.v1.LoginService.StartLogin:output_type -> nakamise.identity.v1.StartLoginResponse
+	5,  // 13: nakamise.identity.v1.LoginService.CompleteLogin:output_type -> nakamise.identity.v1.CompleteLoginResponse
+	7,  // 14: nakamise.identity.v1.LoginService.IssueToken:output_type -> nakamise.identity.v1.IssueTokenResponse
+	9,  // 15: nakamise.identity.v1.LoginService.Logout:output_type -> nakamise.identity.v1.LogoutResponse
+	11, // 16: nakamise.identity.v1.LoginService.IssueGuestToken:output_type -> nakamise.identity.v1.IssueGuestTokenResponse
+	12, // [12:17] is the sub-list for method output_type
+	7,  // [7:12] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_identity_v1_login_service_proto_init() }
