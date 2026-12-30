@@ -12,6 +12,15 @@ service SearchService {
   rpc ListRelatedProducts(ListRelatedProductsRequest) returns (ListRelatedProductsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  // 見た商品やカートの商品など、いくつかの商品をもとに、近い商品を返す。
+  // 一緒に買われている商品と、同じカテゴリの商品から、在庫のあるものだけを選ぶ。もとの商品は返さない。
+  rpc ListRecommendedProducts(ListRecommendedProductsRequest) returns (ListRecommendedProductsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // IDで選んだ商品を、渡した順で返す。公開していない商品と、営業していない店舗の商品は除く。
+  rpc BatchGetProducts(BatchGetProductsRequest) returns (BatchGetProductsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
 }
 
 enum SortOrder {
@@ -81,5 +90,26 @@ message ListRelatedProductsRequest {
 }
 
 message ListRelatedProductsResponse {
+  repeated ProductHit products = 1;
+}
+
+message ListRecommendedProductsRequest {
+  // もとにする商品。先にあるものほど重くみる。20件まで。
+  // 空なら、直近90日に売れた商品を、売れた数の順で返す。
+  repeated string product_ids = 1;
+  // 返す件数。0 のときは 8、上限は 20。
+  int32 limit = 2;
+}
+
+message ListRecommendedProductsResponse {
+  repeated ProductHit products = 1;
+}
+
+message BatchGetProductsRequest {
+  // 100件まで。同じIDは1回だけ返す。
+  repeated string product_ids = 1;
+}
+
+message BatchGetProductsResponse {
   repeated ProductHit products = 1;
 }

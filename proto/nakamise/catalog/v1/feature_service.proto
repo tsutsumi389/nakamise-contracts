@@ -1,0 +1,199 @@
+syntax = "proto3";
+
+package nakamise.catalog.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 運営が目的や季節ごとに商品を選んで見せる、特集を扱う。
+service FeatureService {
+  // 以下は誰でも使える。いま公開している特集だけを、見せる順に返す。
+  rpc ListPublicFeatures(ListPublicFeaturesRequest) returns (ListPublicFeaturesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // お客さまが買えない状態の商品と、商品がなくなった段は除いて返す。
+  rpc GetPublicFeature(GetPublicFeatureRequest) returns (GetPublicFeatureResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // 以下は運営だけが使える。特集を、新しく作った順に返す。
+  rpc ListFeatures(ListFeaturesRequest) returns (ListFeaturesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc GetFeature(GetFeatureRequest) returns (GetFeatureResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 特集を下書きで作る。お客さまにはまだ見えない。
+  rpc CreateFeature(CreateFeatureRequest) returns (CreateFeatureResponse);
+  // 特集の内容を置き換える。公開中なら、お客さまの画面もすぐに変わる。
+  rpc UpdateFeature(UpdateFeatureRequest) returns (UpdateFeatureResponse);
+  // 下書きを公開する。starts_at が先なら、その時刻から見える。お客さまに見せられる商品が3点以上要る。
+  rpc PublishFeature(PublishFeatureRequest) returns (PublishFeatureResponse);
+  // 公開をやめて下書きに戻す。
+  rpc UnpublishFeature(UnpublishFeatureRequest) returns (UnpublishFeatureResponse);
+  // 下書きを消す。元に戻せない。
+  rpc DeleteFeature(DeleteFeatureRequest) returns (DeleteFeatureResponse);
+}
+
+enum FeatureState {
+  FEATURE_STATE_UNSPECIFIED = 0;
+  FEATURE_STATE_DRAFT = 1;
+  // 公開を決めたが、始まる時刻の前。
+  FEATURE_STATE_SCHEDULED = 2;
+  // いまお客さまに見えている。
+  FEATURE_STATE_RUNNING = 3;
+  // 終わる時刻を過ぎた。
+  FEATURE_STATE_ENDED = 4;
+}
+
+message FeatureItem {
+  // 1つの特集に、同じ商品は1回だけ入れられる。
+  string product_id = 1;
+  // この特集で勧める理由。100文字まで。なければ空。
+  string comment = 2;
+}
+
+// 見出しと文と商品のまとまり。
+message FeatureSection {
+  // 60文字まで。段が1つだけなら空でもよい。
+  string heading = 1;
+  // 1000文字まで。なければ空。
+  string text = 2;
+  // 見せる順。1から20点。
+  repeated FeatureItem items = 3;
+}
+
+message FeatureContent {
+  // 40文字まで。
+  string title = 1;
+  // トップの入口と、特集の先頭に出す短い紹介。1から120文字。
+  string lead = 2;
+  // 入口と先頭に出す、https の画像URL。空なら、商品の画像を使う。
+  string image_url = 3;
+  // 1から10段。商品は全部で60点まで。
+  repeated FeatureSection sections = 4;
+  // 空なら、公開するとすぐに始まる。
+  google.protobuf.Timestamp starts_at = 5;
+  // 空なら、公開をやめるまで続く。
+  google.protobuf.Timestamp ends_at = 6;
+  // 大きいものから先に見せる。0 から 100。同じなら、始まりの新しいものが先。
+  int32 priority = 7;
+}
+
+// 特集に入れた商品の、いまの様子。
+message FeatureProduct {
+  string product_id = 1;
+  string shop_id = 2;
+  string name = 3;
+  // 1枚目の画像。なければ空。
+  string image_url = 4;
+  // 公開中で、店舗が営業中なら true。false の商品は、お客さまの特集に出ない。在庫は見ない。
+  bool visible = 5;
+}
+
+message Feature {
+  string id = 1;
+  FeatureState state = 2;
+  FeatureContent content = 3;
+  // content に入れた商品を、同じ順に返す。
+  repeated FeatureProduct products = 4;
+  // 変えるたびに増える番号。
+  int64 revision = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message FeatureSummary {
+  string id = 1;
+  string title = 2;
+  string lead = 3;
+  // 特集の画像があれば1枚。なければ、商品の画像を4枚まで。
+  repeated string image_urls = 4;
+  // 決まっていなければ空。
+  google.protobuf.Timestamp ends_at = 5;
+}
+
+message PublicFeature {
+  FeatureSummary summary = 1;
+  repeated FeatureSection sections = 2;
+}
+
+message ListPublicFeaturesRequest {
+  // 返す件数。0 のときは 20、上限は 50。
+  int32 limit = 1;
+}
+
+message ListPublicFeaturesResponse {
+  repeated FeatureSummary features = 1;
+}
+
+message GetPublicFeatureRequest {
+  string feature_id = 1;
+}
+
+message GetPublicFeatureResponse {
+  PublicFeature feature = 1;
+}
+
+message ListFeaturesRequest {
+  // 指定しないと、すべての状態を返す。
+  FeatureState state = 1;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListFeaturesResponse {
+  repeated Feature features = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+message GetFeatureRequest {
+  string feature_id = 1;
+}
+
+message GetFeatureResponse {
+  Feature feature = 1;
+}
+
+message CreateFeatureRequest {
+  FeatureContent content = 1;
+  string idempotency_key = 2;
+}
+
+message CreateFeatureResponse {
+  Feature feature = 1;
+}
+
+message UpdateFeatureRequest {
+  string feature_id = 1;
+  FeatureContent content = 2;
+  // 読み取ったときの revision。その後にほかの人かAIが変えていたら、ABORTED を返して何も変えない。
+  int64 revision = 3;
+}
+
+message UpdateFeatureResponse {
+  Feature feature = 1;
+}
+
+message PublishFeatureRequest {
+  string feature_id = 1;
+}
+
+message PublishFeatureResponse {
+  Feature feature = 1;
+}
+
+message UnpublishFeatureRequest {
+  string feature_id = 1;
+}
+
+message UnpublishFeatureResponse {
+  Feature feature = 1;
+}
+
+message DeleteFeatureRequest {
+  string feature_id = 1;
+}
+
+message DeleteFeatureResponse {}
