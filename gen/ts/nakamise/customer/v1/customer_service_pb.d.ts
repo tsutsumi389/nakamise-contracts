@@ -4,6 +4,7 @@
 
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
 
 /**
  * Describes the file nakamise/customer/v1/customer_service.proto.
@@ -257,7 +258,229 @@ export declare type SetDefaultAddressResponse = Message<"nakamise.customer.v1.Se
 export declare const SetDefaultAddressResponseSchema: GenMessage<SetDefaultAddressResponse>;
 
 /**
- * 会員の住所帳を扱う。呼び出した会員本人のものだけを扱う。
+ * お気に入りの商品。表示のための写しで、価格と在庫は少し遅れて反映される。
+ *
+ * @generated from message nakamise.customer.v1.Favorite
+ */
+export declare type Favorite = Message<"nakamise.customer.v1.Favorite"> & {
+  /**
+   * @generated from field: string product_id = 1;
+   */
+  productId: string;
+
+  /**
+   * @generated from field: string shop_id = 2;
+   */
+  shopId: string;
+
+  /**
+   * @generated from field: string shop_name = 3;
+   */
+  shopName: string;
+
+  /**
+   * @generated from field: string name = 4;
+   */
+  name: string;
+
+  /**
+   * 1枚目の画像。なければ空。
+   *
+   * @generated from field: string image_url = 5;
+   */
+  imageUrl: string;
+
+  /**
+   * 販売中のSKUの、いちばん安い価格と高い価格。
+   *
+   * @generated from field: int64 min_price_yen = 6;
+   */
+  minPriceYen: bigint;
+
+  /**
+   * @generated from field: int64 max_price_yen = 7;
+   */
+  maxPriceYen: bigint;
+
+  /**
+   * @generated from field: bool in_stock = 8;
+   */
+  inStock: boolean;
+
+  /**
+   * 公開をやめたか、店舗が営業していないときは false。商品の画面は開けない。
+   *
+   * @generated from field: bool available = 9;
+   */
+  available: boolean;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp added_at = 10;
+   */
+  addedAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message nakamise.customer.v1.Favorite.
+ * Use `create(FavoriteSchema)` to create a new message.
+ */
+export declare const FavoriteSchema: GenMessage<Favorite>;
+
+/**
+ * @generated from message nakamise.customer.v1.ListFavoritesRequest
+ */
+export declare type ListFavoritesRequest = Message<"nakamise.customer.v1.ListFavoritesRequest"> & {
+};
+
+/**
+ * Describes the message nakamise.customer.v1.ListFavoritesRequest.
+ * Use `create(ListFavoritesRequestSchema)` to create a new message.
+ */
+export declare const ListFavoritesRequestSchema: GenMessage<ListFavoritesRequest>;
+
+/**
+ * @generated from message nakamise.customer.v1.ListFavoritesResponse
+ */
+export declare type ListFavoritesResponse = Message<"nakamise.customer.v1.ListFavoritesResponse"> & {
+  /**
+   * @generated from field: repeated nakamise.customer.v1.Favorite favorites = 1;
+   */
+  favorites: Favorite[];
+
+  /**
+   * 再入荷と値下げの知らせを受け取るとき true。
+   *
+   * @generated from field: bool notice = 2;
+   */
+  notice: boolean;
+};
+
+/**
+ * Describes the message nakamise.customer.v1.ListFavoritesResponse.
+ * Use `create(ListFavoritesResponseSchema)` to create a new message.
+ */
+export declare const ListFavoritesResponseSchema: GenMessage<ListFavoritesResponse>;
+
+/**
+ * @generated from message nakamise.customer.v1.GetFavoriteRequest
+ */
+export declare type GetFavoriteRequest = Message<"nakamise.customer.v1.GetFavoriteRequest"> & {
+  /**
+   * @generated from field: string product_id = 1;
+   */
+  productId: string;
+};
+
+/**
+ * Describes the message nakamise.customer.v1.GetFavoriteRequest.
+ * Use `create(GetFavoriteRequestSchema)` to create a new message.
+ */
+export declare const GetFavoriteRequestSchema: GenMessage<GetFavoriteRequest>;
+
+/**
+ * @generated from message nakamise.customer.v1.GetFavoriteResponse
+ */
+export declare type GetFavoriteResponse = Message<"nakamise.customer.v1.GetFavoriteResponse"> & {
+  /**
+   * お気に入りに入っているとき true。
+   *
+   * @generated from field: bool favorite = 1;
+   */
+  favorite: boolean;
+};
+
+/**
+ * Describes the message nakamise.customer.v1.GetFavoriteResponse.
+ * Use `create(GetFavoriteResponseSchema)` to create a new message.
+ */
+export declare const GetFavoriteResponseSchema: GenMessage<GetFavoriteResponse>;
+
+/**
+ * @generated from message nakamise.customer.v1.AddFavoriteRequest
+ */
+export declare type AddFavoriteRequest = Message<"nakamise.customer.v1.AddFavoriteRequest"> & {
+  /**
+   * @generated from field: string product_id = 1;
+   */
+  productId: string;
+};
+
+/**
+ * Describes the message nakamise.customer.v1.AddFavoriteRequest.
+ * Use `create(AddFavoriteRequestSchema)` to create a new message.
+ */
+export declare const AddFavoriteRequestSchema: GenMessage<AddFavoriteRequest>;
+
+/**
+ * @generated from message nakamise.customer.v1.AddFavoriteResponse
+ */
+export declare type AddFavoriteResponse = Message<"nakamise.customer.v1.AddFavoriteResponse"> & {
+};
+
+/**
+ * Describes the message nakamise.customer.v1.AddFavoriteResponse.
+ * Use `create(AddFavoriteResponseSchema)` to create a new message.
+ */
+export declare const AddFavoriteResponseSchema: GenMessage<AddFavoriteResponse>;
+
+/**
+ * @generated from message nakamise.customer.v1.RemoveFavoriteRequest
+ */
+export declare type RemoveFavoriteRequest = Message<"nakamise.customer.v1.RemoveFavoriteRequest"> & {
+  /**
+   * @generated from field: string product_id = 1;
+   */
+  productId: string;
+};
+
+/**
+ * Describes the message nakamise.customer.v1.RemoveFavoriteRequest.
+ * Use `create(RemoveFavoriteRequestSchema)` to create a new message.
+ */
+export declare const RemoveFavoriteRequestSchema: GenMessage<RemoveFavoriteRequest>;
+
+/**
+ * @generated from message nakamise.customer.v1.RemoveFavoriteResponse
+ */
+export declare type RemoveFavoriteResponse = Message<"nakamise.customer.v1.RemoveFavoriteResponse"> & {
+};
+
+/**
+ * Describes the message nakamise.customer.v1.RemoveFavoriteResponse.
+ * Use `create(RemoveFavoriteResponseSchema)` to create a new message.
+ */
+export declare const RemoveFavoriteResponseSchema: GenMessage<RemoveFavoriteResponse>;
+
+/**
+ * @generated from message nakamise.customer.v1.SetFavoriteNoticeRequest
+ */
+export declare type SetFavoriteNoticeRequest = Message<"nakamise.customer.v1.SetFavoriteNoticeRequest"> & {
+  /**
+   * @generated from field: bool notice = 1;
+   */
+  notice: boolean;
+};
+
+/**
+ * Describes the message nakamise.customer.v1.SetFavoriteNoticeRequest.
+ * Use `create(SetFavoriteNoticeRequestSchema)` to create a new message.
+ */
+export declare const SetFavoriteNoticeRequestSchema: GenMessage<SetFavoriteNoticeRequest>;
+
+/**
+ * @generated from message nakamise.customer.v1.SetFavoriteNoticeResponse
+ */
+export declare type SetFavoriteNoticeResponse = Message<"nakamise.customer.v1.SetFavoriteNoticeResponse"> & {
+};
+
+/**
+ * Describes the message nakamise.customer.v1.SetFavoriteNoticeResponse.
+ * Use `create(SetFavoriteNoticeResponseSchema)` to create a new message.
+ */
+export declare const SetFavoriteNoticeResponseSchema: GenMessage<SetFavoriteNoticeResponse>;
+
+/**
+ * 会員の住所帳とお気に入りを扱う。呼び出した会員本人のものだけを扱う。
  *
  * @generated from service nakamise.customer.v1.CustomerService
  */
@@ -307,6 +530,54 @@ export declare const CustomerService: GenService<{
     methodKind: "unary";
     input: typeof SetDefaultAddressRequestSchema;
     output: typeof SetDefaultAddressResponseSchema;
+  },
+  /**
+   * 新しく入れた順で返す。販売をやめた商品も、会員が外すまで残る。
+   *
+   * @generated from rpc nakamise.customer.v1.CustomerService.ListFavorites
+   */
+  listFavorites: {
+    methodKind: "unary";
+    input: typeof ListFavoritesRequestSchema;
+    output: typeof ListFavoritesResponseSchema;
+  },
+  /**
+   * @generated from rpc nakamise.customer.v1.CustomerService.GetFavorite
+   */
+  getFavorite: {
+    methodKind: "unary";
+    input: typeof GetFavoriteRequestSchema;
+    output: typeof GetFavoriteResponseSchema;
+  },
+  /**
+   * 200件まで入れられる。すでに入っていれば何もしない。
+   *
+   * @generated from rpc nakamise.customer.v1.CustomerService.AddFavorite
+   */
+  addFavorite: {
+    methodKind: "unary";
+    input: typeof AddFavoriteRequestSchema;
+    output: typeof AddFavoriteResponseSchema;
+  },
+  /**
+   * 入っていなければ何もしない。
+   *
+   * @generated from rpc nakamise.customer.v1.CustomerService.RemoveFavorite
+   */
+  removeFavorite: {
+    methodKind: "unary";
+    input: typeof RemoveFavoriteRequestSchema;
+    output: typeof RemoveFavoriteResponseSchema;
+  },
+  /**
+   * お気に入りの商品の、再入荷と値下げの知らせを受け取るかを決める。最初は受け取る。
+   *
+   * @generated from rpc nakamise.customer.v1.CustomerService.SetFavoriteNotice
+   */
+  setFavoriteNotice: {
+    methodKind: "unary";
+    input: typeof SetFavoriteNoticeRequestSchema;
+    output: typeof SetFavoriteNoticeResponseSchema;
   },
 }>;
 

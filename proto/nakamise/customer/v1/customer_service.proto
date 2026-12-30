@@ -2,7 +2,9 @@ syntax = "proto3";
 
 package nakamise.customer.v1;
 
-// 会員の住所帳を扱う。呼び出した会員本人のものだけを扱う。
+import "google/protobuf/timestamp.proto";
+
+// 会員の住所帳とお気に入りを扱う。呼び出した会員本人のものだけを扱う。
 service CustomerService {
   // いつもの届け先を先頭に、あとは新しい順で返す。
   rpc ListAddresses(ListAddressesRequest) returns (ListAddressesResponse) {
@@ -14,6 +16,20 @@ service CustomerService {
   // いつもの届け先を消すと、残りのうち一番新しいものが、いつもの届け先になる。すでになければ何もしない。
   rpc DeleteAddress(DeleteAddressRequest) returns (DeleteAddressResponse);
   rpc SetDefaultAddress(SetDefaultAddressRequest) returns (SetDefaultAddressResponse);
+
+  // 新しく入れた順で返す。販売をやめた商品も、会員が外すまで残る。
+  rpc ListFavorites(ListFavoritesRequest) returns (ListFavoritesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc GetFavorite(GetFavoriteRequest) returns (GetFavoriteResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 200件まで入れられる。すでに入っていれば何もしない。
+  rpc AddFavorite(AddFavoriteRequest) returns (AddFavoriteResponse);
+  // 入っていなければ何もしない。
+  rpc RemoveFavorite(RemoveFavoriteRequest) returns (RemoveFavoriteResponse);
+  // お気に入りの商品の、再入荷と値下げの知らせを受け取るかを決める。最初は受け取る。
+  rpc SetFavoriteNotice(SetFavoriteNoticeRequest) returns (SetFavoriteNoticeResponse);
 }
 
 // 届け先の中身。形は order の ShippingAddress と同じ。
@@ -75,3 +91,55 @@ message SetDefaultAddressRequest {
 }
 
 message SetDefaultAddressResponse {}
+
+// お気に入りの商品。表示のための写しで、価格と在庫は少し遅れて反映される。
+message Favorite {
+  string product_id = 1;
+  string shop_id = 2;
+  string shop_name = 3;
+  string name = 4;
+  // 1枚目の画像。なければ空。
+  string image_url = 5;
+  // 販売中のSKUの、いちばん安い価格と高い価格。
+  int64 min_price_yen = 6;
+  int64 max_price_yen = 7;
+  bool in_stock = 8;
+  // 公開をやめたか、店舗が営業していないときは false。商品の画面は開けない。
+  bool available = 9;
+  google.protobuf.Timestamp added_at = 10;
+}
+
+message ListFavoritesRequest {}
+
+message ListFavoritesResponse {
+  repeated Favorite favorites = 1;
+  // 再入荷と値下げの知らせを受け取るとき true。
+  bool notice = 2;
+}
+
+message GetFavoriteRequest {
+  string product_id = 1;
+}
+
+message GetFavoriteResponse {
+  // お気に入りに入っているとき true。
+  bool favorite = 1;
+}
+
+message AddFavoriteRequest {
+  string product_id = 1;
+}
+
+message AddFavoriteResponse {}
+
+message RemoveFavoriteRequest {
+  string product_id = 1;
+}
+
+message RemoveFavoriteResponse {}
+
+message SetFavoriteNoticeRequest {
+  bool notice = 1;
+}
+
+message SetFavoriteNoticeResponse {}

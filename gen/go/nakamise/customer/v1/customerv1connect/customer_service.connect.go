@@ -48,6 +48,21 @@ const (
 	// CustomerServiceSetDefaultAddressProcedure is the fully-qualified name of the CustomerService's
 	// SetDefaultAddress RPC.
 	CustomerServiceSetDefaultAddressProcedure = "/nakamise.customer.v1.CustomerService/SetDefaultAddress"
+	// CustomerServiceListFavoritesProcedure is the fully-qualified name of the CustomerService's
+	// ListFavorites RPC.
+	CustomerServiceListFavoritesProcedure = "/nakamise.customer.v1.CustomerService/ListFavorites"
+	// CustomerServiceGetFavoriteProcedure is the fully-qualified name of the CustomerService's
+	// GetFavorite RPC.
+	CustomerServiceGetFavoriteProcedure = "/nakamise.customer.v1.CustomerService/GetFavorite"
+	// CustomerServiceAddFavoriteProcedure is the fully-qualified name of the CustomerService's
+	// AddFavorite RPC.
+	CustomerServiceAddFavoriteProcedure = "/nakamise.customer.v1.CustomerService/AddFavorite"
+	// CustomerServiceRemoveFavoriteProcedure is the fully-qualified name of the CustomerService's
+	// RemoveFavorite RPC.
+	CustomerServiceRemoveFavoriteProcedure = "/nakamise.customer.v1.CustomerService/RemoveFavorite"
+	// CustomerServiceSetFavoriteNoticeProcedure is the fully-qualified name of the CustomerService's
+	// SetFavoriteNotice RPC.
+	CustomerServiceSetFavoriteNoticeProcedure = "/nakamise.customer.v1.CustomerService/SetFavoriteNotice"
 )
 
 // CustomerServiceClient is a client for the nakamise.customer.v1.CustomerService service.
@@ -60,6 +75,15 @@ type CustomerServiceClient interface {
 	// いつもの届け先を消すと、残りのうち一番新しいものが、いつもの届け先になる。すでになければ何もしない。
 	DeleteAddress(context.Context, *connect.Request[v1.DeleteAddressRequest]) (*connect.Response[v1.DeleteAddressResponse], error)
 	SetDefaultAddress(context.Context, *connect.Request[v1.SetDefaultAddressRequest]) (*connect.Response[v1.SetDefaultAddressResponse], error)
+	// 新しく入れた順で返す。販売をやめた商品も、会員が外すまで残る。
+	ListFavorites(context.Context, *connect.Request[v1.ListFavoritesRequest]) (*connect.Response[v1.ListFavoritesResponse], error)
+	GetFavorite(context.Context, *connect.Request[v1.GetFavoriteRequest]) (*connect.Response[v1.GetFavoriteResponse], error)
+	// 200件まで入れられる。すでに入っていれば何もしない。
+	AddFavorite(context.Context, *connect.Request[v1.AddFavoriteRequest]) (*connect.Response[v1.AddFavoriteResponse], error)
+	// 入っていなければ何もしない。
+	RemoveFavorite(context.Context, *connect.Request[v1.RemoveFavoriteRequest]) (*connect.Response[v1.RemoveFavoriteResponse], error)
+	// お気に入りの商品の、再入荷と値下げの知らせを受け取るかを決める。最初は受け取る。
+	SetFavoriteNotice(context.Context, *connect.Request[v1.SetFavoriteNoticeRequest]) (*connect.Response[v1.SetFavoriteNoticeResponse], error)
 }
 
 // NewCustomerServiceClient constructs a client for the nakamise.customer.v1.CustomerService
@@ -104,6 +128,38 @@ func NewCustomerServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 			connect.WithSchema(customerServiceMethods.ByName("SetDefaultAddress")),
 			connect.WithClientOptions(opts...),
 		),
+		listFavorites: connect.NewClient[v1.ListFavoritesRequest, v1.ListFavoritesResponse](
+			httpClient,
+			baseURL+CustomerServiceListFavoritesProcedure,
+			connect.WithSchema(customerServiceMethods.ByName("ListFavorites")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		getFavorite: connect.NewClient[v1.GetFavoriteRequest, v1.GetFavoriteResponse](
+			httpClient,
+			baseURL+CustomerServiceGetFavoriteProcedure,
+			connect.WithSchema(customerServiceMethods.ByName("GetFavorite")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		addFavorite: connect.NewClient[v1.AddFavoriteRequest, v1.AddFavoriteResponse](
+			httpClient,
+			baseURL+CustomerServiceAddFavoriteProcedure,
+			connect.WithSchema(customerServiceMethods.ByName("AddFavorite")),
+			connect.WithClientOptions(opts...),
+		),
+		removeFavorite: connect.NewClient[v1.RemoveFavoriteRequest, v1.RemoveFavoriteResponse](
+			httpClient,
+			baseURL+CustomerServiceRemoveFavoriteProcedure,
+			connect.WithSchema(customerServiceMethods.ByName("RemoveFavorite")),
+			connect.WithClientOptions(opts...),
+		),
+		setFavoriteNotice: connect.NewClient[v1.SetFavoriteNoticeRequest, v1.SetFavoriteNoticeResponse](
+			httpClient,
+			baseURL+CustomerServiceSetFavoriteNoticeProcedure,
+			connect.WithSchema(customerServiceMethods.ByName("SetFavoriteNotice")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -114,6 +170,11 @@ type customerServiceClient struct {
 	updateAddress     *connect.Client[v1.UpdateAddressRequest, v1.UpdateAddressResponse]
 	deleteAddress     *connect.Client[v1.DeleteAddressRequest, v1.DeleteAddressResponse]
 	setDefaultAddress *connect.Client[v1.SetDefaultAddressRequest, v1.SetDefaultAddressResponse]
+	listFavorites     *connect.Client[v1.ListFavoritesRequest, v1.ListFavoritesResponse]
+	getFavorite       *connect.Client[v1.GetFavoriteRequest, v1.GetFavoriteResponse]
+	addFavorite       *connect.Client[v1.AddFavoriteRequest, v1.AddFavoriteResponse]
+	removeFavorite    *connect.Client[v1.RemoveFavoriteRequest, v1.RemoveFavoriteResponse]
+	setFavoriteNotice *connect.Client[v1.SetFavoriteNoticeRequest, v1.SetFavoriteNoticeResponse]
 }
 
 // ListAddresses calls nakamise.customer.v1.CustomerService.ListAddresses.
@@ -141,6 +202,31 @@ func (c *customerServiceClient) SetDefaultAddress(ctx context.Context, req *conn
 	return c.setDefaultAddress.CallUnary(ctx, req)
 }
 
+// ListFavorites calls nakamise.customer.v1.CustomerService.ListFavorites.
+func (c *customerServiceClient) ListFavorites(ctx context.Context, req *connect.Request[v1.ListFavoritesRequest]) (*connect.Response[v1.ListFavoritesResponse], error) {
+	return c.listFavorites.CallUnary(ctx, req)
+}
+
+// GetFavorite calls nakamise.customer.v1.CustomerService.GetFavorite.
+func (c *customerServiceClient) GetFavorite(ctx context.Context, req *connect.Request[v1.GetFavoriteRequest]) (*connect.Response[v1.GetFavoriteResponse], error) {
+	return c.getFavorite.CallUnary(ctx, req)
+}
+
+// AddFavorite calls nakamise.customer.v1.CustomerService.AddFavorite.
+func (c *customerServiceClient) AddFavorite(ctx context.Context, req *connect.Request[v1.AddFavoriteRequest]) (*connect.Response[v1.AddFavoriteResponse], error) {
+	return c.addFavorite.CallUnary(ctx, req)
+}
+
+// RemoveFavorite calls nakamise.customer.v1.CustomerService.RemoveFavorite.
+func (c *customerServiceClient) RemoveFavorite(ctx context.Context, req *connect.Request[v1.RemoveFavoriteRequest]) (*connect.Response[v1.RemoveFavoriteResponse], error) {
+	return c.removeFavorite.CallUnary(ctx, req)
+}
+
+// SetFavoriteNotice calls nakamise.customer.v1.CustomerService.SetFavoriteNotice.
+func (c *customerServiceClient) SetFavoriteNotice(ctx context.Context, req *connect.Request[v1.SetFavoriteNoticeRequest]) (*connect.Response[v1.SetFavoriteNoticeResponse], error) {
+	return c.setFavoriteNotice.CallUnary(ctx, req)
+}
+
 // CustomerServiceHandler is an implementation of the nakamise.customer.v1.CustomerService service.
 type CustomerServiceHandler interface {
 	// いつもの届け先を先頭に、あとは新しい順で返す。
@@ -151,6 +237,15 @@ type CustomerServiceHandler interface {
 	// いつもの届け先を消すと、残りのうち一番新しいものが、いつもの届け先になる。すでになければ何もしない。
 	DeleteAddress(context.Context, *connect.Request[v1.DeleteAddressRequest]) (*connect.Response[v1.DeleteAddressResponse], error)
 	SetDefaultAddress(context.Context, *connect.Request[v1.SetDefaultAddressRequest]) (*connect.Response[v1.SetDefaultAddressResponse], error)
+	// 新しく入れた順で返す。販売をやめた商品も、会員が外すまで残る。
+	ListFavorites(context.Context, *connect.Request[v1.ListFavoritesRequest]) (*connect.Response[v1.ListFavoritesResponse], error)
+	GetFavorite(context.Context, *connect.Request[v1.GetFavoriteRequest]) (*connect.Response[v1.GetFavoriteResponse], error)
+	// 200件まで入れられる。すでに入っていれば何もしない。
+	AddFavorite(context.Context, *connect.Request[v1.AddFavoriteRequest]) (*connect.Response[v1.AddFavoriteResponse], error)
+	// 入っていなければ何もしない。
+	RemoveFavorite(context.Context, *connect.Request[v1.RemoveFavoriteRequest]) (*connect.Response[v1.RemoveFavoriteResponse], error)
+	// お気に入りの商品の、再入荷と値下げの知らせを受け取るかを決める。最初は受け取る。
+	SetFavoriteNotice(context.Context, *connect.Request[v1.SetFavoriteNoticeRequest]) (*connect.Response[v1.SetFavoriteNoticeResponse], error)
 }
 
 // NewCustomerServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -191,6 +286,38 @@ func NewCustomerServiceHandler(svc CustomerServiceHandler, opts ...connect.Handl
 		connect.WithSchema(customerServiceMethods.ByName("SetDefaultAddress")),
 		connect.WithHandlerOptions(opts...),
 	)
+	customerServiceListFavoritesHandler := connect.NewUnaryHandler(
+		CustomerServiceListFavoritesProcedure,
+		svc.ListFavorites,
+		connect.WithSchema(customerServiceMethods.ByName("ListFavorites")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	customerServiceGetFavoriteHandler := connect.NewUnaryHandler(
+		CustomerServiceGetFavoriteProcedure,
+		svc.GetFavorite,
+		connect.WithSchema(customerServiceMethods.ByName("GetFavorite")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	customerServiceAddFavoriteHandler := connect.NewUnaryHandler(
+		CustomerServiceAddFavoriteProcedure,
+		svc.AddFavorite,
+		connect.WithSchema(customerServiceMethods.ByName("AddFavorite")),
+		connect.WithHandlerOptions(opts...),
+	)
+	customerServiceRemoveFavoriteHandler := connect.NewUnaryHandler(
+		CustomerServiceRemoveFavoriteProcedure,
+		svc.RemoveFavorite,
+		connect.WithSchema(customerServiceMethods.ByName("RemoveFavorite")),
+		connect.WithHandlerOptions(opts...),
+	)
+	customerServiceSetFavoriteNoticeHandler := connect.NewUnaryHandler(
+		CustomerServiceSetFavoriteNoticeProcedure,
+		svc.SetFavoriteNotice,
+		connect.WithSchema(customerServiceMethods.ByName("SetFavoriteNotice")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/nakamise.customer.v1.CustomerService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case CustomerServiceListAddressesProcedure:
@@ -203,6 +330,16 @@ func NewCustomerServiceHandler(svc CustomerServiceHandler, opts ...connect.Handl
 			customerServiceDeleteAddressHandler.ServeHTTP(w, r)
 		case CustomerServiceSetDefaultAddressProcedure:
 			customerServiceSetDefaultAddressHandler.ServeHTTP(w, r)
+		case CustomerServiceListFavoritesProcedure:
+			customerServiceListFavoritesHandler.ServeHTTP(w, r)
+		case CustomerServiceGetFavoriteProcedure:
+			customerServiceGetFavoriteHandler.ServeHTTP(w, r)
+		case CustomerServiceAddFavoriteProcedure:
+			customerServiceAddFavoriteHandler.ServeHTTP(w, r)
+		case CustomerServiceRemoveFavoriteProcedure:
+			customerServiceRemoveFavoriteHandler.ServeHTTP(w, r)
+		case CustomerServiceSetFavoriteNoticeProcedure:
+			customerServiceSetFavoriteNoticeHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -230,4 +367,24 @@ func (UnimplementedCustomerServiceHandler) DeleteAddress(context.Context, *conne
 
 func (UnimplementedCustomerServiceHandler) SetDefaultAddress(context.Context, *connect.Request[v1.SetDefaultAddressRequest]) (*connect.Response[v1.SetDefaultAddressResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.customer.v1.CustomerService.SetDefaultAddress is not implemented"))
+}
+
+func (UnimplementedCustomerServiceHandler) ListFavorites(context.Context, *connect.Request[v1.ListFavoritesRequest]) (*connect.Response[v1.ListFavoritesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.customer.v1.CustomerService.ListFavorites is not implemented"))
+}
+
+func (UnimplementedCustomerServiceHandler) GetFavorite(context.Context, *connect.Request[v1.GetFavoriteRequest]) (*connect.Response[v1.GetFavoriteResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.customer.v1.CustomerService.GetFavorite is not implemented"))
+}
+
+func (UnimplementedCustomerServiceHandler) AddFavorite(context.Context, *connect.Request[v1.AddFavoriteRequest]) (*connect.Response[v1.AddFavoriteResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.customer.v1.CustomerService.AddFavorite is not implemented"))
+}
+
+func (UnimplementedCustomerServiceHandler) RemoveFavorite(context.Context, *connect.Request[v1.RemoveFavoriteRequest]) (*connect.Response[v1.RemoveFavoriteResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.customer.v1.CustomerService.RemoveFavorite is not implemented"))
+}
+
+func (UnimplementedCustomerServiceHandler) SetFavoriteNotice(context.Context, *connect.Request[v1.SetFavoriteNoticeRequest]) (*connect.Response[v1.SetFavoriteNoticeResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.customer.v1.CustomerService.SetFavoriteNotice is not implemented"))
 }
