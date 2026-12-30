@@ -36,17 +36,27 @@ const (
 	// AnalyticsServiceGetShopReportProcedure is the fully-qualified name of the AnalyticsService's
 	// GetShopReport RPC.
 	AnalyticsServiceGetShopReportProcedure = "/nakamise.analytics.v1.AnalyticsService/GetShopReport"
+	// AnalyticsServiceGetShopCustomersProcedure is the fully-qualified name of the AnalyticsService's
+	// GetShopCustomers RPC.
+	AnalyticsServiceGetShopCustomersProcedure = "/nakamise.analytics.v1.AnalyticsService/GetShopCustomers"
 	// AnalyticsServiceGetMallReportProcedure is the fully-qualified name of the AnalyticsService's
 	// GetMallReport RPC.
 	AnalyticsServiceGetMallReportProcedure = "/nakamise.analytics.v1.AnalyticsService/GetMallReport"
+	// AnalyticsServiceListProductRankingProcedure is the fully-qualified name of the AnalyticsService's
+	// ListProductRanking RPC.
+	AnalyticsServiceListProductRankingProcedure = "/nakamise.analytics.v1.AnalyticsService/ListProductRanking"
 )
 
 // AnalyticsServiceClient is a client for the nakamise.analytics.v1.AnalyticsService service.
 type AnalyticsServiceClient interface {
 	// 1店舗の集計。その店舗と運営スタッフが使う。
 	GetShopReport(context.Context, *connect.Request[v1.GetShopReportRequest]) (*connect.Response[v1.GetShopReportResponse], error)
+	// 1店舗のお客さまの集計。その店舗と運営スタッフが使う。人数と額だけを返し、お客さまのIDや名前は返さない。
+	GetShopCustomers(context.Context, *connect.Request[v1.GetShopCustomersRequest]) (*connect.Response[v1.GetShopCustomersResponse], error)
 	// モール全体の集計。運営スタッフだけが使う。
 	GetMallReport(context.Context, *connect.Request[v1.GetMallReportRequest]) (*connect.Response[v1.GetMallReportResponse], error)
+	// 全店舗の商品の売れ筋。運営スタッフだけが使う。
+	ListProductRanking(context.Context, *connect.Request[v1.ListProductRankingRequest]) (*connect.Response[v1.ListProductRankingResponse], error)
 }
 
 // NewAnalyticsServiceClient constructs a client for the nakamise.analytics.v1.AnalyticsService
@@ -67,10 +77,24 @@ func NewAnalyticsServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 			connect.WithClientOptions(opts...),
 		),
+		getShopCustomers: connect.NewClient[v1.GetShopCustomersRequest, v1.GetShopCustomersResponse](
+			httpClient,
+			baseURL+AnalyticsServiceGetShopCustomersProcedure,
+			connect.WithSchema(analyticsServiceMethods.ByName("GetShopCustomers")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
 		getMallReport: connect.NewClient[v1.GetMallReportRequest, v1.GetMallReportResponse](
 			httpClient,
 			baseURL+AnalyticsServiceGetMallReportProcedure,
 			connect.WithSchema(analyticsServiceMethods.ByName("GetMallReport")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		listProductRanking: connect.NewClient[v1.ListProductRankingRequest, v1.ListProductRankingResponse](
+			httpClient,
+			baseURL+AnalyticsServiceListProductRankingProcedure,
+			connect.WithSchema(analyticsServiceMethods.ByName("ListProductRanking")),
 			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 			connect.WithClientOptions(opts...),
 		),
@@ -79,8 +103,10 @@ func NewAnalyticsServiceClient(httpClient connect.HTTPClient, baseURL string, op
 
 // analyticsServiceClient implements AnalyticsServiceClient.
 type analyticsServiceClient struct {
-	getShopReport *connect.Client[v1.GetShopReportRequest, v1.GetShopReportResponse]
-	getMallReport *connect.Client[v1.GetMallReportRequest, v1.GetMallReportResponse]
+	getShopReport      *connect.Client[v1.GetShopReportRequest, v1.GetShopReportResponse]
+	getShopCustomers   *connect.Client[v1.GetShopCustomersRequest, v1.GetShopCustomersResponse]
+	getMallReport      *connect.Client[v1.GetMallReportRequest, v1.GetMallReportResponse]
+	listProductRanking *connect.Client[v1.ListProductRankingRequest, v1.ListProductRankingResponse]
 }
 
 // GetShopReport calls nakamise.analytics.v1.AnalyticsService.GetShopReport.
@@ -88,9 +114,19 @@ func (c *analyticsServiceClient) GetShopReport(ctx context.Context, req *connect
 	return c.getShopReport.CallUnary(ctx, req)
 }
 
+// GetShopCustomers calls nakamise.analytics.v1.AnalyticsService.GetShopCustomers.
+func (c *analyticsServiceClient) GetShopCustomers(ctx context.Context, req *connect.Request[v1.GetShopCustomersRequest]) (*connect.Response[v1.GetShopCustomersResponse], error) {
+	return c.getShopCustomers.CallUnary(ctx, req)
+}
+
 // GetMallReport calls nakamise.analytics.v1.AnalyticsService.GetMallReport.
 func (c *analyticsServiceClient) GetMallReport(ctx context.Context, req *connect.Request[v1.GetMallReportRequest]) (*connect.Response[v1.GetMallReportResponse], error) {
 	return c.getMallReport.CallUnary(ctx, req)
+}
+
+// ListProductRanking calls nakamise.analytics.v1.AnalyticsService.ListProductRanking.
+func (c *analyticsServiceClient) ListProductRanking(ctx context.Context, req *connect.Request[v1.ListProductRankingRequest]) (*connect.Response[v1.ListProductRankingResponse], error) {
+	return c.listProductRanking.CallUnary(ctx, req)
 }
 
 // AnalyticsServiceHandler is an implementation of the nakamise.analytics.v1.AnalyticsService
@@ -98,8 +134,12 @@ func (c *analyticsServiceClient) GetMallReport(ctx context.Context, req *connect
 type AnalyticsServiceHandler interface {
 	// 1店舗の集計。その店舗と運営スタッフが使う。
 	GetShopReport(context.Context, *connect.Request[v1.GetShopReportRequest]) (*connect.Response[v1.GetShopReportResponse], error)
+	// 1店舗のお客さまの集計。その店舗と運営スタッフが使う。人数と額だけを返し、お客さまのIDや名前は返さない。
+	GetShopCustomers(context.Context, *connect.Request[v1.GetShopCustomersRequest]) (*connect.Response[v1.GetShopCustomersResponse], error)
 	// モール全体の集計。運営スタッフだけが使う。
 	GetMallReport(context.Context, *connect.Request[v1.GetMallReportRequest]) (*connect.Response[v1.GetMallReportResponse], error)
+	// 全店舗の商品の売れ筋。運営スタッフだけが使う。
+	ListProductRanking(context.Context, *connect.Request[v1.ListProductRankingRequest]) (*connect.Response[v1.ListProductRankingResponse], error)
 }
 
 // NewAnalyticsServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -116,6 +156,13 @@ func NewAnalyticsServiceHandler(svc AnalyticsServiceHandler, opts ...connect.Han
 		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 		connect.WithHandlerOptions(opts...),
 	)
+	analyticsServiceGetShopCustomersHandler := connect.NewUnaryHandler(
+		AnalyticsServiceGetShopCustomersProcedure,
+		svc.GetShopCustomers,
+		connect.WithSchema(analyticsServiceMethods.ByName("GetShopCustomers")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
 	analyticsServiceGetMallReportHandler := connect.NewUnaryHandler(
 		AnalyticsServiceGetMallReportProcedure,
 		svc.GetMallReport,
@@ -123,12 +170,23 @@ func NewAnalyticsServiceHandler(svc AnalyticsServiceHandler, opts ...connect.Han
 		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 		connect.WithHandlerOptions(opts...),
 	)
+	analyticsServiceListProductRankingHandler := connect.NewUnaryHandler(
+		AnalyticsServiceListProductRankingProcedure,
+		svc.ListProductRanking,
+		connect.WithSchema(analyticsServiceMethods.ByName("ListProductRanking")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/nakamise.analytics.v1.AnalyticsService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case AnalyticsServiceGetShopReportProcedure:
 			analyticsServiceGetShopReportHandler.ServeHTTP(w, r)
+		case AnalyticsServiceGetShopCustomersProcedure:
+			analyticsServiceGetShopCustomersHandler.ServeHTTP(w, r)
 		case AnalyticsServiceGetMallReportProcedure:
 			analyticsServiceGetMallReportHandler.ServeHTTP(w, r)
+		case AnalyticsServiceListProductRankingProcedure:
+			analyticsServiceListProductRankingHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -142,6 +200,14 @@ func (UnimplementedAnalyticsServiceHandler) GetShopReport(context.Context, *conn
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.analytics.v1.AnalyticsService.GetShopReport is not implemented"))
 }
 
+func (UnimplementedAnalyticsServiceHandler) GetShopCustomers(context.Context, *connect.Request[v1.GetShopCustomersRequest]) (*connect.Response[v1.GetShopCustomersResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.analytics.v1.AnalyticsService.GetShopCustomers is not implemented"))
+}
+
 func (UnimplementedAnalyticsServiceHandler) GetMallReport(context.Context, *connect.Request[v1.GetMallReportRequest]) (*connect.Response[v1.GetMallReportResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.analytics.v1.AnalyticsService.GetMallReport is not implemented"))
+}
+
+func (UnimplementedAnalyticsServiceHandler) ListProductRanking(context.Context, *connect.Request[v1.ListProductRankingRequest]) (*connect.Response[v1.ListProductRankingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.analytics.v1.AnalyticsService.ListProductRanking is not implemented"))
 }

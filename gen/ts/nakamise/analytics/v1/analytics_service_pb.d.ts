@@ -2,7 +2,7 @@
 // @generated from file nakamise/analytics/v1/analytics_service.proto (package nakamise.analytics.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
@@ -309,6 +309,541 @@ export declare type GetMallReportResponse = Message<"nakamise.analytics.v1.GetMa
 export declare const GetMallReportResponseSchema: GenMessage<GetMallReportResponse>;
 
 /**
+ * @generated from message nakamise.analytics.v1.GetShopCustomersRequest
+ */
+export declare type GetShopCustomersRequest = Message<"nakamise.analytics.v1.GetShopCustomersRequest"> & {
+  /**
+   * @generated from field: string shop_id = 1;
+   */
+  shopId: string;
+
+  /**
+   * @generated from field: nakamise.analytics.v1.Period period = 2;
+   */
+  period?: Period | undefined;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.GetShopCustomersRequest.
+ * Use `create(GetShopCustomersRequestSchema)` to create a new message.
+ */
+export declare const GetShopCustomersRequestSchema: GenMessage<GetShopCustomersRequest>;
+
+/**
+ * お客さまの集計。取り消した注文は、買わなかったものとして除く。返品した注文は含み、額からも引かない。
+ * 「はじめて」と「何回目」は、この店舗での注文で数える。
+ *
+ * @generated from message nakamise.analytics.v1.GetShopCustomersResponse
+ */
+export declare type GetShopCustomersResponse = Message<"nakamise.analytics.v1.GetShopCustomersResponse"> & {
+  /**
+   * 期間中の注文を、はじめての注文と2回目からの注文に分けたもの。
+   *
+   * @generated from field: nakamise.analytics.v1.CustomerSales sales = 1;
+   */
+  sales?: CustomerSales | undefined;
+
+  /**
+   * すぐ前の、同じ長さの期間。
+   *
+   * @generated from field: nakamise.analytics.v1.CustomerSales previous = 2;
+   */
+  previous?: CustomerSales | undefined;
+
+  /**
+   * 期間の最後の日までに買ったお客さまを、1人が1つの層に入るように分けたもの。0人の層も含み、CustomerSegment の番号の順。
+   *
+   * @generated from field: repeated nakamise.analytics.v1.SegmentSummary segments = 3;
+   */
+  segments: SegmentSummary[];
+
+  /**
+   * はじめて買った月ごとの、2回目を買った人の数。期間の最後の日の月までの12か月のうち、最初のお客さまがいた月から。古い順。
+   *
+   * @generated from field: repeated nakamise.analytics.v1.FirstPurchaseMonth months = 4;
+   */
+  months: FirstPurchaseMonth[];
+
+  /**
+   * 2回目を買った人の、1回目から2回目までの日数の中央値。期間の最後の日までのすべての注文から求める。2回買った人がいなければ入らない。
+   *
+   * @generated from field: optional int32 median_days_to_second = 5;
+   */
+  medianDaysToSecond?: number | undefined;
+
+  /**
+   * 期間の最後の日までの1年間に、はじめての注文で買われた商品。買った人の多い順に10件。
+   *
+   * @generated from field: repeated nakamise.analytics.v1.FirstProduct first_products = 6;
+   */
+  firstProducts: FirstProduct[];
+
+  /**
+   * 期間中の注文の数を、日本時間の曜日と時刻で分けたもの。注文のないところは入らない。
+   *
+   * @generated from field: repeated nakamise.analytics.v1.HourOrders hours = 7;
+   */
+  hours: HourOrders[];
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.GetShopCustomersResponse.
+ * Use `create(GetShopCustomersResponseSchema)` to create a new message.
+ */
+export declare const GetShopCustomersResponseSchema: GenMessage<GetShopCustomersResponse>;
+
+/**
+ * @generated from message nakamise.analytics.v1.CustomerSales
+ */
+export declare type CustomerSales = Message<"nakamise.analytics.v1.CustomerSales"> & {
+  /**
+   * @generated from field: int64 first_orders = 1;
+   */
+  firstOrders: bigint;
+
+  /**
+   * 税込み、送料込みで、店舗の値引きを引いた額。以下の額も同じ。
+   *
+   * @generated from field: int64 first_sales_yen = 2;
+   */
+  firstSalesYen: bigint;
+
+  /**
+   * @generated from field: int64 repeat_orders = 3;
+   */
+  repeatOrders: bigint;
+
+  /**
+   * @generated from field: int64 repeat_sales_yen = 4;
+   */
+  repeatSalesYen: bigint;
+
+  /**
+   * 期間中に2回目からの注文をした人の数。はじめて買った人の数は first_orders と同じ。
+   *
+   * @generated from field: int64 repeat_buyers = 5;
+   */
+  repeatBuyers: bigint;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.CustomerSales.
+ * Use `create(CustomerSalesSchema)` to create a new message.
+ */
+export declare const CustomerSalesSchema: GenMessage<CustomerSales>;
+
+/**
+ * @generated from message nakamise.analytics.v1.SegmentSummary
+ */
+export declare type SegmentSummary = Message<"nakamise.analytics.v1.SegmentSummary"> & {
+  /**
+   * @generated from field: nakamise.analytics.v1.CustomerSegment segment = 1;
+   */
+  segment: CustomerSegment;
+
+  /**
+   * @generated from field: int64 buyers = 2;
+   */
+  buyers: bigint;
+
+  /**
+   * この層の人の、これまでの注文の数と売上。
+   *
+   * @generated from field: int64 orders = 3;
+   */
+  orders: bigint;
+
+  /**
+   * @generated from field: int64 sales_yen = 4;
+   */
+  salesYen: bigint;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.SegmentSummary.
+ * Use `create(SegmentSummarySchema)` to create a new message.
+ */
+export declare const SegmentSummarySchema: GenMessage<SegmentSummary>;
+
+/**
+ * @generated from message nakamise.analytics.v1.FirstPurchaseMonth
+ */
+export declare type FirstPurchaseMonth = Message<"nakamise.analytics.v1.FirstPurchaseMonth"> & {
+  /**
+   * 日本時間の月。例: 2026-12
+   *
+   * @generated from field: string month = 1;
+   */
+  month: string;
+
+  /**
+   * この月にはじめて買った人の数。
+   *
+   * @generated from field: int64 buyers = 2;
+   */
+  buyers: bigint;
+
+  /**
+   * はじめて買った日から30日、90日、180日以内に、2回目を買った人の数。
+   * この月の全員について、その日数がまだ過ぎていなければ入らない。
+   *
+   * @generated from field: optional int64 within_30_days = 3;
+   */
+  within30Days?: bigint | undefined;
+
+  /**
+   * @generated from field: optional int64 within_90_days = 4;
+   */
+  within90Days?: bigint | undefined;
+
+  /**
+   * @generated from field: optional int64 within_180_days = 5;
+   */
+  within180Days?: bigint | undefined;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.FirstPurchaseMonth.
+ * Use `create(FirstPurchaseMonthSchema)` to create a new message.
+ */
+export declare const FirstPurchaseMonthSchema: GenMessage<FirstPurchaseMonth>;
+
+/**
+ * @generated from message nakamise.analytics.v1.FirstProduct
+ */
+export declare type FirstProduct = Message<"nakamise.analytics.v1.FirstProduct"> & {
+  /**
+   * @generated from field: string product_id = 1;
+   */
+  productId: string;
+
+  /**
+   * @generated from field: string product_name = 2;
+   */
+  productName: string;
+
+  /**
+   * はじめての注文でこの商品を買った人の数。
+   *
+   * @generated from field: int64 buyers = 3;
+   */
+  buyers: bigint;
+
+  /**
+   * そのうち、期間の最後の日までに2回目を買った人の数。2回目に買った商品は問わない。
+   *
+   * @generated from field: int64 returned_buyers = 4;
+   */
+  returnedBuyers: bigint;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.FirstProduct.
+ * Use `create(FirstProductSchema)` to create a new message.
+ */
+export declare const FirstProductSchema: GenMessage<FirstProduct>;
+
+/**
+ * @generated from message nakamise.analytics.v1.HourOrders
+ */
+export declare type HourOrders = Message<"nakamise.analytics.v1.HourOrders"> & {
+  /**
+   * 1 が月曜日、7 が日曜日。
+   *
+   * @generated from field: int32 weekday = 1;
+   */
+  weekday: number;
+
+  /**
+   * 0 から 23。
+   *
+   * @generated from field: int32 hour = 2;
+   */
+  hour: number;
+
+  /**
+   * @generated from field: int64 orders = 3;
+   */
+  orders: bigint;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.HourOrders.
+ * Use `create(HourOrdersSchema)` to create a new message.
+ */
+export declare const HourOrdersSchema: GenMessage<HourOrders>;
+
+/**
+ * @generated from message nakamise.analytics.v1.ListProductRankingRequest
+ */
+export declare type ListProductRankingRequest = Message<"nakamise.analytics.v1.ListProductRankingRequest"> & {
+  /**
+   * @generated from field: nakamise.analytics.v1.Period period = 1;
+   */
+  period?: Period | undefined;
+
+  /**
+   * 空ならすべてのカテゴリ。下の階層のカテゴリは含まないので、含めるときはそのIDも入れる。
+   *
+   * @generated from field: repeated string category_ids = 2;
+   */
+  categoryIds: string[];
+
+  /**
+   * @generated from field: nakamise.analytics.v1.ProductRankingSort sort = 3;
+   */
+  sort: ProductRankingSort;
+
+  /**
+   * 返す件数。0 のときは 50、上限は 100。
+   *
+   * @generated from field: int32 page_size = 4;
+   */
+  pageSize: number;
+
+  /**
+   * @generated from field: string page_token = 5;
+   */
+  pageToken: string;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.ListProductRankingRequest.
+ * Use `create(ListProductRankingRequestSchema)` to create a new message.
+ */
+export declare const ListProductRankingRequestSchema: GenMessage<ListProductRankingRequest>;
+
+/**
+ * @generated from message nakamise.analytics.v1.ListProductRankingResponse
+ */
+export declare type ListProductRankingResponse = Message<"nakamise.analytics.v1.ListProductRankingResponse"> & {
+  /**
+   * 期間中に売れた商品。売上は、送料を除き、店舗の値引きを引いた額。後から取り消した分と返品も含む。
+   *
+   * @generated from field: repeated nakamise.analytics.v1.RankedProduct products = 1;
+   */
+  products: RankedProduct[];
+
+  /**
+   * 続きがなければ空。
+   *
+   * @generated from field: string next_page_token = 2;
+   */
+  nextPageToken: string;
+
+  /**
+   * カテゴリごとの売上。category_ids で絞らず、売上の多い順。最初のページにだけ入る。
+   *
+   * @generated from field: repeated nakamise.analytics.v1.CategorySales categories = 3;
+   */
+  categories: CategorySales[];
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.ListProductRankingResponse.
+ * Use `create(ListProductRankingResponseSchema)` to create a new message.
+ */
+export declare const ListProductRankingResponseSchema: GenMessage<ListProductRankingResponse>;
+
+/**
+ * @generated from message nakamise.analytics.v1.RankedProduct
+ */
+export declare type RankedProduct = Message<"nakamise.analytics.v1.RankedProduct"> & {
+  /**
+   * 1 から始まる順位。
+   *
+   * @generated from field: int64 rank = 1;
+   */
+  rank: bigint;
+
+  /**
+   * @generated from field: string product_id = 2;
+   */
+  productId: string;
+
+  /**
+   * @generated from field: string product_name = 3;
+   */
+  productName: string;
+
+  /**
+   * @generated from field: string shop_id = 4;
+   */
+  shopId: string;
+
+  /**
+   * @generated from field: string shop_name = 5;
+   */
+  shopName: string;
+
+  /**
+   * いまのカテゴリ。まだ分からなければ空。
+   *
+   * @generated from field: string category_id = 6;
+   */
+  categoryId: string;
+
+  /**
+   * @generated from field: int64 units = 7;
+   */
+  units: bigint;
+
+  /**
+   * @generated from field: int64 sales_yen = 8;
+   */
+  salesYen: bigint;
+
+  /**
+   * @generated from field: int64 buyers = 9;
+   */
+  buyers: bigint;
+
+  /**
+   * すぐ前の、同じ長さの期間。
+   *
+   * @generated from field: int64 previous_units = 10;
+   */
+  previousUnits: bigint;
+
+  /**
+   * @generated from field: int64 previous_sales_yen = 11;
+   */
+  previousSalesYen: bigint;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.RankedProduct.
+ * Use `create(RankedProductSchema)` to create a new message.
+ */
+export declare const RankedProductSchema: GenMessage<RankedProduct>;
+
+/**
+ * @generated from message nakamise.analytics.v1.CategorySales
+ */
+export declare type CategorySales = Message<"nakamise.analytics.v1.CategorySales"> & {
+  /**
+   * まだ分からない商品の分は空。
+   *
+   * @generated from field: string category_id = 1;
+   */
+  categoryId: string;
+
+  /**
+   * 期間中に売れた商品の種類の数。
+   *
+   * @generated from field: int64 products = 2;
+   */
+  products: bigint;
+
+  /**
+   * @generated from field: int64 units = 3;
+   */
+  units: bigint;
+
+  /**
+   * @generated from field: int64 sales_yen = 4;
+   */
+  salesYen: bigint;
+
+  /**
+   * @generated from field: int64 previous_sales_yen = 5;
+   */
+  previousSalesYen: bigint;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.CategorySales.
+ * Use `create(CategorySalesSchema)` to create a new message.
+ */
+export declare const CategorySalesSchema: GenMessage<CategorySales>;
+
+/**
+ * 期間の最後の日から見た、最後の注文までの日数と、それまでの注文の数で決める。
+ *
+ * @generated from enum nakamise.analytics.v1.CustomerSegment
+ */
+export enum CustomerSegment {
+  /**
+   * @generated from enum value: CUSTOMER_SEGMENT_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * 90日以内に、はじめて買った。
+   *
+   * @generated from enum value: CUSTOMER_SEGMENT_NEW = 1;
+   */
+  NEW = 1,
+
+  /**
+   * 2回買い、最後の注文が90日以内。
+   *
+   * @generated from enum value: CUSTOMER_SEGMENT_REPEAT = 2;
+   */
+  REPEAT = 2,
+
+  /**
+   * 3回以上買い、最後の注文が90日以内。
+   *
+   * @generated from enum value: CUSTOMER_SEGMENT_LOYAL = 3;
+   */
+  LOYAL = 3,
+
+  /**
+   * 最後の注文が91日から180日前。
+   *
+   * @generated from enum value: CUSTOMER_SEGMENT_COOLING = 4;
+   */
+  COOLING = 4,
+
+  /**
+   * 最後の注文が181日以上前。
+   *
+   * @generated from enum value: CUSTOMER_SEGMENT_LAPSED = 5;
+   */
+  LAPSED = 5,
+}
+
+/**
+ * Describes the enum nakamise.analytics.v1.CustomerSegment.
+ */
+export declare const CustomerSegmentSchema: GenEnum<CustomerSegment>;
+
+/**
+ * @generated from enum nakamise.analytics.v1.ProductRankingSort
+ */
+export enum ProductRankingSort {
+  /**
+   * 売上の多い順にする。
+   *
+   * @generated from enum value: PRODUCT_RANKING_SORT_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: PRODUCT_RANKING_SORT_SALES = 1;
+   */
+  SALES = 1,
+
+  /**
+   * @generated from enum value: PRODUCT_RANKING_SORT_UNITS = 2;
+   */
+  UNITS = 2,
+
+  /**
+   * すぐ前の、同じ長さの期間より、売上が増えた額の多い順。
+   *
+   * @generated from enum value: PRODUCT_RANKING_SORT_GROWTH = 3;
+   */
+  GROWTH = 3,
+}
+
+/**
+ * Describes the enum nakamise.analytics.v1.ProductRankingSort.
+ */
+export declare const ProductRankingSortSchema: GenEnum<ProductRankingSort>;
+
+/**
  * 売上とお客さまの動きを集計する。イベントから作るので、少し遅れて反映される。
  *
  * @generated from service nakamise.analytics.v1.AnalyticsService
@@ -325,6 +860,16 @@ export declare const AnalyticsService: GenService<{
     output: typeof GetShopReportResponseSchema;
   },
   /**
+   * 1店舗のお客さまの集計。その店舗と運営スタッフが使う。人数と額だけを返し、お客さまのIDや名前は返さない。
+   *
+   * @generated from rpc nakamise.analytics.v1.AnalyticsService.GetShopCustomers
+   */
+  getShopCustomers: {
+    methodKind: "unary";
+    input: typeof GetShopCustomersRequestSchema;
+    output: typeof GetShopCustomersResponseSchema;
+  },
+  /**
    * モール全体の集計。運営スタッフだけが使う。
    *
    * @generated from rpc nakamise.analytics.v1.AnalyticsService.GetMallReport
@@ -333,6 +878,16 @@ export declare const AnalyticsService: GenService<{
     methodKind: "unary";
     input: typeof GetMallReportRequestSchema;
     output: typeof GetMallReportResponseSchema;
+  },
+  /**
+   * 全店舗の商品の売れ筋。運営スタッフだけが使う。
+   *
+   * @generated from rpc nakamise.analytics.v1.AnalyticsService.ListProductRanking
+   */
+  listProductRanking: {
+    methodKind: "unary";
+    input: typeof ListProductRankingRequestSchema;
+    output: typeof ListProductRankingResponseSchema;
   },
 }>;
 
