@@ -9,6 +9,7 @@ package customerv1
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -613,11 +614,549 @@ func (*SetDefaultAddressResponse) Descriptor() ([]byte, []int) {
 	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{11}
 }
 
+// お気に入りの商品。表示のための写しで、価格と在庫は少し遅れて反映される。
+type Favorite struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ProductId string                 `protobuf:"bytes,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	ShopId    string                 `protobuf:"bytes,2,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	ShopName  string                 `protobuf:"bytes,3,opt,name=shop_name,json=shopName,proto3" json:"shop_name,omitempty"`
+	Name      string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	// 1枚目の画像。なければ空。
+	ImageUrl string `protobuf:"bytes,5,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	// 販売中のSKUの、いちばん安い価格と高い価格。
+	MinPriceYen int64 `protobuf:"varint,6,opt,name=min_price_yen,json=minPriceYen,proto3" json:"min_price_yen,omitempty"`
+	MaxPriceYen int64 `protobuf:"varint,7,opt,name=max_price_yen,json=maxPriceYen,proto3" json:"max_price_yen,omitempty"`
+	InStock     bool  `protobuf:"varint,8,opt,name=in_stock,json=inStock,proto3" json:"in_stock,omitempty"`
+	// 公開をやめたか、店舗が営業していないときは false。商品の画面は開けない。
+	Available     bool                   `protobuf:"varint,9,opt,name=available,proto3" json:"available,omitempty"`
+	AddedAt       *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=added_at,json=addedAt,proto3" json:"added_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Favorite) Reset() {
+	*x = Favorite{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Favorite) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Favorite) ProtoMessage() {}
+
+func (x *Favorite) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Favorite.ProtoReflect.Descriptor instead.
+func (*Favorite) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *Favorite) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+func (x *Favorite) GetShopId() string {
+	if x != nil {
+		return x.ShopId
+	}
+	return ""
+}
+
+func (x *Favorite) GetShopName() string {
+	if x != nil {
+		return x.ShopName
+	}
+	return ""
+}
+
+func (x *Favorite) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Favorite) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
+	}
+	return ""
+}
+
+func (x *Favorite) GetMinPriceYen() int64 {
+	if x != nil {
+		return x.MinPriceYen
+	}
+	return 0
+}
+
+func (x *Favorite) GetMaxPriceYen() int64 {
+	if x != nil {
+		return x.MaxPriceYen
+	}
+	return 0
+}
+
+func (x *Favorite) GetInStock() bool {
+	if x != nil {
+		return x.InStock
+	}
+	return false
+}
+
+func (x *Favorite) GetAvailable() bool {
+	if x != nil {
+		return x.Available
+	}
+	return false
+}
+
+func (x *Favorite) GetAddedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.AddedAt
+	}
+	return nil
+}
+
+type ListFavoritesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFavoritesRequest) Reset() {
+	*x = ListFavoritesRequest{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFavoritesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFavoritesRequest) ProtoMessage() {}
+
+func (x *ListFavoritesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFavoritesRequest.ProtoReflect.Descriptor instead.
+func (*ListFavoritesRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{13}
+}
+
+type ListFavoritesResponse struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Favorites []*Favorite            `protobuf:"bytes,1,rep,name=favorites,proto3" json:"favorites,omitempty"`
+	// 再入荷と値下げの知らせを受け取るとき true。
+	Notice        bool `protobuf:"varint,2,opt,name=notice,proto3" json:"notice,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFavoritesResponse) Reset() {
+	*x = ListFavoritesResponse{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFavoritesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFavoritesResponse) ProtoMessage() {}
+
+func (x *ListFavoritesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFavoritesResponse.ProtoReflect.Descriptor instead.
+func (*ListFavoritesResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ListFavoritesResponse) GetFavorites() []*Favorite {
+	if x != nil {
+		return x.Favorites
+	}
+	return nil
+}
+
+func (x *ListFavoritesResponse) GetNotice() bool {
+	if x != nil {
+		return x.Notice
+	}
+	return false
+}
+
+type GetFavoriteRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProductId     string                 `protobuf:"bytes,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetFavoriteRequest) Reset() {
+	*x = GetFavoriteRequest{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetFavoriteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetFavoriteRequest) ProtoMessage() {}
+
+func (x *GetFavoriteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetFavoriteRequest.ProtoReflect.Descriptor instead.
+func (*GetFavoriteRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *GetFavoriteRequest) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+type GetFavoriteResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// お気に入りに入っているとき true。
+	Favorite      bool `protobuf:"varint,1,opt,name=favorite,proto3" json:"favorite,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetFavoriteResponse) Reset() {
+	*x = GetFavoriteResponse{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetFavoriteResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetFavoriteResponse) ProtoMessage() {}
+
+func (x *GetFavoriteResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetFavoriteResponse.ProtoReflect.Descriptor instead.
+func (*GetFavoriteResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *GetFavoriteResponse) GetFavorite() bool {
+	if x != nil {
+		return x.Favorite
+	}
+	return false
+}
+
+type AddFavoriteRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProductId     string                 `protobuf:"bytes,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddFavoriteRequest) Reset() {
+	*x = AddFavoriteRequest{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddFavoriteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddFavoriteRequest) ProtoMessage() {}
+
+func (x *AddFavoriteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddFavoriteRequest.ProtoReflect.Descriptor instead.
+func (*AddFavoriteRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *AddFavoriteRequest) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+type AddFavoriteResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddFavoriteResponse) Reset() {
+	*x = AddFavoriteResponse{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddFavoriteResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddFavoriteResponse) ProtoMessage() {}
+
+func (x *AddFavoriteResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddFavoriteResponse.ProtoReflect.Descriptor instead.
+func (*AddFavoriteResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{18}
+}
+
+type RemoveFavoriteRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProductId     string                 `protobuf:"bytes,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveFavoriteRequest) Reset() {
+	*x = RemoveFavoriteRequest{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveFavoriteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveFavoriteRequest) ProtoMessage() {}
+
+func (x *RemoveFavoriteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveFavoriteRequest.ProtoReflect.Descriptor instead.
+func (*RemoveFavoriteRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *RemoveFavoriteRequest) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+type RemoveFavoriteResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemoveFavoriteResponse) Reset() {
+	*x = RemoveFavoriteResponse{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemoveFavoriteResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemoveFavoriteResponse) ProtoMessage() {}
+
+func (x *RemoveFavoriteResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemoveFavoriteResponse.ProtoReflect.Descriptor instead.
+func (*RemoveFavoriteResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{20}
+}
+
+type SetFavoriteNoticeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Notice        bool                   `protobuf:"varint,1,opt,name=notice,proto3" json:"notice,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetFavoriteNoticeRequest) Reset() {
+	*x = SetFavoriteNoticeRequest{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetFavoriteNoticeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetFavoriteNoticeRequest) ProtoMessage() {}
+
+func (x *SetFavoriteNoticeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetFavoriteNoticeRequest.ProtoReflect.Descriptor instead.
+func (*SetFavoriteNoticeRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *SetFavoriteNoticeRequest) GetNotice() bool {
+	if x != nil {
+		return x.Notice
+	}
+	return false
+}
+
+type SetFavoriteNoticeResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetFavoriteNoticeResponse) Reset() {
+	*x = SetFavoriteNoticeResponse{}
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetFavoriteNoticeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetFavoriteNoticeResponse) ProtoMessage() {}
+
+func (x *SetFavoriteNoticeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_customer_v1_customer_service_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetFavoriteNoticeResponse.ProtoReflect.Descriptor instead.
+func (*SetFavoriteNoticeResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_customer_v1_customer_service_proto_rawDescGZIP(), []int{22}
+}
+
 var File_nakamise_customer_v1_customer_service_proto protoreflect.FileDescriptor
 
 const file_nakamise_customer_v1_customer_service_proto_rawDesc = "" +
 	"\n" +
-	"+nakamise/customer/v1/customer_service.proto\x12\x14nakamise.customer.v1\"\xe5\x01\n" +
+	"+nakamise/customer/v1/customer_service.proto\x12\x14nakamise.customer.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe5\x01\n" +
 	"\x0eAddressContent\x12%\n" +
 	"\x0erecipient_name\x18\x01 \x01(\tR\rrecipientName\x12\x1f\n" +
 	"\vpostal_code\x18\x02 \x01(\tR\n" +
@@ -655,13 +1194,51 @@ const file_nakamise_customer_v1_customer_service_proto_rawDesc = "" +
 	"\x18SetDefaultAddressRequest\x12\x1d\n" +
 	"\n" +
 	"address_id\x18\x01 \x01(\tR\taddressId\"\x1b\n" +
-	"\x19SetDefaultAddressResponse2\xb4\x04\n" +
+	"\x19SetDefaultAddressResponse\"\xc8\x02\n" +
+	"\bFavorite\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x01 \x01(\tR\tproductId\x12\x17\n" +
+	"\ashop_id\x18\x02 \x01(\tR\x06shopId\x12\x1b\n" +
+	"\tshop_name\x18\x03 \x01(\tR\bshopName\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12\x1b\n" +
+	"\timage_url\x18\x05 \x01(\tR\bimageUrl\x12\"\n" +
+	"\rmin_price_yen\x18\x06 \x01(\x03R\vminPriceYen\x12\"\n" +
+	"\rmax_price_yen\x18\a \x01(\x03R\vmaxPriceYen\x12\x19\n" +
+	"\bin_stock\x18\b \x01(\bR\ainStock\x12\x1c\n" +
+	"\tavailable\x18\t \x01(\bR\tavailable\x125\n" +
+	"\badded_at\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\aaddedAt\"\x16\n" +
+	"\x14ListFavoritesRequest\"m\n" +
+	"\x15ListFavoritesResponse\x12<\n" +
+	"\tfavorites\x18\x01 \x03(\v2\x1e.nakamise.customer.v1.FavoriteR\tfavorites\x12\x16\n" +
+	"\x06notice\x18\x02 \x01(\bR\x06notice\"3\n" +
+	"\x12GetFavoriteRequest\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x01 \x01(\tR\tproductId\"1\n" +
+	"\x13GetFavoriteResponse\x12\x1a\n" +
+	"\bfavorite\x18\x01 \x01(\bR\bfavorite\"3\n" +
+	"\x12AddFavoriteRequest\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x01 \x01(\tR\tproductId\"\x15\n" +
+	"\x13AddFavoriteResponse\"6\n" +
+	"\x15RemoveFavoriteRequest\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x01 \x01(\tR\tproductId\"\x18\n" +
+	"\x16RemoveFavoriteResponse\"2\n" +
+	"\x18SetFavoriteNoticeRequest\x12\x16\n" +
+	"\x06notice\x18\x01 \x01(\bR\x06notice\"\x1b\n" +
+	"\x19SetFavoriteNoticeResponse2\xd3\b\n" +
 	"\x0fCustomerService\x12m\n" +
 	"\rListAddresses\x12*.nakamise.customer.v1.ListAddressesRequest\x1a+.nakamise.customer.v1.ListAddressesResponse\"\x03\x90\x02\x01\x12h\n" +
 	"\rCreateAddress\x12*.nakamise.customer.v1.CreateAddressRequest\x1a+.nakamise.customer.v1.CreateAddressResponse\x12h\n" +
 	"\rUpdateAddress\x12*.nakamise.customer.v1.UpdateAddressRequest\x1a+.nakamise.customer.v1.UpdateAddressResponse\x12h\n" +
 	"\rDeleteAddress\x12*.nakamise.customer.v1.DeleteAddressRequest\x1a+.nakamise.customer.v1.DeleteAddressResponse\x12t\n" +
-	"\x11SetDefaultAddress\x12..nakamise.customer.v1.SetDefaultAddressRequest\x1a/.nakamise.customer.v1.SetDefaultAddressResponseB\xf4\x01\n" +
+	"\x11SetDefaultAddress\x12..nakamise.customer.v1.SetDefaultAddressRequest\x1a/.nakamise.customer.v1.SetDefaultAddressResponse\x12m\n" +
+	"\rListFavorites\x12*.nakamise.customer.v1.ListFavoritesRequest\x1a+.nakamise.customer.v1.ListFavoritesResponse\"\x03\x90\x02\x01\x12g\n" +
+	"\vGetFavorite\x12(.nakamise.customer.v1.GetFavoriteRequest\x1a).nakamise.customer.v1.GetFavoriteResponse\"\x03\x90\x02\x01\x12b\n" +
+	"\vAddFavorite\x12(.nakamise.customer.v1.AddFavoriteRequest\x1a).nakamise.customer.v1.AddFavoriteResponse\x12k\n" +
+	"\x0eRemoveFavorite\x12+.nakamise.customer.v1.RemoveFavoriteRequest\x1a,.nakamise.customer.v1.RemoveFavoriteResponse\x12t\n" +
+	"\x11SetFavoriteNotice\x12..nakamise.customer.v1.SetFavoriteNoticeRequest\x1a/.nakamise.customer.v1.SetFavoriteNoticeResponseB\xf4\x01\n" +
 	"\x18com.nakamise.customer.v1B\x14CustomerServiceProtoP\x01ZPgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/customer/v1;customerv1\xa2\x02\x03NCX\xaa\x02\x14Nakamise.Customer.V1\xca\x02\x14Nakamise\\Customer\\V1\xe2\x02 Nakamise\\Customer\\V1\\GPBMetadata\xea\x02\x16Nakamise::Customer::V1b\x06proto3"
 
 var (
@@ -676,7 +1253,7 @@ func file_nakamise_customer_v1_customer_service_proto_rawDescGZIP() []byte {
 	return file_nakamise_customer_v1_customer_service_proto_rawDescData
 }
 
-var file_nakamise_customer_v1_customer_service_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_nakamise_customer_v1_customer_service_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_nakamise_customer_v1_customer_service_proto_goTypes = []any{
 	(*AddressContent)(nil),            // 0: nakamise.customer.v1.AddressContent
 	(*Address)(nil),                   // 1: nakamise.customer.v1.Address
@@ -690,6 +1267,18 @@ var file_nakamise_customer_v1_customer_service_proto_goTypes = []any{
 	(*DeleteAddressResponse)(nil),     // 9: nakamise.customer.v1.DeleteAddressResponse
 	(*SetDefaultAddressRequest)(nil),  // 10: nakamise.customer.v1.SetDefaultAddressRequest
 	(*SetDefaultAddressResponse)(nil), // 11: nakamise.customer.v1.SetDefaultAddressResponse
+	(*Favorite)(nil),                  // 12: nakamise.customer.v1.Favorite
+	(*ListFavoritesRequest)(nil),      // 13: nakamise.customer.v1.ListFavoritesRequest
+	(*ListFavoritesResponse)(nil),     // 14: nakamise.customer.v1.ListFavoritesResponse
+	(*GetFavoriteRequest)(nil),        // 15: nakamise.customer.v1.GetFavoriteRequest
+	(*GetFavoriteResponse)(nil),       // 16: nakamise.customer.v1.GetFavoriteResponse
+	(*AddFavoriteRequest)(nil),        // 17: nakamise.customer.v1.AddFavoriteRequest
+	(*AddFavoriteResponse)(nil),       // 18: nakamise.customer.v1.AddFavoriteResponse
+	(*RemoveFavoriteRequest)(nil),     // 19: nakamise.customer.v1.RemoveFavoriteRequest
+	(*RemoveFavoriteResponse)(nil),    // 20: nakamise.customer.v1.RemoveFavoriteResponse
+	(*SetFavoriteNoticeRequest)(nil),  // 21: nakamise.customer.v1.SetFavoriteNoticeRequest
+	(*SetFavoriteNoticeResponse)(nil), // 22: nakamise.customer.v1.SetFavoriteNoticeResponse
+	(*timestamppb.Timestamp)(nil),     // 23: google.protobuf.Timestamp
 }
 var file_nakamise_customer_v1_customer_service_proto_depIdxs = []int32{
 	0,  // 0: nakamise.customer.v1.Address.content:type_name -> nakamise.customer.v1.AddressContent
@@ -698,21 +1287,33 @@ var file_nakamise_customer_v1_customer_service_proto_depIdxs = []int32{
 	1,  // 3: nakamise.customer.v1.CreateAddressResponse.address:type_name -> nakamise.customer.v1.Address
 	0,  // 4: nakamise.customer.v1.UpdateAddressRequest.content:type_name -> nakamise.customer.v1.AddressContent
 	1,  // 5: nakamise.customer.v1.UpdateAddressResponse.address:type_name -> nakamise.customer.v1.Address
-	2,  // 6: nakamise.customer.v1.CustomerService.ListAddresses:input_type -> nakamise.customer.v1.ListAddressesRequest
-	4,  // 7: nakamise.customer.v1.CustomerService.CreateAddress:input_type -> nakamise.customer.v1.CreateAddressRequest
-	6,  // 8: nakamise.customer.v1.CustomerService.UpdateAddress:input_type -> nakamise.customer.v1.UpdateAddressRequest
-	8,  // 9: nakamise.customer.v1.CustomerService.DeleteAddress:input_type -> nakamise.customer.v1.DeleteAddressRequest
-	10, // 10: nakamise.customer.v1.CustomerService.SetDefaultAddress:input_type -> nakamise.customer.v1.SetDefaultAddressRequest
-	3,  // 11: nakamise.customer.v1.CustomerService.ListAddresses:output_type -> nakamise.customer.v1.ListAddressesResponse
-	5,  // 12: nakamise.customer.v1.CustomerService.CreateAddress:output_type -> nakamise.customer.v1.CreateAddressResponse
-	7,  // 13: nakamise.customer.v1.CustomerService.UpdateAddress:output_type -> nakamise.customer.v1.UpdateAddressResponse
-	9,  // 14: nakamise.customer.v1.CustomerService.DeleteAddress:output_type -> nakamise.customer.v1.DeleteAddressResponse
-	11, // 15: nakamise.customer.v1.CustomerService.SetDefaultAddress:output_type -> nakamise.customer.v1.SetDefaultAddressResponse
-	11, // [11:16] is the sub-list for method output_type
-	6,  // [6:11] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	23, // 6: nakamise.customer.v1.Favorite.added_at:type_name -> google.protobuf.Timestamp
+	12, // 7: nakamise.customer.v1.ListFavoritesResponse.favorites:type_name -> nakamise.customer.v1.Favorite
+	2,  // 8: nakamise.customer.v1.CustomerService.ListAddresses:input_type -> nakamise.customer.v1.ListAddressesRequest
+	4,  // 9: nakamise.customer.v1.CustomerService.CreateAddress:input_type -> nakamise.customer.v1.CreateAddressRequest
+	6,  // 10: nakamise.customer.v1.CustomerService.UpdateAddress:input_type -> nakamise.customer.v1.UpdateAddressRequest
+	8,  // 11: nakamise.customer.v1.CustomerService.DeleteAddress:input_type -> nakamise.customer.v1.DeleteAddressRequest
+	10, // 12: nakamise.customer.v1.CustomerService.SetDefaultAddress:input_type -> nakamise.customer.v1.SetDefaultAddressRequest
+	13, // 13: nakamise.customer.v1.CustomerService.ListFavorites:input_type -> nakamise.customer.v1.ListFavoritesRequest
+	15, // 14: nakamise.customer.v1.CustomerService.GetFavorite:input_type -> nakamise.customer.v1.GetFavoriteRequest
+	17, // 15: nakamise.customer.v1.CustomerService.AddFavorite:input_type -> nakamise.customer.v1.AddFavoriteRequest
+	19, // 16: nakamise.customer.v1.CustomerService.RemoveFavorite:input_type -> nakamise.customer.v1.RemoveFavoriteRequest
+	21, // 17: nakamise.customer.v1.CustomerService.SetFavoriteNotice:input_type -> nakamise.customer.v1.SetFavoriteNoticeRequest
+	3,  // 18: nakamise.customer.v1.CustomerService.ListAddresses:output_type -> nakamise.customer.v1.ListAddressesResponse
+	5,  // 19: nakamise.customer.v1.CustomerService.CreateAddress:output_type -> nakamise.customer.v1.CreateAddressResponse
+	7,  // 20: nakamise.customer.v1.CustomerService.UpdateAddress:output_type -> nakamise.customer.v1.UpdateAddressResponse
+	9,  // 21: nakamise.customer.v1.CustomerService.DeleteAddress:output_type -> nakamise.customer.v1.DeleteAddressResponse
+	11, // 22: nakamise.customer.v1.CustomerService.SetDefaultAddress:output_type -> nakamise.customer.v1.SetDefaultAddressResponse
+	14, // 23: nakamise.customer.v1.CustomerService.ListFavorites:output_type -> nakamise.customer.v1.ListFavoritesResponse
+	16, // 24: nakamise.customer.v1.CustomerService.GetFavorite:output_type -> nakamise.customer.v1.GetFavoriteResponse
+	18, // 25: nakamise.customer.v1.CustomerService.AddFavorite:output_type -> nakamise.customer.v1.AddFavoriteResponse
+	20, // 26: nakamise.customer.v1.CustomerService.RemoveFavorite:output_type -> nakamise.customer.v1.RemoveFavoriteResponse
+	22, // 27: nakamise.customer.v1.CustomerService.SetFavoriteNotice:output_type -> nakamise.customer.v1.SetFavoriteNoticeResponse
+	18, // [18:28] is the sub-list for method output_type
+	8,  // [8:18] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_customer_v1_customer_service_proto_init() }
@@ -726,7 +1327,7 @@ func file_nakamise_customer_v1_customer_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_customer_v1_customer_service_proto_rawDesc), len(file_nakamise_customer_v1_customer_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

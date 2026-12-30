@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package nakamise.customer.v1;
+
+// 売り切れていたお気に入りの商品が、また買えるようになったときに、入れている会員ごとに出る。
+// 知らせを受け取らない会員の分は出ない。
+message FavoriteRestocked {
+  // 会員のID。
+  string member_subject = 1;
+  string product_id = 2;
+  // 入荷したSKU。
+  string sku_id = 3;
+}
+
+// お気に入りの商品が、入れたときか前に知らせたときより安くなったときに、入れている会員ごとに出る。
+// 知らせを受け取らない会員の分は出ない。
+message FavoritePriceDropped {
+  // 会員のID。
+  string member_subject = 1;
+  string product_id = 2;
+  // 販売中のSKUの、いちばん安い価格。前は、入れたときか前に知らせたときの価格。
+  int64 old_price_yen = 3;
+  int64 new_price_yen = 4;
+}
