@@ -1,0 +1,225 @@
+syntax = "proto3";
+
+package nakamise.analytics.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 購入画面の見せ方をAとBに分けて比べる、A/Bテスト（実験）を扱う。
+// 比べられる場所と、それぞれのAとBの中身は決まっている。実験は、場所ごとに1つずつ行う。
+service ExperimentService {
+  // 比べられる場所と、いまの見せ方。購入画面はこれを見て、どちらを見せるかを決める。
+  rpc ListExperimentTargets(ListExperimentTargetsRequest) returns (ListExperimentTargetsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 購入画面だけが使う。実験中の画面を見たこと、カートに入れたこと、注文したことを残す。
+  // 終わった実験のものは残さない。同じことを何度送っても、結果は同じ。
+  rpc RecordExperiment(RecordExperimentRequest) returns (RecordExperimentResponse);
+
+  // 以下は運営だけが使える。実験を、始めたのが新しい順に返す。
+  rpc ListExperiments(ListExperimentsRequest) returns (ListExperimentsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 実験の内容と結果。結果は、イベントから作るので少し遅れて反映される。
+  rpc GetExperiment(GetExperimentRequest) returns (GetExperimentResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 以下は管理者だけが使える。実験を始める。お客さまの画面にすぐに反映される。始めた後に、分け方と期間は変えられない。
+  rpc StartExperiment(StartExperimentRequest) returns (StartExperimentResponse);
+  // 実験を終え、これから全員に見せるほうを決める。元に戻せない。そのときの結果を残し、ブラウザーごとの記録は消す。
+  rpc FinishExperiment(FinishExperimentRequest) returns (FinishExperimentResponse);
+  // 実験をせずに、全員に見せるほうを決める。その場所の実験を終えるまでは使えない。
+  rpc ChooseVariant(ChooseVariantRequest) returns (ChooseVariantResponse);
+}
+
+// 比べられる場所。
+enum ExperimentTarget {
+  EXPERIMENT_TARGET_UNSPECIFIED = 0;
+  // 検索結果の「おすすめ順」。Aは誰にも同じ並び、Bは見た商品に近いものを上げた並び。商品を見たことのある人だけを数える。
+  EXPERIMENT_TARGET_SEARCH_PERSONALIZATION = 1;
+  // トップの棚の順。Aは特集が先、Bは最近見た商品とおすすめが先。商品を見たことのある人だけを数える。
+  EXPERIMENT_TARGET_HOME_SHELVES = 2;
+  // カートの下のおすすめ。Aは出す、Bは出さない。
+  EXPERIMENT_TARGET_CART_SUGGESTIONS = 3;
+}
+
+enum ExperimentVariant {
+  EXPERIMENT_VARIANT_UNSPECIFIED = 0;
+  EXPERIMENT_VARIANT_A = 1;
+  EXPERIMENT_VARIANT_B = 2;
+}
+
+enum ExperimentState {
+  EXPERIMENT_STATE_UNSPECIFIED = 0;
+  EXPERIMENT_STATE_RUNNING = 1;
+  // 期間が過ぎ、どちらを採るかを運営が決めるのを待っている。お客さまには、始める前の見せ方を出している。
+  EXPERIMENT_STATE_AWAITING_DECISION = 2;
+  EXPERIMENT_STATE_FINISHED = 3;
+}
+
+// 買った人の割合から決めた判定。
+enum ExperimentVerdict {
+  EXPERIMENT_VERDICT_UNSPECIFIED = 0;
+  // 期間の途中。途中の差は偶然のことが多いので、判定しない。
+  EXPERIMENT_VERDICT_IN_PROGRESS = 1;
+  // 買った人か買わなかった人が、AかBで10人に満たない。
+  EXPERIMENT_VERDICT_TOO_FEW = 2;
+  // AとBの人数が、決めた割合から大きく外れている。記録か振り分けがおかしいので、結果を使わない。
+  EXPERIMENT_VERDICT_UNEVEN = 3;
+  // 偶然と区別できる差がない。差がないと分かったのではない。
+  EXPERIMENT_VERDICT_NO_DIFFERENCE = 4;
+  EXPERIMENT_VERDICT_A_BETTER = 5;
+  EXPERIMENT_VERDICT_B_BETTER = 6;
+}
+
+message ExperimentTargetStatus {
+  ExperimentTarget target = 1;
+  // いま全員に見せるほう。実験中は、実験の対象にならない人に見せるほう。
+  ExperimentVariant current = 2;
+  // 期間中の実験。なければ空。期間が過ぎて判断を待つものは入らない。
+  RunningExperiment running = 3;
+}
+
+message RunningExperiment {
+  string experiment_id = 1;
+  // Bを見せる割合。10 から 90。
+  int32 b_percent = 2;
+  google.protobuf.Timestamp ends_at = 3;
+}
+
+message Experiment {
+  string id = 1;
+  ExperimentTarget target = 2;
+  ExperimentState state = 3;
+  string name = 4;
+  // 確かめたいことや、そう考えた理由。なければ空。
+  string hypothesis = 5;
+  int32 b_percent = 6;
+  google.protobuf.Timestamp started_at = 7;
+  google.protobuf.Timestamp ends_at = 8;
+  // 終える前は空。
+  google.protobuf.Timestamp finished_at = 9;
+  // 終えたときに採ったほう。
+  ExperimentVariant adopted = 10;
+}
+
+// 人数は、ブラウザーの数で数える。同じ人でも、違う端末は別に数える。
+message VariantResult {
+  // この見せ方を見た人の数。
+  int64 visitors = 1;
+  // 見た後に、商品をカートに入れた人の数。
+  int64 carted = 2;
+  // 見た後に買った人の数。以下の3つに、すべて取り消した注文は入らない。返品は引かない。
+  int64 buyers = 3;
+  int64 orders = 4;
+  // 税込み、送料込みで、店舗の値引きを引いた額。
+  int64 sales_yen = 5;
+}
+
+// BからAを引いた差。low から high は、本当の差が入っていると考えられる範囲（95%信頼区間）。0をまたげば、偶然かもしれない。
+message Difference {
+  double value = 1;
+  double low = 2;
+  double high = 3;
+}
+
+message ExperimentResult {
+  VariantResult a = 1;
+  VariantResult b = 2;
+  // 買った人の割合の差。0.01 が1ポイント。人数が足りなければ空。
+  Difference buyer_rate = 3;
+  // 見た人1人あたりの売上の差。円。人数が足りなければ空。
+  Difference sales_per_visitor_yen = 4;
+  ExperimentVerdict verdict = 5;
+}
+
+message ListExperimentTargetsRequest {}
+
+message ListExperimentTargetsResponse {
+  // すべての場所。ExperimentTarget の番号の順。
+  repeated ExperimentTargetStatus targets = 1;
+}
+
+enum ExperimentEvent {
+  EXPERIMENT_EVENT_UNSPECIFIED = 0;
+  // 比べている画面を見た。AとBで同じ条件のときに送る。
+  EXPERIMENT_EVENT_SEEN = 1;
+  // 以下は、先に見た人の分だけを残す。
+  EXPERIMENT_EVENT_CARTED = 2;
+  EXPERIMENT_EVENT_ORDERED = 3;
+}
+
+message ExperimentVisit {
+  string experiment_id = 1;
+  // ブラウザーと実験の組ごとに違う、UUID の形の番号。会員や、ほかの実験の番号とは結び付けられないものにする。
+  string visitor_id = 2;
+  // 見せたほう。最初に送ったものを残す。
+  ExperimentVariant variant = 3;
+}
+
+message RecordExperimentRequest {
+  // 10件まで。
+  repeated ExperimentVisit visits = 1;
+  ExperimentEvent event = 2;
+  // ORDERED のときだけ入れる。
+  string order_id = 3;
+}
+
+message RecordExperimentResponse {}
+
+message ListExperimentsRequest {
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListExperimentsResponse {
+  repeated Experiment experiments = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+message GetExperimentRequest {
+  string experiment_id = 1;
+}
+
+message GetExperimentResponse {
+  Experiment experiment = 1;
+  ExperimentResult result = 2;
+}
+
+message StartExperimentRequest {
+  ExperimentTarget target = 1;
+  // 1から60文字。
+  string name = 2;
+  // 500文字まで。なければ空。
+  string hypothesis = 3;
+  // Bを見せる割合。10 から 90。0 のときは 50。
+  int32 b_percent = 4;
+  // 続ける日数。7 から 60。0 のときは 14。曜日で買い方が違うので、7の倍数を勧める。
+  int32 days = 5;
+  string idempotency_key = 6;
+}
+
+message StartExperimentResponse {
+  Experiment experiment = 1;
+}
+
+message FinishExperimentRequest {
+  string experiment_id = 1;
+  // これから全員に見せるほう。
+  ExperimentVariant adopt = 2;
+}
+
+message FinishExperimentResponse {
+  Experiment experiment = 1;
+  ExperimentResult result = 2;
+}
+
+message ChooseVariantRequest {
+  ExperimentTarget target = 1;
+  ExperimentVariant variant = 2;
+}
+
+message ChooseVariantResponse {
+  ExperimentTargetStatus target = 1;
+}
