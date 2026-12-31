@@ -22,6 +22,8 @@ service SellerService {
   }
   // 店舗の情報を置き換える。
   rpc UpdateShopProfile(UpdateShopProfileRequest) returns (UpdateShopProfileResponse);
+  // 店舗のページの見た目と読み物を置き換える。お客さまの画面もすぐに変わる。空にすると、最初の見た目に戻る。
+  rpc SetShopDesign(SetShopDesignRequest) returns (SetShopDesignResponse);
   // 送料の決まりを置き換える。
   rpc SetShippingRule(SetShippingRuleRequest) returns (SetShippingRuleResponse);
   // 発送までの日数と休業日を置き換える。
@@ -69,6 +71,69 @@ message ShopProfile {
   string invoice_registration_number = 7;
 }
 
+// 店舗のページの先頭の形。
+enum CoverLayout {
+  // SIDE と同じ。
+  COVER_LAYOUT_UNSPECIFIED = 0;
+  // 文と画像を左右に並べる。画像がなければ、商品の写真を使う。
+  COVER_LAYOUT_SIDE = 1;
+  // 画像を幅いっぱいに見せ、文を重ねる。画像がなければ、色だけの面になる。
+  COVER_LAYOUT_WIDE = 2;
+  // ロゴと文を中央に置く。画像は使わない。
+  COVER_LAYOUT_CENTER = 3;
+}
+
+// 店舗名と見出しの書体。
+enum HeadingFont {
+  // GOTHIC と同じ。
+  HEADING_FONT_UNSPECIFIED = 0;
+  // ゴシック体。
+  HEADING_FONT_GOTHIC = 1;
+  // 明朝体。
+  HEADING_FONT_MINCHO = 2;
+}
+
+// すべての商品の並べ方。
+enum ProductLayout {
+  // GRID と同じ。
+  PRODUCT_LAYOUT_UNSPECIFIED = 0;
+  // 小さめの写真で、多くの商品を一度に見せる。
+  PRODUCT_LAYOUT_GRID = 1;
+  // 大きな写真で、1点ずつ見せる。
+  PRODUCT_LAYOUT_LARGE = 2;
+}
+
+// 店舗のページの見た目と読み物。文字の色は、読みやすいように画面が決める。
+message ShopDesign {
+  // https の画像URL。正方形に切り抜いて見せる。なければ空。
+  string logo_url = 1;
+  // 先頭に出す、https の画像URL。横長の写真が向く。なければ空。
+  string cover_image_url = 2;
+  // 店舗名に添える短い言葉。60文字まで。なければ空。
+  string tagline = 3;
+  // 店舗の色。「#1a2b3c」の形。空なら、薄い灰色を使う。
+  string color = 4;
+  CoverLayout cover_layout = 5;
+  HeadingFont heading_font = 6;
+  ProductLayout product_layout = 7;
+  // 先頭のすぐ下に出すお知らせ。200文字まで。なければ空。
+  string announcement = 8;
+  // 商品の一覧の上に、この順で見せる。8段まで。
+  repeated ShopSection sections = 9;
+}
+
+// 店主のおすすめや作り手の紹介などの、ひとまとまり。文か画像か商品のどれかは要る。
+message ShopSection {
+  // 60文字まで。なければ空。
+  string heading = 1;
+  // 1000文字まで。なければ空。
+  string text = 2;
+  // https の画像URL。なければ空。
+  string image_url = 3;
+  // 見せる順。12点まで。この店舗が販売中の商品だけが、お客さまに見える。
+  repeated string product_ids = 4;
+}
+
 // 送料の決まり。金額は税込みの円。
 message ShippingRule {
   // regional_fees にない都道府県への送料。
@@ -113,6 +178,7 @@ message Shop {
   string status_reason = 6;
   google.protobuf.Timestamp created_at = 7;
   ShippingSchedule shipping_schedule = 8;
+  ShopDesign design = 9;
 }
 
 message PublicShop {
@@ -124,6 +190,7 @@ message PublicShop {
   ShippingSchedule shipping_schedule = 5;
   // いま注文すると、遅くともこの日に発送する。YYYY-MM-DD の形。日数を約束しない店舗では空。
   string ship_by = 6;
+  ShopDesign design = 7;
 }
 
 message ApplyShopRequest {
@@ -163,6 +230,15 @@ message UpdateShopProfileRequest {
 }
 
 message UpdateShopProfileResponse {
+  Shop shop = 1;
+}
+
+message SetShopDesignRequest {
+  string shop_id = 1;
+  ShopDesign design = 2;
+}
+
+message SetShopDesignResponse {
   Shop shop = 1;
 }
 

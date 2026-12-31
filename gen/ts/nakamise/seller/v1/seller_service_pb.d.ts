@@ -64,6 +64,117 @@ export declare type ShopProfile = Message<"nakamise.seller.v1.ShopProfile"> & {
 export declare const ShopProfileSchema: GenMessage<ShopProfile>;
 
 /**
+ * 店舗のページの見た目と読み物。文字の色は、読みやすいように画面が決める。
+ *
+ * @generated from message nakamise.seller.v1.ShopDesign
+ */
+export declare type ShopDesign = Message<"nakamise.seller.v1.ShopDesign"> & {
+  /**
+   * https の画像URL。正方形に切り抜いて見せる。なければ空。
+   *
+   * @generated from field: string logo_url = 1;
+   */
+  logoUrl: string;
+
+  /**
+   * 先頭に出す、https の画像URL。横長の写真が向く。なければ空。
+   *
+   * @generated from field: string cover_image_url = 2;
+   */
+  coverImageUrl: string;
+
+  /**
+   * 店舗名に添える短い言葉。60文字まで。なければ空。
+   *
+   * @generated from field: string tagline = 3;
+   */
+  tagline: string;
+
+  /**
+   * 店舗の色。「#1a2b3c」の形。空なら、薄い灰色を使う。
+   *
+   * @generated from field: string color = 4;
+   */
+  color: string;
+
+  /**
+   * @generated from field: nakamise.seller.v1.CoverLayout cover_layout = 5;
+   */
+  coverLayout: CoverLayout;
+
+  /**
+   * @generated from field: nakamise.seller.v1.HeadingFont heading_font = 6;
+   */
+  headingFont: HeadingFont;
+
+  /**
+   * @generated from field: nakamise.seller.v1.ProductLayout product_layout = 7;
+   */
+  productLayout: ProductLayout;
+
+  /**
+   * 先頭のすぐ下に出すお知らせ。200文字まで。なければ空。
+   *
+   * @generated from field: string announcement = 8;
+   */
+  announcement: string;
+
+  /**
+   * 商品の一覧の上に、この順で見せる。8段まで。
+   *
+   * @generated from field: repeated nakamise.seller.v1.ShopSection sections = 9;
+   */
+  sections: ShopSection[];
+};
+
+/**
+ * Describes the message nakamise.seller.v1.ShopDesign.
+ * Use `create(ShopDesignSchema)` to create a new message.
+ */
+export declare const ShopDesignSchema: GenMessage<ShopDesign>;
+
+/**
+ * 店主のおすすめや作り手の紹介などの、ひとまとまり。文か画像か商品のどれかは要る。
+ *
+ * @generated from message nakamise.seller.v1.ShopSection
+ */
+export declare type ShopSection = Message<"nakamise.seller.v1.ShopSection"> & {
+  /**
+   * 60文字まで。なければ空。
+   *
+   * @generated from field: string heading = 1;
+   */
+  heading: string;
+
+  /**
+   * 1000文字まで。なければ空。
+   *
+   * @generated from field: string text = 2;
+   */
+  text: string;
+
+  /**
+   * https の画像URL。なければ空。
+   *
+   * @generated from field: string image_url = 3;
+   */
+  imageUrl: string;
+
+  /**
+   * 見せる順。12点まで。この店舗が販売中の商品だけが、お客さまに見える。
+   *
+   * @generated from field: repeated string product_ids = 4;
+   */
+  productIds: string[];
+};
+
+/**
+ * Describes the message nakamise.seller.v1.ShopSection.
+ * Use `create(ShopSectionSchema)` to create a new message.
+ */
+export declare const ShopSectionSchema: GenMessage<ShopSection>;
+
+/**
  * 送料の決まり。金額は税込みの円。
  *
  * @generated from message nakamise.seller.v1.ShippingRule
@@ -225,6 +336,11 @@ export declare type Shop = Message<"nakamise.seller.v1.Shop"> & {
    * @generated from field: nakamise.seller.v1.ShippingSchedule shipping_schedule = 8;
    */
   shippingSchedule?: ShippingSchedule | undefined;
+
+  /**
+   * @generated from field: nakamise.seller.v1.ShopDesign design = 9;
+   */
+  design?: ShopDesign | undefined;
 };
 
 /**
@@ -270,6 +386,11 @@ export declare type PublicShop = Message<"nakamise.seller.v1.PublicShop"> & {
    * @generated from field: string ship_by = 6;
    */
   shipBy: string;
+
+  /**
+   * @generated from field: nakamise.seller.v1.ShopDesign design = 7;
+   */
+  design?: ShopDesign | undefined;
 };
 
 /**
@@ -443,6 +564,43 @@ export declare type UpdateShopProfileResponse = Message<"nakamise.seller.v1.Upda
  * Use `create(UpdateShopProfileResponseSchema)` to create a new message.
  */
 export declare const UpdateShopProfileResponseSchema: GenMessage<UpdateShopProfileResponse>;
+
+/**
+ * @generated from message nakamise.seller.v1.SetShopDesignRequest
+ */
+export declare type SetShopDesignRequest = Message<"nakamise.seller.v1.SetShopDesignRequest"> & {
+  /**
+   * @generated from field: string shop_id = 1;
+   */
+  shopId: string;
+
+  /**
+   * @generated from field: nakamise.seller.v1.ShopDesign design = 2;
+   */
+  design?: ShopDesign | undefined;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.SetShopDesignRequest.
+ * Use `create(SetShopDesignRequestSchema)` to create a new message.
+ */
+export declare const SetShopDesignRequestSchema: GenMessage<SetShopDesignRequest>;
+
+/**
+ * @generated from message nakamise.seller.v1.SetShopDesignResponse
+ */
+export declare type SetShopDesignResponse = Message<"nakamise.seller.v1.SetShopDesignResponse"> & {
+  /**
+   * @generated from field: nakamise.seller.v1.Shop shop = 1;
+   */
+  shop?: Shop | undefined;
+};
+
+/**
+ * Describes the message nakamise.seller.v1.SetShopDesignResponse.
+ * Use `create(SetShopDesignResponseSchema)` to create a new message.
+ */
+export declare const SetShopDesignResponseSchema: GenMessage<SetShopDesignResponse>;
 
 /**
  * @generated from message nakamise.seller.v1.SetShippingRuleRequest
@@ -836,6 +994,112 @@ export enum ShopStatus {
 export declare const ShopStatusSchema: GenEnum<ShopStatus>;
 
 /**
+ * 店舗のページの先頭の形。
+ *
+ * @generated from enum nakamise.seller.v1.CoverLayout
+ */
+export enum CoverLayout {
+  /**
+   * SIDE と同じ。
+   *
+   * @generated from enum value: COVER_LAYOUT_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * 文と画像を左右に並べる。画像がなければ、商品の写真を使う。
+   *
+   * @generated from enum value: COVER_LAYOUT_SIDE = 1;
+   */
+  SIDE = 1,
+
+  /**
+   * 画像を幅いっぱいに見せ、文を重ねる。画像がなければ、色だけの面になる。
+   *
+   * @generated from enum value: COVER_LAYOUT_WIDE = 2;
+   */
+  WIDE = 2,
+
+  /**
+   * ロゴと文を中央に置く。画像は使わない。
+   *
+   * @generated from enum value: COVER_LAYOUT_CENTER = 3;
+   */
+  CENTER = 3,
+}
+
+/**
+ * Describes the enum nakamise.seller.v1.CoverLayout.
+ */
+export declare const CoverLayoutSchema: GenEnum<CoverLayout>;
+
+/**
+ * 店舗名と見出しの書体。
+ *
+ * @generated from enum nakamise.seller.v1.HeadingFont
+ */
+export enum HeadingFont {
+  /**
+   * GOTHIC と同じ。
+   *
+   * @generated from enum value: HEADING_FONT_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * ゴシック体。
+   *
+   * @generated from enum value: HEADING_FONT_GOTHIC = 1;
+   */
+  GOTHIC = 1,
+
+  /**
+   * 明朝体。
+   *
+   * @generated from enum value: HEADING_FONT_MINCHO = 2;
+   */
+  MINCHO = 2,
+}
+
+/**
+ * Describes the enum nakamise.seller.v1.HeadingFont.
+ */
+export declare const HeadingFontSchema: GenEnum<HeadingFont>;
+
+/**
+ * すべての商品の並べ方。
+ *
+ * @generated from enum nakamise.seller.v1.ProductLayout
+ */
+export enum ProductLayout {
+  /**
+   * GRID と同じ。
+   *
+   * @generated from enum value: PRODUCT_LAYOUT_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * 小さめの写真で、多くの商品を一度に見せる。
+   *
+   * @generated from enum value: PRODUCT_LAYOUT_GRID = 1;
+   */
+  GRID = 1,
+
+  /**
+   * 大きな写真で、1点ずつ見せる。
+   *
+   * @generated from enum value: PRODUCT_LAYOUT_LARGE = 2;
+   */
+  LARGE = 2,
+}
+
+/**
+ * Describes the enum nakamise.seller.v1.ProductLayout.
+ */
+export declare const ProductLayoutSchema: GenEnum<ProductLayout>;
+
+/**
  * 出店の申込と審査、店舗の情報、送料、休止と退店を扱う。
  *
  * @generated from service nakamise.seller.v1.SellerService
@@ -890,6 +1154,16 @@ export declare const SellerService: GenService<{
     methodKind: "unary";
     input: typeof UpdateShopProfileRequestSchema;
     output: typeof UpdateShopProfileResponseSchema;
+  },
+  /**
+   * 店舗のページの見た目と読み物を置き換える。お客さまの画面もすぐに変わる。空にすると、最初の見た目に戻る。
+   *
+   * @generated from rpc nakamise.seller.v1.SellerService.SetShopDesign
+   */
+  setShopDesign: {
+    methodKind: "unary";
+    input: typeof SetShopDesignRequestSchema;
+    output: typeof SetShopDesignResponseSchema;
   },
   /**
    * 送料の決まりを置き換える。
