@@ -24,7 +24,7 @@ const (
 type SortOrder int32
 
 const (
-	// 言葉があれば合っている順、なければ新しい順。
+	// 言葉があれば合っている順、なければ新しい順。liked_product_ids を渡すと、その人の好みも加える。
 	SortOrder_SORT_ORDER_UNSPECIFIED SortOrder = 0
 	SortOrder_SORT_ORDER_NEWEST      SortOrder = 1
 	SortOrder_SORT_ORDER_PRICE_ASC   SortOrder = 2
@@ -275,10 +275,14 @@ type SearchProductsRequest struct {
 	MinRatingX10 int32     `protobuf:"varint,7,opt,name=min_rating_x10,json=minRatingX10,proto3" json:"min_rating_x10,omitempty"`
 	Sort         SortOrder `protobuf:"varint,8,opt,name=sort,proto3,enum=nakamise.search.v1.SortOrder" json:"sort,omitempty"`
 	// 返す件数。0 のときは 24、上限は 100。
-	PageSize      int32  `protobuf:"varint,9,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	PageToken     string `protobuf:"bytes,10,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	PageSize  int32  `protobuf:"varint,9,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string `protobuf:"bytes,10,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// 並べ方をその人に合わせるための商品。見た商品などを、新しい順に20件まで。先にあるものほど重くみる。
+	// sort を選んでいないときだけ使う。探した言葉に同じくらい合う商品の中で、これに近い商品を上げる。見つかる商品と件数は変わらない。
+	// 続きのページでは、最初のページと同じものを渡す。変えると、同じ商品が2回出たり、抜けたりする。
+	LikedProductIds []string `protobuf:"bytes,11,rep,name=liked_product_ids,json=likedProductIds,proto3" json:"liked_product_ids,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *SearchProductsRequest) Reset() {
@@ -379,6 +383,13 @@ func (x *SearchProductsRequest) GetPageToken() string {
 		return x.PageToken
 	}
 	return ""
+}
+
+func (x *SearchProductsRequest) GetLikedProductIds() []string {
+	if x != nil {
+		return x.LikedProductIds
+	}
+	return nil
 }
 
 type SearchProductsResponse struct {
@@ -761,7 +772,7 @@ const file_nakamise_search_v1_search_service_proto_rawDesc = "" +
 	"\rCategoryCount\x12\x1f\n" +
 	"\vcategory_id\x18\x01 \x01(\tR\n" +
 	"categoryId\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"\xe8\x02\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\x94\x03\n" +
 	"\x15SearchProductsRequest\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\x12\x1f\n" +
 	"\vcategory_id\x18\x02 \x01(\tR\n" +
@@ -775,7 +786,8 @@ const file_nakamise_search_v1_search_service_proto_rawDesc = "" +
 	"\tpage_size\x18\t \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
 	"page_token\x18\n" +
-	" \x01(\tR\tpageToken\"\xd5\x01\n" +
+	" \x01(\tR\tpageToken\x12*\n" +
+	"\x11liked_product_ids\x18\v \x03(\tR\x0flikedProductIds\"\xd5\x01\n" +
 	"\x16SearchProductsResponse\x12:\n" +
 	"\bproducts\x18\x01 \x03(\v2\x1e.nakamise.search.v1.ProductHitR\bproducts\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x14\n" +

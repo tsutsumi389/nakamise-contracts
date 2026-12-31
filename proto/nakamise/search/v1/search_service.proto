@@ -24,7 +24,7 @@ service SearchService {
 }
 
 enum SortOrder {
-  // 言葉があれば合っている順、なければ新しい順。
+  // 言葉があれば合っている順、なければ新しい順。liked_product_ids を渡すと、その人の好みも加える。
   SORT_ORDER_UNSPECIFIED = 0;
   SORT_ORDER_NEWEST = 1;
   SORT_ORDER_PRICE_ASC = 2;
@@ -72,6 +72,10 @@ message SearchProductsRequest {
   // 返す件数。0 のときは 24、上限は 100。
   int32 page_size = 9;
   string page_token = 10;
+  // 並べ方をその人に合わせるための商品。見た商品などを、新しい順に20件まで。先にあるものほど重くみる。
+  // sort を選んでいないときだけ使う。探した言葉に同じくらい合う商品の中で、これに近い商品を上げる。見つかる商品と件数は変わらない。
+  // 続きのページでは、最初のページと同じものを渡す。変えると、同じ商品が2回出たり、抜けたりする。
+  repeated string liked_product_ids = 11;
 }
 
 message SearchProductsResponse {
