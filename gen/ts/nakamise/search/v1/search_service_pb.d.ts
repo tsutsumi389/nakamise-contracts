@@ -166,6 +166,15 @@ export declare type SearchProductsRequest = Message<"nakamise.search.v1.SearchPr
    * @generated from field: string page_token = 10;
    */
   pageToken: string;
+
+  /**
+   * 並べ方をその人に合わせるための商品。見た商品などを、新しい順に20件まで。先にあるものほど重くみる。
+   * sort を選んでいないときだけ使う。探した言葉に同じくらい合う商品の中で、これに近い商品を上げる。見つかる商品と件数は変わらない。
+   * 続きのページでは、最初のページと同じものを渡す。変えると、同じ商品が2回出たり、抜けたりする。
+   *
+   * @generated from field: repeated string liked_product_ids = 11;
+   */
+  likedProductIds: string[];
 };
 
 /**
@@ -329,7 +338,7 @@ export declare const BatchGetProductsResponseSchema: GenMessage<BatchGetProducts
  */
 export enum SortOrder {
   /**
-   * 言葉があれば合っている順、なければ新しい順。
+   * 言葉があれば合っている順、なければ新しい順。liked_product_ids を渡すと、その人の好みも加える。
    *
    * @generated from enum value: SORT_ORDER_UNSPECIFIED = 0;
    */
