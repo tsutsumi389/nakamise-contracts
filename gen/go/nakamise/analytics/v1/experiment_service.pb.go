@@ -180,14 +180,14 @@ func (ExperimentState) EnumDescriptor() ([]byte, []int) {
 	return file_nakamise_analytics_v1_experiment_service_proto_rawDescGZIP(), []int{2}
 }
 
-// 買った人の割合から決めた判定。
+// 買った人の割合から決めた判定。写真のA/Bテストでは、開いた人の割合から決める。
 type ExperimentVerdict int32
 
 const (
 	ExperimentVerdict_EXPERIMENT_VERDICT_UNSPECIFIED ExperimentVerdict = 0
 	// 期間の途中。途中の差は偶然のことが多いので、判定しない。
 	ExperimentVerdict_EXPERIMENT_VERDICT_IN_PROGRESS ExperimentVerdict = 1
-	// 買った人か買わなかった人が、AかBで10人に満たない。
+	// 買った人か買わなかった人（写真のA/Bテストでは、開いた人か開かなかった人）が、AかBで10人に満たない。
 	ExperimentVerdict_EXPERIMENT_VERDICT_TOO_FEW ExperimentVerdict = 2
 	// AとBの人数が、決めた割合から大きく外れている。記録か振り分けがおかしいので、結果を使わない。
 	ExperimentVerdict_EXPERIMENT_VERDICT_UNEVEN ExperimentVerdict = 3
@@ -255,6 +255,8 @@ const (
 	// 以下は、先に見た人の分だけを残す。
 	ExperimentEvent_EXPERIMENT_EVENT_CARTED  ExperimentEvent = 2
 	ExperimentEvent_EXPERIMENT_EVENT_ORDERED ExperimentEvent = 3
+	// 写真のA/Bテストで、その商品の画面を開いた。
+	ExperimentEvent_EXPERIMENT_EVENT_OPENED ExperimentEvent = 4
 )
 
 // Enum value maps for ExperimentEvent.
@@ -264,12 +266,14 @@ var (
 		1: "EXPERIMENT_EVENT_SEEN",
 		2: "EXPERIMENT_EVENT_CARTED",
 		3: "EXPERIMENT_EVENT_ORDERED",
+		4: "EXPERIMENT_EVENT_OPENED",
 	}
 	ExperimentEvent_value = map[string]int32{
 		"EXPERIMENT_EVENT_UNSPECIFIED": 0,
 		"EXPERIMENT_EVENT_SEEN":        1,
 		"EXPERIMENT_EVENT_CARTED":      2,
 		"EXPERIMENT_EVENT_ORDERED":     3,
+		"EXPERIMENT_EVENT_OPENED":      4,
 	}
 )
 
@@ -1538,6 +1542,219 @@ func (x *ChooseVariantResponse) GetTarget() *ExperimentTargetStatus {
 	return nil
 }
 
+type GetImageTestResultRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopId        string                 `protobuf:"bytes,1,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	TestId        string                 `protobuf:"bytes,2,opt,name=test_id,json=testId,proto3" json:"test_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetImageTestResultRequest) Reset() {
+	*x = GetImageTestResultRequest{}
+	mi := &file_nakamise_analytics_v1_experiment_service_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetImageTestResultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetImageTestResultRequest) ProtoMessage() {}
+
+func (x *GetImageTestResultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_experiment_service_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetImageTestResultRequest.ProtoReflect.Descriptor instead.
+func (*GetImageTestResultRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_experiment_service_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *GetImageTestResultRequest) GetShopId() string {
+	if x != nil {
+		return x.ShopId
+	}
+	return ""
+}
+
+func (x *GetImageTestResultRequest) GetTestId() string {
+	if x != nil {
+		return x.TestId
+	}
+	return ""
+}
+
+// 人数は、ブラウザーの数で数える。買った人から下に、取り消した注文は入らない。返品は引かない。
+type ImageVariantResult struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 一覧でこの写真を見た人の数。見る前にその商品を開いたことのある人は入れない。
+	Visitors int64 `protobuf:"varint,1,opt,name=visitors,proto3" json:"visitors,omitempty"`
+	// 見た後に、その商品の画面を開いた人の数。
+	Opened int64 `protobuf:"varint,2,opt,name=opened,proto3" json:"opened,omitempty"`
+	// 見た後に、その商品をカートに入れた人の数。
+	Carted int64 `protobuf:"varint,3,opt,name=carted,proto3" json:"carted,omitempty"`
+	// 見た後に、その商品を買った人の数。
+	Buyers int64 `protobuf:"varint,4,opt,name=buyers,proto3" json:"buyers,omitempty"`
+	// その商品の代金。税込みで、送料を含まず、店舗の値引きを引いた額。
+	SalesYen      int64 `protobuf:"varint,5,opt,name=sales_yen,json=salesYen,proto3" json:"sales_yen,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImageVariantResult) Reset() {
+	*x = ImageVariantResult{}
+	mi := &file_nakamise_analytics_v1_experiment_service_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImageVariantResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImageVariantResult) ProtoMessage() {}
+
+func (x *ImageVariantResult) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_experiment_service_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImageVariantResult.ProtoReflect.Descriptor instead.
+func (*ImageVariantResult) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_experiment_service_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *ImageVariantResult) GetVisitors() int64 {
+	if x != nil {
+		return x.Visitors
+	}
+	return 0
+}
+
+func (x *ImageVariantResult) GetOpened() int64 {
+	if x != nil {
+		return x.Opened
+	}
+	return 0
+}
+
+func (x *ImageVariantResult) GetCarted() int64 {
+	if x != nil {
+		return x.Carted
+	}
+	return 0
+}
+
+func (x *ImageVariantResult) GetBuyers() int64 {
+	if x != nil {
+		return x.Buyers
+	}
+	return 0
+}
+
+func (x *ImageVariantResult) GetSalesYen() int64 {
+	if x != nil {
+		return x.SalesYen
+	}
+	return 0
+}
+
+type GetImageTestResultResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	A     *ImageVariantResult    `protobuf:"bytes,1,opt,name=a,proto3" json:"a,omitempty"`
+	B     *ImageVariantResult    `protobuf:"bytes,2,opt,name=b,proto3" json:"b,omitempty"`
+	// 開いた人の割合の差。0.01 が1ポイント。人数が足りなければ空。
+	OpenRate *Difference `protobuf:"bytes,3,opt,name=open_rate,json=openRate,proto3" json:"open_rate,omitempty"`
+	// 買った人の割合の差。人数が足りなければ空。
+	BuyerRate *Difference `protobuf:"bytes,4,opt,name=buyer_rate,json=buyerRate,proto3" json:"buyer_rate,omitempty"`
+	// 開いた人の割合から決めた判定。
+	Verdict       ExperimentVerdict `protobuf:"varint,5,opt,name=verdict,proto3,enum=nakamise.analytics.v1.ExperimentVerdict" json:"verdict,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetImageTestResultResponse) Reset() {
+	*x = GetImageTestResultResponse{}
+	mi := &file_nakamise_analytics_v1_experiment_service_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetImageTestResultResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetImageTestResultResponse) ProtoMessage() {}
+
+func (x *GetImageTestResultResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_analytics_v1_experiment_service_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetImageTestResultResponse.ProtoReflect.Descriptor instead.
+func (*GetImageTestResultResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_analytics_v1_experiment_service_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *GetImageTestResultResponse) GetA() *ImageVariantResult {
+	if x != nil {
+		return x.A
+	}
+	return nil
+}
+
+func (x *GetImageTestResultResponse) GetB() *ImageVariantResult {
+	if x != nil {
+		return x.B
+	}
+	return nil
+}
+
+func (x *GetImageTestResultResponse) GetOpenRate() *Difference {
+	if x != nil {
+		return x.OpenRate
+	}
+	return nil
+}
+
+func (x *GetImageTestResultResponse) GetBuyerRate() *Difference {
+	if x != nil {
+		return x.BuyerRate
+	}
+	return nil
+}
+
+func (x *GetImageTestResultResponse) GetVerdict() ExperimentVerdict {
+	if x != nil {
+		return x.Verdict
+	}
+	return ExperimentVerdict_EXPERIMENT_VERDICT_UNSPECIFIED
+}
+
 var File_nakamise_analytics_v1_experiment_service_proto protoreflect.FileDescriptor
 
 const file_nakamise_analytics_v1_experiment_service_proto_rawDesc = "" +
@@ -1638,7 +1855,23 @@ const file_nakamise_analytics_v1_experiment_service_proto_rawDesc = "" +
 	"\x06target\x18\x01 \x01(\x0e2'.nakamise.analytics.v1.ExperimentTargetR\x06target\x12B\n" +
 	"\avariant\x18\x02 \x01(\x0e2(.nakamise.analytics.v1.ExperimentVariantR\avariant\"^\n" +
 	"\x15ChooseVariantResponse\x12E\n" +
-	"\x06target\x18\x01 \x01(\v2-.nakamise.analytics.v1.ExperimentTargetStatusR\x06target*\xaf\x01\n" +
+	"\x06target\x18\x01 \x01(\v2-.nakamise.analytics.v1.ExperimentTargetStatusR\x06target\"M\n" +
+	"\x19GetImageTestResultRequest\x12\x17\n" +
+	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12\x17\n" +
+	"\atest_id\x18\x02 \x01(\tR\x06testId\"\x95\x01\n" +
+	"\x12ImageVariantResult\x12\x1a\n" +
+	"\bvisitors\x18\x01 \x01(\x03R\bvisitors\x12\x16\n" +
+	"\x06opened\x18\x02 \x01(\x03R\x06opened\x12\x16\n" +
+	"\x06carted\x18\x03 \x01(\x03R\x06carted\x12\x16\n" +
+	"\x06buyers\x18\x04 \x01(\x03R\x06buyers\x12\x1b\n" +
+	"\tsales_yen\x18\x05 \x01(\x03R\bsalesYen\"\xd4\x02\n" +
+	"\x1aGetImageTestResultResponse\x127\n" +
+	"\x01a\x18\x01 \x01(\v2).nakamise.analytics.v1.ImageVariantResultR\x01a\x127\n" +
+	"\x01b\x18\x02 \x01(\v2).nakamise.analytics.v1.ImageVariantResultR\x01b\x12>\n" +
+	"\topen_rate\x18\x03 \x01(\v2!.nakamise.analytics.v1.DifferenceR\bopenRate\x12@\n" +
+	"\n" +
+	"buyer_rate\x18\x04 \x01(\v2!.nakamise.analytics.v1.DifferenceR\tbuyerRate\x12B\n" +
+	"\averdict\x18\x05 \x01(\x0e2(.nakamise.analytics.v1.ExperimentVerdictR\averdict*\xaf\x01\n" +
 	"\x10ExperimentTarget\x12!\n" +
 	"\x1dEXPERIMENT_TARGET_UNSPECIFIED\x10\x00\x12,\n" +
 	"(EXPERIMENT_TARGET_SEARCH_PERSONALIZATION\x10\x01\x12\"\n" +
@@ -1660,12 +1893,13 @@ const file_nakamise_analytics_v1_experiment_service_proto_rawDesc = "" +
 	"\x19EXPERIMENT_VERDICT_UNEVEN\x10\x03\x12$\n" +
 	" EXPERIMENT_VERDICT_NO_DIFFERENCE\x10\x04\x12\x1f\n" +
 	"\x1bEXPERIMENT_VERDICT_A_BETTER\x10\x05\x12\x1f\n" +
-	"\x1bEXPERIMENT_VERDICT_B_BETTER\x10\x06*\x89\x01\n" +
+	"\x1bEXPERIMENT_VERDICT_B_BETTER\x10\x06*\xa6\x01\n" +
 	"\x0fExperimentEvent\x12 \n" +
 	"\x1cEXPERIMENT_EVENT_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15EXPERIMENT_EVENT_SEEN\x10\x01\x12\x1b\n" +
 	"\x17EXPERIMENT_EVENT_CARTED\x10\x02\x12\x1c\n" +
-	"\x18EXPERIMENT_EVENT_ORDERED\x10\x032\xcd\x06\n" +
+	"\x18EXPERIMENT_EVENT_ORDERED\x10\x03\x12\x1b\n" +
+	"\x17EXPERIMENT_EVENT_OPENED\x10\x042\xcd\a\n" +
 	"\x11ExperimentService\x12\x87\x01\n" +
 	"\x15ListExperimentTargets\x123.nakamise.analytics.v1.ListExperimentTargetsRequest\x1a4.nakamise.analytics.v1.ListExperimentTargetsResponse\"\x03\x90\x02\x01\x12s\n" +
 	"\x10RecordExperiment\x12..nakamise.analytics.v1.RecordExperimentRequest\x1a/.nakamise.analytics.v1.RecordExperimentResponse\x12u\n" +
@@ -1673,7 +1907,8 @@ const file_nakamise_analytics_v1_experiment_service_proto_rawDesc = "" +
 	"\rGetExperiment\x12+.nakamise.analytics.v1.GetExperimentRequest\x1a,.nakamise.analytics.v1.GetExperimentResponse\"\x03\x90\x02\x01\x12p\n" +
 	"\x0fStartExperiment\x12-.nakamise.analytics.v1.StartExperimentRequest\x1a..nakamise.analytics.v1.StartExperimentResponse\x12s\n" +
 	"\x10FinishExperiment\x12..nakamise.analytics.v1.FinishExperimentRequest\x1a/.nakamise.analytics.v1.FinishExperimentResponse\x12j\n" +
-	"\rChooseVariant\x12+.nakamise.analytics.v1.ChooseVariantRequest\x1a,.nakamise.analytics.v1.ChooseVariantResponseB\xfd\x01\n" +
+	"\rChooseVariant\x12+.nakamise.analytics.v1.ChooseVariantRequest\x1a,.nakamise.analytics.v1.ChooseVariantResponse\x12~\n" +
+	"\x12GetImageTestResult\x120.nakamise.analytics.v1.GetImageTestResultRequest\x1a1.nakamise.analytics.v1.GetImageTestResultResponse\"\x03\x90\x02\x01B\xfd\x01\n" +
 	"\x19com.nakamise.analytics.v1B\x16ExperimentServiceProtoP\x01ZRgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/analytics/v1;analyticsv1\xa2\x02\x03NAX\xaa\x02\x15Nakamise.Analytics.V1\xca\x02\x15Nakamise\\Analytics\\V1\xe2\x02!Nakamise\\Analytics\\V1\\GPBMetadata\xea\x02\x17Nakamise::Analytics::V1b\x06proto3"
 
 var (
@@ -1689,7 +1924,7 @@ func file_nakamise_analytics_v1_experiment_service_proto_rawDescGZIP() []byte {
 }
 
 var file_nakamise_analytics_v1_experiment_service_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_nakamise_analytics_v1_experiment_service_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_nakamise_analytics_v1_experiment_service_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_nakamise_analytics_v1_experiment_service_proto_goTypes = []any{
 	(ExperimentTarget)(0),                 // 0: nakamise.analytics.v1.ExperimentTarget
 	(ExperimentVariant)(0),                // 1: nakamise.analytics.v1.ExperimentVariant
@@ -1717,18 +1952,21 @@ var file_nakamise_analytics_v1_experiment_service_proto_goTypes = []any{
 	(*FinishExperimentResponse)(nil),      // 23: nakamise.analytics.v1.FinishExperimentResponse
 	(*ChooseVariantRequest)(nil),          // 24: nakamise.analytics.v1.ChooseVariantRequest
 	(*ChooseVariantResponse)(nil),         // 25: nakamise.analytics.v1.ChooseVariantResponse
-	(*timestamppb.Timestamp)(nil),         // 26: google.protobuf.Timestamp
+	(*GetImageTestResultRequest)(nil),     // 26: nakamise.analytics.v1.GetImageTestResultRequest
+	(*ImageVariantResult)(nil),            // 27: nakamise.analytics.v1.ImageVariantResult
+	(*GetImageTestResultResponse)(nil),    // 28: nakamise.analytics.v1.GetImageTestResultResponse
+	(*timestamppb.Timestamp)(nil),         // 29: google.protobuf.Timestamp
 }
 var file_nakamise_analytics_v1_experiment_service_proto_depIdxs = []int32{
 	0,  // 0: nakamise.analytics.v1.ExperimentTargetStatus.target:type_name -> nakamise.analytics.v1.ExperimentTarget
 	1,  // 1: nakamise.analytics.v1.ExperimentTargetStatus.current:type_name -> nakamise.analytics.v1.ExperimentVariant
 	6,  // 2: nakamise.analytics.v1.ExperimentTargetStatus.running:type_name -> nakamise.analytics.v1.RunningExperiment
-	26, // 3: nakamise.analytics.v1.RunningExperiment.ends_at:type_name -> google.protobuf.Timestamp
+	29, // 3: nakamise.analytics.v1.RunningExperiment.ends_at:type_name -> google.protobuf.Timestamp
 	0,  // 4: nakamise.analytics.v1.Experiment.target:type_name -> nakamise.analytics.v1.ExperimentTarget
 	2,  // 5: nakamise.analytics.v1.Experiment.state:type_name -> nakamise.analytics.v1.ExperimentState
-	26, // 6: nakamise.analytics.v1.Experiment.started_at:type_name -> google.protobuf.Timestamp
-	26, // 7: nakamise.analytics.v1.Experiment.ends_at:type_name -> google.protobuf.Timestamp
-	26, // 8: nakamise.analytics.v1.Experiment.finished_at:type_name -> google.protobuf.Timestamp
+	29, // 6: nakamise.analytics.v1.Experiment.started_at:type_name -> google.protobuf.Timestamp
+	29, // 7: nakamise.analytics.v1.Experiment.ends_at:type_name -> google.protobuf.Timestamp
+	29, // 8: nakamise.analytics.v1.Experiment.finished_at:type_name -> google.protobuf.Timestamp
 	1,  // 9: nakamise.analytics.v1.Experiment.adopted:type_name -> nakamise.analytics.v1.ExperimentVariant
 	8,  // 10: nakamise.analytics.v1.ExperimentResult.a:type_name -> nakamise.analytics.v1.VariantResult
 	8,  // 11: nakamise.analytics.v1.ExperimentResult.b:type_name -> nakamise.analytics.v1.VariantResult
@@ -1750,25 +1988,32 @@ var file_nakamise_analytics_v1_experiment_service_proto_depIdxs = []int32{
 	0,  // 27: nakamise.analytics.v1.ChooseVariantRequest.target:type_name -> nakamise.analytics.v1.ExperimentTarget
 	1,  // 28: nakamise.analytics.v1.ChooseVariantRequest.variant:type_name -> nakamise.analytics.v1.ExperimentVariant
 	5,  // 29: nakamise.analytics.v1.ChooseVariantResponse.target:type_name -> nakamise.analytics.v1.ExperimentTargetStatus
-	11, // 30: nakamise.analytics.v1.ExperimentService.ListExperimentTargets:input_type -> nakamise.analytics.v1.ListExperimentTargetsRequest
-	14, // 31: nakamise.analytics.v1.ExperimentService.RecordExperiment:input_type -> nakamise.analytics.v1.RecordExperimentRequest
-	16, // 32: nakamise.analytics.v1.ExperimentService.ListExperiments:input_type -> nakamise.analytics.v1.ListExperimentsRequest
-	18, // 33: nakamise.analytics.v1.ExperimentService.GetExperiment:input_type -> nakamise.analytics.v1.GetExperimentRequest
-	20, // 34: nakamise.analytics.v1.ExperimentService.StartExperiment:input_type -> nakamise.analytics.v1.StartExperimentRequest
-	22, // 35: nakamise.analytics.v1.ExperimentService.FinishExperiment:input_type -> nakamise.analytics.v1.FinishExperimentRequest
-	24, // 36: nakamise.analytics.v1.ExperimentService.ChooseVariant:input_type -> nakamise.analytics.v1.ChooseVariantRequest
-	12, // 37: nakamise.analytics.v1.ExperimentService.ListExperimentTargets:output_type -> nakamise.analytics.v1.ListExperimentTargetsResponse
-	15, // 38: nakamise.analytics.v1.ExperimentService.RecordExperiment:output_type -> nakamise.analytics.v1.RecordExperimentResponse
-	17, // 39: nakamise.analytics.v1.ExperimentService.ListExperiments:output_type -> nakamise.analytics.v1.ListExperimentsResponse
-	19, // 40: nakamise.analytics.v1.ExperimentService.GetExperiment:output_type -> nakamise.analytics.v1.GetExperimentResponse
-	21, // 41: nakamise.analytics.v1.ExperimentService.StartExperiment:output_type -> nakamise.analytics.v1.StartExperimentResponse
-	23, // 42: nakamise.analytics.v1.ExperimentService.FinishExperiment:output_type -> nakamise.analytics.v1.FinishExperimentResponse
-	25, // 43: nakamise.analytics.v1.ExperimentService.ChooseVariant:output_type -> nakamise.analytics.v1.ChooseVariantResponse
-	37, // [37:44] is the sub-list for method output_type
-	30, // [30:37] is the sub-list for method input_type
-	30, // [30:30] is the sub-list for extension type_name
-	30, // [30:30] is the sub-list for extension extendee
-	0,  // [0:30] is the sub-list for field type_name
+	27, // 30: nakamise.analytics.v1.GetImageTestResultResponse.a:type_name -> nakamise.analytics.v1.ImageVariantResult
+	27, // 31: nakamise.analytics.v1.GetImageTestResultResponse.b:type_name -> nakamise.analytics.v1.ImageVariantResult
+	9,  // 32: nakamise.analytics.v1.GetImageTestResultResponse.open_rate:type_name -> nakamise.analytics.v1.Difference
+	9,  // 33: nakamise.analytics.v1.GetImageTestResultResponse.buyer_rate:type_name -> nakamise.analytics.v1.Difference
+	3,  // 34: nakamise.analytics.v1.GetImageTestResultResponse.verdict:type_name -> nakamise.analytics.v1.ExperimentVerdict
+	11, // 35: nakamise.analytics.v1.ExperimentService.ListExperimentTargets:input_type -> nakamise.analytics.v1.ListExperimentTargetsRequest
+	14, // 36: nakamise.analytics.v1.ExperimentService.RecordExperiment:input_type -> nakamise.analytics.v1.RecordExperimentRequest
+	16, // 37: nakamise.analytics.v1.ExperimentService.ListExperiments:input_type -> nakamise.analytics.v1.ListExperimentsRequest
+	18, // 38: nakamise.analytics.v1.ExperimentService.GetExperiment:input_type -> nakamise.analytics.v1.GetExperimentRequest
+	20, // 39: nakamise.analytics.v1.ExperimentService.StartExperiment:input_type -> nakamise.analytics.v1.StartExperimentRequest
+	22, // 40: nakamise.analytics.v1.ExperimentService.FinishExperiment:input_type -> nakamise.analytics.v1.FinishExperimentRequest
+	24, // 41: nakamise.analytics.v1.ExperimentService.ChooseVariant:input_type -> nakamise.analytics.v1.ChooseVariantRequest
+	26, // 42: nakamise.analytics.v1.ExperimentService.GetImageTestResult:input_type -> nakamise.analytics.v1.GetImageTestResultRequest
+	12, // 43: nakamise.analytics.v1.ExperimentService.ListExperimentTargets:output_type -> nakamise.analytics.v1.ListExperimentTargetsResponse
+	15, // 44: nakamise.analytics.v1.ExperimentService.RecordExperiment:output_type -> nakamise.analytics.v1.RecordExperimentResponse
+	17, // 45: nakamise.analytics.v1.ExperimentService.ListExperiments:output_type -> nakamise.analytics.v1.ListExperimentsResponse
+	19, // 46: nakamise.analytics.v1.ExperimentService.GetExperiment:output_type -> nakamise.analytics.v1.GetExperimentResponse
+	21, // 47: nakamise.analytics.v1.ExperimentService.StartExperiment:output_type -> nakamise.analytics.v1.StartExperimentResponse
+	23, // 48: nakamise.analytics.v1.ExperimentService.FinishExperiment:output_type -> nakamise.analytics.v1.FinishExperimentResponse
+	25, // 49: nakamise.analytics.v1.ExperimentService.ChooseVariant:output_type -> nakamise.analytics.v1.ChooseVariantResponse
+	28, // 50: nakamise.analytics.v1.ExperimentService.GetImageTestResult:output_type -> nakamise.analytics.v1.GetImageTestResultResponse
+	43, // [43:51] is the sub-list for method output_type
+	35, // [35:43] is the sub-list for method input_type
+	35, // [35:35] is the sub-list for extension type_name
+	35, // [35:35] is the sub-list for extension extendee
+	0,  // [0:35] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_analytics_v1_experiment_service_proto_init() }
@@ -1782,7 +2027,7 @@ func file_nakamise_analytics_v1_experiment_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_analytics_v1_experiment_service_proto_rawDesc), len(file_nakamise_analytics_v1_experiment_service_proto_rawDesc)),
 			NumEnums:      5,
-			NumMessages:   21,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

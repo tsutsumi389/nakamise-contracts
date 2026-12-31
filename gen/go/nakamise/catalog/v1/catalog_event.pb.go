@@ -100,18 +100,66 @@ func (x *ProductChanged) GetSkus() []*Sku {
 	return nil
 }
 
+// 写真のA/Bテストを始めたときと、終えたときに出る。そのときの全体を入れる。
+// 届く順番は前後するため、受け取り側は finished_at のあるものを正とする。期間が過ぎただけでは出ない。
+type ImageTestChanged struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Test          *ImageTest             `protobuf:"bytes,1,opt,name=test,proto3" json:"test,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImageTestChanged) Reset() {
+	*x = ImageTestChanged{}
+	mi := &file_nakamise_catalog_v1_catalog_event_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImageTestChanged) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImageTestChanged) ProtoMessage() {}
+
+func (x *ImageTestChanged) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_catalog_v1_catalog_event_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImageTestChanged.ProtoReflect.Descriptor instead.
+func (*ImageTestChanged) Descriptor() ([]byte, []int) {
+	return file_nakamise_catalog_v1_catalog_event_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ImageTestChanged) GetTest() *ImageTest {
+	if x != nil {
+		return x.Test
+	}
+	return nil
+}
+
 var File_nakamise_catalog_v1_catalog_event_proto protoreflect.FileDescriptor
 
 const file_nakamise_catalog_v1_catalog_event_proto_rawDesc = "" +
 	"\n" +
-	"'nakamise/catalog/v1/catalog_event.proto\x12\x13nakamise.catalog.v1\x1a)nakamise/catalog/v1/catalog_service.proto\"\xf4\x01\n" +
+	"'nakamise/catalog/v1/catalog_event.proto\x12\x13nakamise.catalog.v1\x1a)nakamise/catalog/v1/catalog_service.proto\x1a,nakamise/catalog/v1/image_test_service.proto\"\xf4\x01\n" +
 	"\x0eProductChanged\x12\x1d\n" +
 	"\n" +
 	"product_id\x18\x01 \x01(\tR\tproductId\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\x12:\n" +
 	"\x06status\x18\x03 \x01(\x0e2\".nakamise.catalog.v1.ProductStatusR\x06status\x12=\n" +
 	"\acontent\x18\x04 \x01(\v2#.nakamise.catalog.v1.ProductContentR\acontent\x12,\n" +
-	"\x04skus\x18\x05 \x03(\v2\x18.nakamise.catalog.v1.SkuR\x04skusB\xea\x01\n" +
+	"\x04skus\x18\x05 \x03(\v2\x18.nakamise.catalog.v1.SkuR\x04skus\"F\n" +
+	"\x10ImageTestChanged\x122\n" +
+	"\x04test\x18\x01 \x01(\v2\x1e.nakamise.catalog.v1.ImageTestR\x04testB\xea\x01\n" +
 	"\x17com.nakamise.catalog.v1B\x11CatalogEventProtoP\x01ZNgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/catalog/v1;catalogv1\xa2\x02\x03NCX\xaa\x02\x13Nakamise.Catalog.V1\xca\x02\x13Nakamise\\Catalog\\V1\xe2\x02\x1fNakamise\\Catalog\\V1\\GPBMetadata\xea\x02\x15Nakamise::Catalog::V1b\x06proto3"
 
 var (
@@ -126,22 +174,25 @@ func file_nakamise_catalog_v1_catalog_event_proto_rawDescGZIP() []byte {
 	return file_nakamise_catalog_v1_catalog_event_proto_rawDescData
 }
 
-var file_nakamise_catalog_v1_catalog_event_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_nakamise_catalog_v1_catalog_event_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_nakamise_catalog_v1_catalog_event_proto_goTypes = []any{
-	(*ProductChanged)(nil), // 0: nakamise.catalog.v1.ProductChanged
-	(ProductStatus)(0),     // 1: nakamise.catalog.v1.ProductStatus
-	(*ProductContent)(nil), // 2: nakamise.catalog.v1.ProductContent
-	(*Sku)(nil),            // 3: nakamise.catalog.v1.Sku
+	(*ProductChanged)(nil),   // 0: nakamise.catalog.v1.ProductChanged
+	(*ImageTestChanged)(nil), // 1: nakamise.catalog.v1.ImageTestChanged
+	(ProductStatus)(0),       // 2: nakamise.catalog.v1.ProductStatus
+	(*ProductContent)(nil),   // 3: nakamise.catalog.v1.ProductContent
+	(*Sku)(nil),              // 4: nakamise.catalog.v1.Sku
+	(*ImageTest)(nil),        // 5: nakamise.catalog.v1.ImageTest
 }
 var file_nakamise_catalog_v1_catalog_event_proto_depIdxs = []int32{
-	1, // 0: nakamise.catalog.v1.ProductChanged.status:type_name -> nakamise.catalog.v1.ProductStatus
-	2, // 1: nakamise.catalog.v1.ProductChanged.content:type_name -> nakamise.catalog.v1.ProductContent
-	3, // 2: nakamise.catalog.v1.ProductChanged.skus:type_name -> nakamise.catalog.v1.Sku
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	2, // 0: nakamise.catalog.v1.ProductChanged.status:type_name -> nakamise.catalog.v1.ProductStatus
+	3, // 1: nakamise.catalog.v1.ProductChanged.content:type_name -> nakamise.catalog.v1.ProductContent
+	4, // 2: nakamise.catalog.v1.ProductChanged.skus:type_name -> nakamise.catalog.v1.Sku
+	5, // 3: nakamise.catalog.v1.ImageTestChanged.test:type_name -> nakamise.catalog.v1.ImageTest
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_catalog_v1_catalog_event_proto_init() }
@@ -150,13 +201,14 @@ func file_nakamise_catalog_v1_catalog_event_proto_init() {
 		return
 	}
 	file_nakamise_catalog_v1_catalog_service_proto_init()
+	file_nakamise_catalog_v1_image_test_service_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_catalog_v1_catalog_event_proto_rawDesc), len(file_nakamise_catalog_v1_catalog_event_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
