@@ -85,6 +85,169 @@ func (ShopStatus) EnumDescriptor() ([]byte, []int) {
 	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{0}
 }
 
+// 店舗のページの先頭の形。
+type CoverLayout int32
+
+const (
+	// SIDE と同じ。
+	CoverLayout_COVER_LAYOUT_UNSPECIFIED CoverLayout = 0
+	// 文と画像を左右に並べる。画像がなければ、商品の写真を使う。
+	CoverLayout_COVER_LAYOUT_SIDE CoverLayout = 1
+	// 画像を幅いっぱいに見せ、文を重ねる。画像がなければ、色だけの面になる。
+	CoverLayout_COVER_LAYOUT_WIDE CoverLayout = 2
+	// ロゴと文を中央に置く。画像は使わない。
+	CoverLayout_COVER_LAYOUT_CENTER CoverLayout = 3
+)
+
+// Enum value maps for CoverLayout.
+var (
+	CoverLayout_name = map[int32]string{
+		0: "COVER_LAYOUT_UNSPECIFIED",
+		1: "COVER_LAYOUT_SIDE",
+		2: "COVER_LAYOUT_WIDE",
+		3: "COVER_LAYOUT_CENTER",
+	}
+	CoverLayout_value = map[string]int32{
+		"COVER_LAYOUT_UNSPECIFIED": 0,
+		"COVER_LAYOUT_SIDE":        1,
+		"COVER_LAYOUT_WIDE":        2,
+		"COVER_LAYOUT_CENTER":      3,
+	}
+)
+
+func (x CoverLayout) Enum() *CoverLayout {
+	p := new(CoverLayout)
+	*p = x
+	return p
+}
+
+func (x CoverLayout) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CoverLayout) Descriptor() protoreflect.EnumDescriptor {
+	return file_nakamise_seller_v1_seller_service_proto_enumTypes[1].Descriptor()
+}
+
+func (CoverLayout) Type() protoreflect.EnumType {
+	return &file_nakamise_seller_v1_seller_service_proto_enumTypes[1]
+}
+
+func (x CoverLayout) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CoverLayout.Descriptor instead.
+func (CoverLayout) EnumDescriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{1}
+}
+
+// 店舗名と見出しの書体。
+type HeadingFont int32
+
+const (
+	// GOTHIC と同じ。
+	HeadingFont_HEADING_FONT_UNSPECIFIED HeadingFont = 0
+	// ゴシック体。
+	HeadingFont_HEADING_FONT_GOTHIC HeadingFont = 1
+	// 明朝体。
+	HeadingFont_HEADING_FONT_MINCHO HeadingFont = 2
+)
+
+// Enum value maps for HeadingFont.
+var (
+	HeadingFont_name = map[int32]string{
+		0: "HEADING_FONT_UNSPECIFIED",
+		1: "HEADING_FONT_GOTHIC",
+		2: "HEADING_FONT_MINCHO",
+	}
+	HeadingFont_value = map[string]int32{
+		"HEADING_FONT_UNSPECIFIED": 0,
+		"HEADING_FONT_GOTHIC":      1,
+		"HEADING_FONT_MINCHO":      2,
+	}
+)
+
+func (x HeadingFont) Enum() *HeadingFont {
+	p := new(HeadingFont)
+	*p = x
+	return p
+}
+
+func (x HeadingFont) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (HeadingFont) Descriptor() protoreflect.EnumDescriptor {
+	return file_nakamise_seller_v1_seller_service_proto_enumTypes[2].Descriptor()
+}
+
+func (HeadingFont) Type() protoreflect.EnumType {
+	return &file_nakamise_seller_v1_seller_service_proto_enumTypes[2]
+}
+
+func (x HeadingFont) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use HeadingFont.Descriptor instead.
+func (HeadingFont) EnumDescriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{2}
+}
+
+// すべての商品の並べ方。
+type ProductLayout int32
+
+const (
+	// GRID と同じ。
+	ProductLayout_PRODUCT_LAYOUT_UNSPECIFIED ProductLayout = 0
+	// 小さめの写真で、多くの商品を一度に見せる。
+	ProductLayout_PRODUCT_LAYOUT_GRID ProductLayout = 1
+	// 大きな写真で、1点ずつ見せる。
+	ProductLayout_PRODUCT_LAYOUT_LARGE ProductLayout = 2
+)
+
+// Enum value maps for ProductLayout.
+var (
+	ProductLayout_name = map[int32]string{
+		0: "PRODUCT_LAYOUT_UNSPECIFIED",
+		1: "PRODUCT_LAYOUT_GRID",
+		2: "PRODUCT_LAYOUT_LARGE",
+	}
+	ProductLayout_value = map[string]int32{
+		"PRODUCT_LAYOUT_UNSPECIFIED": 0,
+		"PRODUCT_LAYOUT_GRID":        1,
+		"PRODUCT_LAYOUT_LARGE":       2,
+	}
+)
+
+func (x ProductLayout) Enum() *ProductLayout {
+	p := new(ProductLayout)
+	*p = x
+	return p
+}
+
+func (x ProductLayout) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ProductLayout) Descriptor() protoreflect.EnumDescriptor {
+	return file_nakamise_seller_v1_seller_service_proto_enumTypes[3].Descriptor()
+}
+
+func (ProductLayout) Type() protoreflect.EnumType {
+	return &file_nakamise_seller_v1_seller_service_proto_enumTypes[3]
+}
+
+func (x ProductLayout) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ProductLayout.Descriptor instead.
+func (ProductLayout) EnumDescriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{3}
+}
+
 // お客さまに表示する、店舗と販売業者の情報。
 type ShopProfile struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
@@ -180,6 +343,194 @@ func (x *ShopProfile) GetInvoiceRegistrationNumber() string {
 	return ""
 }
 
+// 店舗のページの見た目と読み物。文字の色は、読みやすいように画面が決める。
+type ShopDesign struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// https の画像URL。正方形に切り抜いて見せる。なければ空。
+	LogoUrl string `protobuf:"bytes,1,opt,name=logo_url,json=logoUrl,proto3" json:"logo_url,omitempty"`
+	// 先頭に出す、https の画像URL。横長の写真が向く。なければ空。
+	CoverImageUrl string `protobuf:"bytes,2,opt,name=cover_image_url,json=coverImageUrl,proto3" json:"cover_image_url,omitempty"`
+	// 店舗名に添える短い言葉。60文字まで。なければ空。
+	Tagline string `protobuf:"bytes,3,opt,name=tagline,proto3" json:"tagline,omitempty"`
+	// 店舗の色。「#1a2b3c」の形。空なら、薄い灰色を使う。
+	Color         string        `protobuf:"bytes,4,opt,name=color,proto3" json:"color,omitempty"`
+	CoverLayout   CoverLayout   `protobuf:"varint,5,opt,name=cover_layout,json=coverLayout,proto3,enum=nakamise.seller.v1.CoverLayout" json:"cover_layout,omitempty"`
+	HeadingFont   HeadingFont   `protobuf:"varint,6,opt,name=heading_font,json=headingFont,proto3,enum=nakamise.seller.v1.HeadingFont" json:"heading_font,omitempty"`
+	ProductLayout ProductLayout `protobuf:"varint,7,opt,name=product_layout,json=productLayout,proto3,enum=nakamise.seller.v1.ProductLayout" json:"product_layout,omitempty"`
+	// 先頭のすぐ下に出すお知らせ。200文字まで。なければ空。
+	Announcement string `protobuf:"bytes,8,opt,name=announcement,proto3" json:"announcement,omitempty"`
+	// 商品の一覧の上に、この順で見せる。8段まで。
+	Sections      []*ShopSection `protobuf:"bytes,9,rep,name=sections,proto3" json:"sections,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopDesign) Reset() {
+	*x = ShopDesign{}
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopDesign) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopDesign) ProtoMessage() {}
+
+func (x *ShopDesign) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopDesign.ProtoReflect.Descriptor instead.
+func (*ShopDesign) Descriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ShopDesign) GetLogoUrl() string {
+	if x != nil {
+		return x.LogoUrl
+	}
+	return ""
+}
+
+func (x *ShopDesign) GetCoverImageUrl() string {
+	if x != nil {
+		return x.CoverImageUrl
+	}
+	return ""
+}
+
+func (x *ShopDesign) GetTagline() string {
+	if x != nil {
+		return x.Tagline
+	}
+	return ""
+}
+
+func (x *ShopDesign) GetColor() string {
+	if x != nil {
+		return x.Color
+	}
+	return ""
+}
+
+func (x *ShopDesign) GetCoverLayout() CoverLayout {
+	if x != nil {
+		return x.CoverLayout
+	}
+	return CoverLayout_COVER_LAYOUT_UNSPECIFIED
+}
+
+func (x *ShopDesign) GetHeadingFont() HeadingFont {
+	if x != nil {
+		return x.HeadingFont
+	}
+	return HeadingFont_HEADING_FONT_UNSPECIFIED
+}
+
+func (x *ShopDesign) GetProductLayout() ProductLayout {
+	if x != nil {
+		return x.ProductLayout
+	}
+	return ProductLayout_PRODUCT_LAYOUT_UNSPECIFIED
+}
+
+func (x *ShopDesign) GetAnnouncement() string {
+	if x != nil {
+		return x.Announcement
+	}
+	return ""
+}
+
+func (x *ShopDesign) GetSections() []*ShopSection {
+	if x != nil {
+		return x.Sections
+	}
+	return nil
+}
+
+// 店主のおすすめや作り手の紹介などの、ひとまとまり。文か画像か商品のどれかは要る。
+type ShopSection struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 60文字まで。なければ空。
+	Heading string `protobuf:"bytes,1,opt,name=heading,proto3" json:"heading,omitempty"`
+	// 1000文字まで。なければ空。
+	Text string `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	// https の画像URL。なければ空。
+	ImageUrl string `protobuf:"bytes,3,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	// 見せる順。12点まで。この店舗が販売中の商品だけが、お客さまに見える。
+	ProductIds    []string `protobuf:"bytes,4,rep,name=product_ids,json=productIds,proto3" json:"product_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopSection) Reset() {
+	*x = ShopSection{}
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopSection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopSection) ProtoMessage() {}
+
+func (x *ShopSection) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopSection.ProtoReflect.Descriptor instead.
+func (*ShopSection) Descriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ShopSection) GetHeading() string {
+	if x != nil {
+		return x.Heading
+	}
+	return ""
+}
+
+func (x *ShopSection) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *ShopSection) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
+	}
+	return ""
+}
+
+func (x *ShopSection) GetProductIds() []string {
+	if x != nil {
+		return x.ProductIds
+	}
+	return nil
+}
+
 // 送料の決まり。金額は税込みの円。
 type ShippingRule struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -196,7 +547,7 @@ type ShippingRule struct {
 
 func (x *ShippingRule) Reset() {
 	*x = ShippingRule{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[1]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -208,7 +559,7 @@ func (x *ShippingRule) String() string {
 func (*ShippingRule) ProtoMessage() {}
 
 func (x *ShippingRule) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[1]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -221,7 +572,7 @@ func (x *ShippingRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShippingRule.ProtoReflect.Descriptor instead.
 func (*ShippingRule) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{1}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ShippingRule) GetFlatFeeYen() int64 {
@@ -256,7 +607,7 @@ type RegionalFee struct {
 
 func (x *RegionalFee) Reset() {
 	*x = RegionalFee{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[2]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -268,7 +619,7 @@ func (x *RegionalFee) String() string {
 func (*RegionalFee) ProtoMessage() {}
 
 func (x *RegionalFee) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[2]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -281,7 +632,7 @@ func (x *RegionalFee) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegionalFee.ProtoReflect.Descriptor instead.
 func (*RegionalFee) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{2}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *RegionalFee) GetPrefecture() string {
@@ -313,7 +664,7 @@ type ShippingSchedule struct {
 
 func (x *ShippingSchedule) Reset() {
 	*x = ShippingSchedule{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[3]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -325,7 +676,7 @@ func (x *ShippingSchedule) String() string {
 func (*ShippingSchedule) ProtoMessage() {}
 
 func (x *ShippingSchedule) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[3]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -338,7 +689,7 @@ func (x *ShippingSchedule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShippingSchedule.ProtoReflect.Descriptor instead.
 func (*ShippingSchedule) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{3}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ShippingSchedule) GetLeadDays() int32 {
@@ -373,7 +724,7 @@ type ClosedPeriod struct {
 
 func (x *ClosedPeriod) Reset() {
 	*x = ClosedPeriod{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[4]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -385,7 +736,7 @@ func (x *ClosedPeriod) String() string {
 func (*ClosedPeriod) ProtoMessage() {}
 
 func (x *ClosedPeriod) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[4]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -398,7 +749,7 @@ func (x *ClosedPeriod) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClosedPeriod.ProtoReflect.Descriptor instead.
 func (*ClosedPeriod) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{4}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ClosedPeriod) GetFirstDate() string {
@@ -427,13 +778,14 @@ type Shop struct {
 	StatusReason     string                 `protobuf:"bytes,6,opt,name=status_reason,json=statusReason,proto3" json:"status_reason,omitempty"`
 	CreatedAt        *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	ShippingSchedule *ShippingSchedule      `protobuf:"bytes,8,opt,name=shipping_schedule,json=shippingSchedule,proto3" json:"shipping_schedule,omitempty"`
+	Design           *ShopDesign            `protobuf:"bytes,9,opt,name=design,proto3" json:"design,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Shop) Reset() {
 	*x = Shop{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[5]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -445,7 +797,7 @@ func (x *Shop) String() string {
 func (*Shop) ProtoMessage() {}
 
 func (x *Shop) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[5]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -458,7 +810,7 @@ func (x *Shop) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Shop.ProtoReflect.Descriptor instead.
 func (*Shop) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{5}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Shop) GetId() string {
@@ -517,6 +869,13 @@ func (x *Shop) GetShippingSchedule() *ShippingSchedule {
 	return nil
 }
 
+func (x *Shop) GetDesign() *ShopDesign {
+	if x != nil {
+		return x.Design
+	}
+	return nil
+}
+
 type PublicShop struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -526,14 +885,15 @@ type PublicShop struct {
 	ShippingRule     *ShippingRule     `protobuf:"bytes,4,opt,name=shipping_rule,json=shippingRule,proto3" json:"shipping_rule,omitempty"`
 	ShippingSchedule *ShippingSchedule `protobuf:"bytes,5,opt,name=shipping_schedule,json=shippingSchedule,proto3" json:"shipping_schedule,omitempty"`
 	// いま注文すると、遅くともこの日に発送する。YYYY-MM-DD の形。日数を約束しない店舗では空。
-	ShipBy        string `protobuf:"bytes,6,opt,name=ship_by,json=shipBy,proto3" json:"ship_by,omitempty"`
+	ShipBy        string      `protobuf:"bytes,6,opt,name=ship_by,json=shipBy,proto3" json:"ship_by,omitempty"`
+	Design        *ShopDesign `protobuf:"bytes,7,opt,name=design,proto3" json:"design,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PublicShop) Reset() {
 	*x = PublicShop{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[6]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -545,7 +905,7 @@ func (x *PublicShop) String() string {
 func (*PublicShop) ProtoMessage() {}
 
 func (x *PublicShop) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[6]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -558,7 +918,7 @@ func (x *PublicShop) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicShop.ProtoReflect.Descriptor instead.
 func (*PublicShop) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{6}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *PublicShop) GetId() string {
@@ -603,6 +963,13 @@ func (x *PublicShop) GetShipBy() string {
 	return ""
 }
 
+func (x *PublicShop) GetDesign() *ShopDesign {
+	if x != nil {
+		return x.Design
+	}
+	return nil
+}
+
 type ApplyShopRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Profile        *ShopProfile           `protobuf:"bytes,1,opt,name=profile,proto3" json:"profile,omitempty"`
@@ -613,7 +980,7 @@ type ApplyShopRequest struct {
 
 func (x *ApplyShopRequest) Reset() {
 	*x = ApplyShopRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[7]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -625,7 +992,7 @@ func (x *ApplyShopRequest) String() string {
 func (*ApplyShopRequest) ProtoMessage() {}
 
 func (x *ApplyShopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[7]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -638,7 +1005,7 @@ func (x *ApplyShopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplyShopRequest.ProtoReflect.Descriptor instead.
 func (*ApplyShopRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{7}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ApplyShopRequest) GetProfile() *ShopProfile {
@@ -664,7 +1031,7 @@ type ApplyShopResponse struct {
 
 func (x *ApplyShopResponse) Reset() {
 	*x = ApplyShopResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[8]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -676,7 +1043,7 @@ func (x *ApplyShopResponse) String() string {
 func (*ApplyShopResponse) ProtoMessage() {}
 
 func (x *ApplyShopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[8]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -689,7 +1056,7 @@ func (x *ApplyShopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplyShopResponse.ProtoReflect.Descriptor instead.
 func (*ApplyShopResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{8}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ApplyShopResponse) GetShop() *Shop {
@@ -707,7 +1074,7 @@ type ListMyShopsRequest struct {
 
 func (x *ListMyShopsRequest) Reset() {
 	*x = ListMyShopsRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[9]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -719,7 +1086,7 @@ func (x *ListMyShopsRequest) String() string {
 func (*ListMyShopsRequest) ProtoMessage() {}
 
 func (x *ListMyShopsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[9]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -732,7 +1099,7 @@ func (x *ListMyShopsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyShopsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyShopsRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{9}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{11}
 }
 
 type ListMyShopsResponse struct {
@@ -744,7 +1111,7 @@ type ListMyShopsResponse struct {
 
 func (x *ListMyShopsResponse) Reset() {
 	*x = ListMyShopsResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[10]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -756,7 +1123,7 @@ func (x *ListMyShopsResponse) String() string {
 func (*ListMyShopsResponse) ProtoMessage() {}
 
 func (x *ListMyShopsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[10]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -769,7 +1136,7 @@ func (x *ListMyShopsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyShopsResponse.ProtoReflect.Descriptor instead.
 func (*ListMyShopsResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{10}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ListMyShopsResponse) GetShops() []*Shop {
@@ -788,7 +1155,7 @@ type GetShopRequest struct {
 
 func (x *GetShopRequest) Reset() {
 	*x = GetShopRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[11]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -800,7 +1167,7 @@ func (x *GetShopRequest) String() string {
 func (*GetShopRequest) ProtoMessage() {}
 
 func (x *GetShopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[11]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -813,7 +1180,7 @@ func (x *GetShopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetShopRequest.ProtoReflect.Descriptor instead.
 func (*GetShopRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{11}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetShopRequest) GetShopId() string {
@@ -832,7 +1199,7 @@ type GetShopResponse struct {
 
 func (x *GetShopResponse) Reset() {
 	*x = GetShopResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[12]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -844,7 +1211,7 @@ func (x *GetShopResponse) String() string {
 func (*GetShopResponse) ProtoMessage() {}
 
 func (x *GetShopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[12]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -857,7 +1224,7 @@ func (x *GetShopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetShopResponse.ProtoReflect.Descriptor instead.
 func (*GetShopResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{12}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetShopResponse) GetShop() *Shop {
@@ -876,7 +1243,7 @@ type GetPublicShopRequest struct {
 
 func (x *GetPublicShopRequest) Reset() {
 	*x = GetPublicShopRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[13]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -888,7 +1255,7 @@ func (x *GetPublicShopRequest) String() string {
 func (*GetPublicShopRequest) ProtoMessage() {}
 
 func (x *GetPublicShopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[13]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -901,7 +1268,7 @@ func (x *GetPublicShopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPublicShopRequest.ProtoReflect.Descriptor instead.
 func (*GetPublicShopRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{13}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetPublicShopRequest) GetShopId() string {
@@ -920,7 +1287,7 @@ type GetPublicShopResponse struct {
 
 func (x *GetPublicShopResponse) Reset() {
 	*x = GetPublicShopResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[14]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -932,7 +1299,7 @@ func (x *GetPublicShopResponse) String() string {
 func (*GetPublicShopResponse) ProtoMessage() {}
 
 func (x *GetPublicShopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[14]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -945,7 +1312,7 @@ func (x *GetPublicShopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPublicShopResponse.ProtoReflect.Descriptor instead.
 func (*GetPublicShopResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{14}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetPublicShopResponse) GetShop() *PublicShop {
@@ -965,7 +1332,7 @@ type UpdateShopProfileRequest struct {
 
 func (x *UpdateShopProfileRequest) Reset() {
 	*x = UpdateShopProfileRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[15]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -977,7 +1344,7 @@ func (x *UpdateShopProfileRequest) String() string {
 func (*UpdateShopProfileRequest) ProtoMessage() {}
 
 func (x *UpdateShopProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[15]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -990,7 +1357,7 @@ func (x *UpdateShopProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateShopProfileRequest.ProtoReflect.Descriptor instead.
 func (*UpdateShopProfileRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{15}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *UpdateShopProfileRequest) GetShopId() string {
@@ -1016,7 +1383,7 @@ type UpdateShopProfileResponse struct {
 
 func (x *UpdateShopProfileResponse) Reset() {
 	*x = UpdateShopProfileResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[16]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1028,7 +1395,7 @@ func (x *UpdateShopProfileResponse) String() string {
 func (*UpdateShopProfileResponse) ProtoMessage() {}
 
 func (x *UpdateShopProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[16]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1041,10 +1408,106 @@ func (x *UpdateShopProfileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateShopProfileResponse.ProtoReflect.Descriptor instead.
 func (*UpdateShopProfileResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{16}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *UpdateShopProfileResponse) GetShop() *Shop {
+	if x != nil {
+		return x.Shop
+	}
+	return nil
+}
+
+type SetShopDesignRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopId        string                 `protobuf:"bytes,1,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	Design        *ShopDesign            `protobuf:"bytes,2,opt,name=design,proto3" json:"design,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetShopDesignRequest) Reset() {
+	*x = SetShopDesignRequest{}
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetShopDesignRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetShopDesignRequest) ProtoMessage() {}
+
+func (x *SetShopDesignRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetShopDesignRequest.ProtoReflect.Descriptor instead.
+func (*SetShopDesignRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *SetShopDesignRequest) GetShopId() string {
+	if x != nil {
+		return x.ShopId
+	}
+	return ""
+}
+
+func (x *SetShopDesignRequest) GetDesign() *ShopDesign {
+	if x != nil {
+		return x.Design
+	}
+	return nil
+}
+
+type SetShopDesignResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Shop          *Shop                  `protobuf:"bytes,1,opt,name=shop,proto3" json:"shop,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetShopDesignResponse) Reset() {
+	*x = SetShopDesignResponse{}
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetShopDesignResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetShopDesignResponse) ProtoMessage() {}
+
+func (x *SetShopDesignResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetShopDesignResponse.ProtoReflect.Descriptor instead.
+func (*SetShopDesignResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *SetShopDesignResponse) GetShop() *Shop {
 	if x != nil {
 		return x.Shop
 	}
@@ -1061,7 +1524,7 @@ type SetShippingRuleRequest struct {
 
 func (x *SetShippingRuleRequest) Reset() {
 	*x = SetShippingRuleRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[17]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1073,7 +1536,7 @@ func (x *SetShippingRuleRequest) String() string {
 func (*SetShippingRuleRequest) ProtoMessage() {}
 
 func (x *SetShippingRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[17]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1086,7 +1549,7 @@ func (x *SetShippingRuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetShippingRuleRequest.ProtoReflect.Descriptor instead.
 func (*SetShippingRuleRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{17}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *SetShippingRuleRequest) GetShopId() string {
@@ -1112,7 +1575,7 @@ type SetShippingRuleResponse struct {
 
 func (x *SetShippingRuleResponse) Reset() {
 	*x = SetShippingRuleResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[18]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1124,7 +1587,7 @@ func (x *SetShippingRuleResponse) String() string {
 func (*SetShippingRuleResponse) ProtoMessage() {}
 
 func (x *SetShippingRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[18]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1137,7 +1600,7 @@ func (x *SetShippingRuleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetShippingRuleResponse.ProtoReflect.Descriptor instead.
 func (*SetShippingRuleResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{18}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SetShippingRuleResponse) GetShop() *Shop {
@@ -1157,7 +1620,7 @@ type SetShippingScheduleRequest struct {
 
 func (x *SetShippingScheduleRequest) Reset() {
 	*x = SetShippingScheduleRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[19]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1169,7 +1632,7 @@ func (x *SetShippingScheduleRequest) String() string {
 func (*SetShippingScheduleRequest) ProtoMessage() {}
 
 func (x *SetShippingScheduleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[19]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1182,7 +1645,7 @@ func (x *SetShippingScheduleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetShippingScheduleRequest.ProtoReflect.Descriptor instead.
 func (*SetShippingScheduleRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{19}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *SetShippingScheduleRequest) GetShopId() string {
@@ -1208,7 +1671,7 @@ type SetShippingScheduleResponse struct {
 
 func (x *SetShippingScheduleResponse) Reset() {
 	*x = SetShippingScheduleResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[20]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1220,7 +1683,7 @@ func (x *SetShippingScheduleResponse) String() string {
 func (*SetShippingScheduleResponse) ProtoMessage() {}
 
 func (x *SetShippingScheduleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[20]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1233,7 +1696,7 @@ func (x *SetShippingScheduleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetShippingScheduleResponse.ProtoReflect.Descriptor instead.
 func (*SetShippingScheduleResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{20}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *SetShippingScheduleResponse) GetShop() *Shop {
@@ -1253,7 +1716,7 @@ type SuspendShopRequest struct {
 
 func (x *SuspendShopRequest) Reset() {
 	*x = SuspendShopRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[21]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1265,7 +1728,7 @@ func (x *SuspendShopRequest) String() string {
 func (*SuspendShopRequest) ProtoMessage() {}
 
 func (x *SuspendShopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[21]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1278,7 +1741,7 @@ func (x *SuspendShopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuspendShopRequest.ProtoReflect.Descriptor instead.
 func (*SuspendShopRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{21}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *SuspendShopRequest) GetShopId() string {
@@ -1304,7 +1767,7 @@ type SuspendShopResponse struct {
 
 func (x *SuspendShopResponse) Reset() {
 	*x = SuspendShopResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[22]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1316,7 +1779,7 @@ func (x *SuspendShopResponse) String() string {
 func (*SuspendShopResponse) ProtoMessage() {}
 
 func (x *SuspendShopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[22]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1329,7 +1792,7 @@ func (x *SuspendShopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuspendShopResponse.ProtoReflect.Descriptor instead.
 func (*SuspendShopResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{22}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *SuspendShopResponse) GetShop() *Shop {
@@ -1348,7 +1811,7 @@ type ResumeShopRequest struct {
 
 func (x *ResumeShopRequest) Reset() {
 	*x = ResumeShopRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[23]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1360,7 +1823,7 @@ func (x *ResumeShopRequest) String() string {
 func (*ResumeShopRequest) ProtoMessage() {}
 
 func (x *ResumeShopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[23]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1373,7 +1836,7 @@ func (x *ResumeShopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeShopRequest.ProtoReflect.Descriptor instead.
 func (*ResumeShopRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{23}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ResumeShopRequest) GetShopId() string {
@@ -1392,7 +1855,7 @@ type ResumeShopResponse struct {
 
 func (x *ResumeShopResponse) Reset() {
 	*x = ResumeShopResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[24]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1404,7 +1867,7 @@ func (x *ResumeShopResponse) String() string {
 func (*ResumeShopResponse) ProtoMessage() {}
 
 func (x *ResumeShopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[24]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1417,7 +1880,7 @@ func (x *ResumeShopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeShopResponse.ProtoReflect.Descriptor instead.
 func (*ResumeShopResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{24}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ResumeShopResponse) GetShop() *Shop {
@@ -1436,7 +1899,7 @@ type CloseShopRequest struct {
 
 func (x *CloseShopRequest) Reset() {
 	*x = CloseShopRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[25]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1448,7 +1911,7 @@ func (x *CloseShopRequest) String() string {
 func (*CloseShopRequest) ProtoMessage() {}
 
 func (x *CloseShopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[25]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1461,7 +1924,7 @@ func (x *CloseShopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloseShopRequest.ProtoReflect.Descriptor instead.
 func (*CloseShopRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{25}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *CloseShopRequest) GetShopId() string {
@@ -1480,7 +1943,7 @@ type CloseShopResponse struct {
 
 func (x *CloseShopResponse) Reset() {
 	*x = CloseShopResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[26]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1492,7 +1955,7 @@ func (x *CloseShopResponse) String() string {
 func (*CloseShopResponse) ProtoMessage() {}
 
 func (x *CloseShopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[26]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1505,7 +1968,7 @@ func (x *CloseShopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CloseShopResponse.ProtoReflect.Descriptor instead.
 func (*CloseShopResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{26}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *CloseShopResponse) GetShop() *Shop {
@@ -1528,7 +1991,7 @@ type ListShopsRequest struct {
 
 func (x *ListShopsRequest) Reset() {
 	*x = ListShopsRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[27]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1540,7 +2003,7 @@ func (x *ListShopsRequest) String() string {
 func (*ListShopsRequest) ProtoMessage() {}
 
 func (x *ListShopsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[27]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1553,7 +2016,7 @@ func (x *ListShopsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListShopsRequest.ProtoReflect.Descriptor instead.
 func (*ListShopsRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{27}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ListShopsRequest) GetStatus() ShopStatus {
@@ -1588,7 +2051,7 @@ type ListShopsResponse struct {
 
 func (x *ListShopsResponse) Reset() {
 	*x = ListShopsResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[28]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1600,7 +2063,7 @@ func (x *ListShopsResponse) String() string {
 func (*ListShopsResponse) ProtoMessage() {}
 
 func (x *ListShopsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[28]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1613,7 +2076,7 @@ func (x *ListShopsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListShopsResponse.ProtoReflect.Descriptor instead.
 func (*ListShopsResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{28}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListShopsResponse) GetShops() []*Shop {
@@ -1640,7 +2103,7 @@ type ApproveShopRequest struct {
 
 func (x *ApproveShopRequest) Reset() {
 	*x = ApproveShopRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[29]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1652,7 +2115,7 @@ func (x *ApproveShopRequest) String() string {
 func (*ApproveShopRequest) ProtoMessage() {}
 
 func (x *ApproveShopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[29]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1665,7 +2128,7 @@ func (x *ApproveShopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveShopRequest.ProtoReflect.Descriptor instead.
 func (*ApproveShopRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{29}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ApproveShopRequest) GetShopId() string {
@@ -1691,7 +2154,7 @@ type ApproveShopResponse struct {
 
 func (x *ApproveShopResponse) Reset() {
 	*x = ApproveShopResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[30]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1703,7 +2166,7 @@ func (x *ApproveShopResponse) String() string {
 func (*ApproveShopResponse) ProtoMessage() {}
 
 func (x *ApproveShopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[30]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1716,7 +2179,7 @@ func (x *ApproveShopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveShopResponse.ProtoReflect.Descriptor instead.
 func (*ApproveShopResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{30}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ApproveShopResponse) GetShop() *Shop {
@@ -1736,7 +2199,7 @@ type RejectShopRequest struct {
 
 func (x *RejectShopRequest) Reset() {
 	*x = RejectShopRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[31]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1748,7 +2211,7 @@ func (x *RejectShopRequest) String() string {
 func (*RejectShopRequest) ProtoMessage() {}
 
 func (x *RejectShopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[31]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1761,7 +2224,7 @@ func (x *RejectShopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectShopRequest.ProtoReflect.Descriptor instead.
 func (*RejectShopRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{31}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *RejectShopRequest) GetShopId() string {
@@ -1787,7 +2250,7 @@ type RejectShopResponse struct {
 
 func (x *RejectShopResponse) Reset() {
 	*x = RejectShopResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[32]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1799,7 +2262,7 @@ func (x *RejectShopResponse) String() string {
 func (*RejectShopResponse) ProtoMessage() {}
 
 func (x *RejectShopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[32]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1812,7 +2275,7 @@ func (x *RejectShopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RejectShopResponse.ProtoReflect.Descriptor instead.
 func (*RejectShopResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{32}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *RejectShopResponse) GetShop() *Shop {
@@ -1833,7 +2296,7 @@ type SetCommissionRateRequest struct {
 
 func (x *SetCommissionRateRequest) Reset() {
 	*x = SetCommissionRateRequest{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[33]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1845,7 +2308,7 @@ func (x *SetCommissionRateRequest) String() string {
 func (*SetCommissionRateRequest) ProtoMessage() {}
 
 func (x *SetCommissionRateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[33]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1858,7 +2321,7 @@ func (x *SetCommissionRateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetCommissionRateRequest.ProtoReflect.Descriptor instead.
 func (*SetCommissionRateRequest) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{33}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *SetCommissionRateRequest) GetShopId() string {
@@ -1884,7 +2347,7 @@ type SetCommissionRateResponse struct {
 
 func (x *SetCommissionRateResponse) Reset() {
 	*x = SetCommissionRateResponse{}
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[34]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1896,7 +2359,7 @@ func (x *SetCommissionRateResponse) String() string {
 func (*SetCommissionRateResponse) ProtoMessage() {}
 
 func (x *SetCommissionRateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[34]
+	mi := &file_nakamise_seller_v1_seller_service_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1909,7 +2372,7 @@ func (x *SetCommissionRateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetCommissionRateResponse.ProtoReflect.Descriptor instead.
 func (*SetCommissionRateResponse) Descriptor() ([]byte, []int) {
-	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{34}
+	return file_nakamise_seller_v1_seller_service_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *SetCommissionRateResponse) GetShop() *Shop {
@@ -1932,7 +2395,24 @@ const file_nakamise_seller_v1_seller_service_proto_rawDesc = "" +
 	"\aaddress\x18\x04 \x01(\tR\aaddress\x12\x14\n" +
 	"\x05phone\x18\x05 \x01(\tR\x05phone\x12\x14\n" +
 	"\x05email\x18\x06 \x01(\tR\x05email\x12>\n" +
-	"\x1binvoice_registration_number\x18\a \x01(\tR\x19invoiceRegistrationNumber\"\xa4\x01\n" +
+	"\x1binvoice_registration_number\x18\a \x01(\tR\x19invoiceRegistrationNumber\"\xb2\x03\n" +
+	"\n" +
+	"ShopDesign\x12\x19\n" +
+	"\blogo_url\x18\x01 \x01(\tR\alogoUrl\x12&\n" +
+	"\x0fcover_image_url\x18\x02 \x01(\tR\rcoverImageUrl\x12\x18\n" +
+	"\atagline\x18\x03 \x01(\tR\atagline\x12\x14\n" +
+	"\x05color\x18\x04 \x01(\tR\x05color\x12B\n" +
+	"\fcover_layout\x18\x05 \x01(\x0e2\x1f.nakamise.seller.v1.CoverLayoutR\vcoverLayout\x12B\n" +
+	"\fheading_font\x18\x06 \x01(\x0e2\x1f.nakamise.seller.v1.HeadingFontR\vheadingFont\x12H\n" +
+	"\x0eproduct_layout\x18\a \x01(\x0e2!.nakamise.seller.v1.ProductLayoutR\rproductLayout\x12\"\n" +
+	"\fannouncement\x18\b \x01(\tR\fannouncement\x12;\n" +
+	"\bsections\x18\t \x03(\v2\x1f.nakamise.seller.v1.ShopSectionR\bsections\"y\n" +
+	"\vShopSection\x12\x18\n" +
+	"\aheading\x18\x01 \x01(\tR\aheading\x12\x12\n" +
+	"\x04text\x18\x02 \x01(\tR\x04text\x12\x1b\n" +
+	"\timage_url\x18\x03 \x01(\tR\bimageUrl\x12\x1f\n" +
+	"\vproduct_ids\x18\x04 \x03(\tR\n" +
+	"productIds\"\xa4\x01\n" +
 	"\fShippingRule\x12 \n" +
 	"\fflat_fee_yen\x18\x01 \x01(\x03R\n" +
 	"flatFeeYen\x12,\n" +
@@ -1950,7 +2430,7 @@ const file_nakamise_seller_v1_seller_service_proto_rawDesc = "" +
 	"\fClosedPeriod\x12\x1d\n" +
 	"\n" +
 	"first_date\x18\x01 \x01(\tR\tfirstDate\x12\x1b\n" +
-	"\tlast_date\x18\x02 \x01(\tR\blastDate\"\xb3\x03\n" +
+	"\tlast_date\x18\x02 \x01(\tR\blastDate\"\xeb\x03\n" +
 	"\x04Shop\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x126\n" +
 	"\x06status\x18\x02 \x01(\x0e2\x1e.nakamise.seller.v1.ShopStatusR\x06status\x129\n" +
@@ -1960,7 +2440,8 @@ const file_nakamise_seller_v1_seller_service_proto_rawDesc = "" +
 	"\rstatus_reason\x18\x06 \x01(\tR\fstatusReason\x129\n" +
 	"\n" +
 	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12Q\n" +
-	"\x11shipping_schedule\x18\b \x01(\v2$.nakamise.seller.v1.ShippingScheduleR\x10shippingSchedule\"\xb5\x02\n" +
+	"\x11shipping_schedule\x18\b \x01(\v2$.nakamise.seller.v1.ShippingScheduleR\x10shippingSchedule\x126\n" +
+	"\x06design\x18\t \x01(\v2\x1e.nakamise.seller.v1.ShopDesignR\x06design\"\xed\x02\n" +
 	"\n" +
 	"PublicShop\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12)\n" +
@@ -1968,7 +2449,8 @@ const file_nakamise_seller_v1_seller_service_proto_rawDesc = "" +
 	"\aprofile\x18\x03 \x01(\v2\x1f.nakamise.seller.v1.ShopProfileR\aprofile\x12E\n" +
 	"\rshipping_rule\x18\x04 \x01(\v2 .nakamise.seller.v1.ShippingRuleR\fshippingRule\x12Q\n" +
 	"\x11shipping_schedule\x18\x05 \x01(\v2$.nakamise.seller.v1.ShippingScheduleR\x10shippingSchedule\x12\x17\n" +
-	"\aship_by\x18\x06 \x01(\tR\x06shipBy\"v\n" +
+	"\aship_by\x18\x06 \x01(\tR\x06shipBy\x126\n" +
+	"\x06design\x18\a \x01(\v2\x1e.nakamise.seller.v1.ShopDesignR\x06design\"v\n" +
 	"\x10ApplyShopRequest\x129\n" +
 	"\aprofile\x18\x01 \x01(\v2\x1f.nakamise.seller.v1.ShopProfileR\aprofile\x12'\n" +
 	"\x0fidempotency_key\x18\x02 \x01(\tR\x0eidempotencyKey\"A\n" +
@@ -1989,6 +2471,11 @@ const file_nakamise_seller_v1_seller_service_proto_rawDesc = "" +
 	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x129\n" +
 	"\aprofile\x18\x02 \x01(\v2\x1f.nakamise.seller.v1.ShopProfileR\aprofile\"I\n" +
 	"\x19UpdateShopProfileResponse\x12,\n" +
+	"\x04shop\x18\x01 \x01(\v2\x18.nakamise.seller.v1.ShopR\x04shop\"g\n" +
+	"\x14SetShopDesignRequest\x12\x17\n" +
+	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x126\n" +
+	"\x06design\x18\x02 \x01(\v2\x1e.nakamise.seller.v1.ShopDesignR\x06design\"E\n" +
+	"\x15SetShopDesignResponse\x12,\n" +
 	"\x04shop\x18\x01 \x01(\v2\x18.nakamise.seller.v1.ShopR\x04shop\"x\n" +
 	"\x16SetShippingRuleRequest\x12\x17\n" +
 	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12E\n" +
@@ -2043,13 +2530,27 @@ const file_nakamise_seller_v1_seller_service_proto_rawDesc = "" +
 	"\x12SHOP_STATUS_ACTIVE\x10\x02\x12\x19\n" +
 	"\x15SHOP_STATUS_SUSPENDED\x10\x03\x12\x16\n" +
 	"\x12SHOP_STATUS_CLOSED\x10\x04\x12\x18\n" +
-	"\x14SHOP_STATUS_REJECTED\x10\x052\x8d\v\n" +
+	"\x14SHOP_STATUS_REJECTED\x10\x05*r\n" +
+	"\vCoverLayout\x12\x1c\n" +
+	"\x18COVER_LAYOUT_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11COVER_LAYOUT_SIDE\x10\x01\x12\x15\n" +
+	"\x11COVER_LAYOUT_WIDE\x10\x02\x12\x17\n" +
+	"\x13COVER_LAYOUT_CENTER\x10\x03*]\n" +
+	"\vHeadingFont\x12\x1c\n" +
+	"\x18HEADING_FONT_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13HEADING_FONT_GOTHIC\x10\x01\x12\x17\n" +
+	"\x13HEADING_FONT_MINCHO\x10\x02*b\n" +
+	"\rProductLayout\x12\x1e\n" +
+	"\x1aPRODUCT_LAYOUT_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13PRODUCT_LAYOUT_GRID\x10\x01\x12\x18\n" +
+	"\x14PRODUCT_LAYOUT_LARGE\x10\x022\xf3\v\n" +
 	"\rSellerService\x12X\n" +
 	"\tApplyShop\x12$.nakamise.seller.v1.ApplyShopRequest\x1a%.nakamise.seller.v1.ApplyShopResponse\x12c\n" +
 	"\vListMyShops\x12&.nakamise.seller.v1.ListMyShopsRequest\x1a'.nakamise.seller.v1.ListMyShopsResponse\"\x03\x90\x02\x01\x12W\n" +
 	"\aGetShop\x12\".nakamise.seller.v1.GetShopRequest\x1a#.nakamise.seller.v1.GetShopResponse\"\x03\x90\x02\x01\x12i\n" +
 	"\rGetPublicShop\x12(.nakamise.seller.v1.GetPublicShopRequest\x1a).nakamise.seller.v1.GetPublicShopResponse\"\x03\x90\x02\x01\x12p\n" +
-	"\x11UpdateShopProfile\x12,.nakamise.seller.v1.UpdateShopProfileRequest\x1a-.nakamise.seller.v1.UpdateShopProfileResponse\x12j\n" +
+	"\x11UpdateShopProfile\x12,.nakamise.seller.v1.UpdateShopProfileRequest\x1a-.nakamise.seller.v1.UpdateShopProfileResponse\x12d\n" +
+	"\rSetShopDesign\x12(.nakamise.seller.v1.SetShopDesignRequest\x1a).nakamise.seller.v1.SetShopDesignResponse\x12j\n" +
 	"\x0fSetShippingRule\x12*.nakamise.seller.v1.SetShippingRuleRequest\x1a+.nakamise.seller.v1.SetShippingRuleResponse\x12v\n" +
 	"\x13SetShippingSchedule\x12..nakamise.seller.v1.SetShippingScheduleRequest\x1a/.nakamise.seller.v1.SetShippingScheduleResponse\x12^\n" +
 	"\vSuspendShop\x12&.nakamise.seller.v1.SuspendShopRequest\x1a'.nakamise.seller.v1.SuspendShopResponse\x12[\n" +
@@ -2075,110 +2576,127 @@ func file_nakamise_seller_v1_seller_service_proto_rawDescGZIP() []byte {
 	return file_nakamise_seller_v1_seller_service_proto_rawDescData
 }
 
-var file_nakamise_seller_v1_seller_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_nakamise_seller_v1_seller_service_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
+var file_nakamise_seller_v1_seller_service_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_nakamise_seller_v1_seller_service_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_nakamise_seller_v1_seller_service_proto_goTypes = []any{
 	(ShopStatus)(0),                     // 0: nakamise.seller.v1.ShopStatus
-	(*ShopProfile)(nil),                 // 1: nakamise.seller.v1.ShopProfile
-	(*ShippingRule)(nil),                // 2: nakamise.seller.v1.ShippingRule
-	(*RegionalFee)(nil),                 // 3: nakamise.seller.v1.RegionalFee
-	(*ShippingSchedule)(nil),            // 4: nakamise.seller.v1.ShippingSchedule
-	(*ClosedPeriod)(nil),                // 5: nakamise.seller.v1.ClosedPeriod
-	(*Shop)(nil),                        // 6: nakamise.seller.v1.Shop
-	(*PublicShop)(nil),                  // 7: nakamise.seller.v1.PublicShop
-	(*ApplyShopRequest)(nil),            // 8: nakamise.seller.v1.ApplyShopRequest
-	(*ApplyShopResponse)(nil),           // 9: nakamise.seller.v1.ApplyShopResponse
-	(*ListMyShopsRequest)(nil),          // 10: nakamise.seller.v1.ListMyShopsRequest
-	(*ListMyShopsResponse)(nil),         // 11: nakamise.seller.v1.ListMyShopsResponse
-	(*GetShopRequest)(nil),              // 12: nakamise.seller.v1.GetShopRequest
-	(*GetShopResponse)(nil),             // 13: nakamise.seller.v1.GetShopResponse
-	(*GetPublicShopRequest)(nil),        // 14: nakamise.seller.v1.GetPublicShopRequest
-	(*GetPublicShopResponse)(nil),       // 15: nakamise.seller.v1.GetPublicShopResponse
-	(*UpdateShopProfileRequest)(nil),    // 16: nakamise.seller.v1.UpdateShopProfileRequest
-	(*UpdateShopProfileResponse)(nil),   // 17: nakamise.seller.v1.UpdateShopProfileResponse
-	(*SetShippingRuleRequest)(nil),      // 18: nakamise.seller.v1.SetShippingRuleRequest
-	(*SetShippingRuleResponse)(nil),     // 19: nakamise.seller.v1.SetShippingRuleResponse
-	(*SetShippingScheduleRequest)(nil),  // 20: nakamise.seller.v1.SetShippingScheduleRequest
-	(*SetShippingScheduleResponse)(nil), // 21: nakamise.seller.v1.SetShippingScheduleResponse
-	(*SuspendShopRequest)(nil),          // 22: nakamise.seller.v1.SuspendShopRequest
-	(*SuspendShopResponse)(nil),         // 23: nakamise.seller.v1.SuspendShopResponse
-	(*ResumeShopRequest)(nil),           // 24: nakamise.seller.v1.ResumeShopRequest
-	(*ResumeShopResponse)(nil),          // 25: nakamise.seller.v1.ResumeShopResponse
-	(*CloseShopRequest)(nil),            // 26: nakamise.seller.v1.CloseShopRequest
-	(*CloseShopResponse)(nil),           // 27: nakamise.seller.v1.CloseShopResponse
-	(*ListShopsRequest)(nil),            // 28: nakamise.seller.v1.ListShopsRequest
-	(*ListShopsResponse)(nil),           // 29: nakamise.seller.v1.ListShopsResponse
-	(*ApproveShopRequest)(nil),          // 30: nakamise.seller.v1.ApproveShopRequest
-	(*ApproveShopResponse)(nil),         // 31: nakamise.seller.v1.ApproveShopResponse
-	(*RejectShopRequest)(nil),           // 32: nakamise.seller.v1.RejectShopRequest
-	(*RejectShopResponse)(nil),          // 33: nakamise.seller.v1.RejectShopResponse
-	(*SetCommissionRateRequest)(nil),    // 34: nakamise.seller.v1.SetCommissionRateRequest
-	(*SetCommissionRateResponse)(nil),   // 35: nakamise.seller.v1.SetCommissionRateResponse
-	(*timestamppb.Timestamp)(nil),       // 36: google.protobuf.Timestamp
+	(CoverLayout)(0),                    // 1: nakamise.seller.v1.CoverLayout
+	(HeadingFont)(0),                    // 2: nakamise.seller.v1.HeadingFont
+	(ProductLayout)(0),                  // 3: nakamise.seller.v1.ProductLayout
+	(*ShopProfile)(nil),                 // 4: nakamise.seller.v1.ShopProfile
+	(*ShopDesign)(nil),                  // 5: nakamise.seller.v1.ShopDesign
+	(*ShopSection)(nil),                 // 6: nakamise.seller.v1.ShopSection
+	(*ShippingRule)(nil),                // 7: nakamise.seller.v1.ShippingRule
+	(*RegionalFee)(nil),                 // 8: nakamise.seller.v1.RegionalFee
+	(*ShippingSchedule)(nil),            // 9: nakamise.seller.v1.ShippingSchedule
+	(*ClosedPeriod)(nil),                // 10: nakamise.seller.v1.ClosedPeriod
+	(*Shop)(nil),                        // 11: nakamise.seller.v1.Shop
+	(*PublicShop)(nil),                  // 12: nakamise.seller.v1.PublicShop
+	(*ApplyShopRequest)(nil),            // 13: nakamise.seller.v1.ApplyShopRequest
+	(*ApplyShopResponse)(nil),           // 14: nakamise.seller.v1.ApplyShopResponse
+	(*ListMyShopsRequest)(nil),          // 15: nakamise.seller.v1.ListMyShopsRequest
+	(*ListMyShopsResponse)(nil),         // 16: nakamise.seller.v1.ListMyShopsResponse
+	(*GetShopRequest)(nil),              // 17: nakamise.seller.v1.GetShopRequest
+	(*GetShopResponse)(nil),             // 18: nakamise.seller.v1.GetShopResponse
+	(*GetPublicShopRequest)(nil),        // 19: nakamise.seller.v1.GetPublicShopRequest
+	(*GetPublicShopResponse)(nil),       // 20: nakamise.seller.v1.GetPublicShopResponse
+	(*UpdateShopProfileRequest)(nil),    // 21: nakamise.seller.v1.UpdateShopProfileRequest
+	(*UpdateShopProfileResponse)(nil),   // 22: nakamise.seller.v1.UpdateShopProfileResponse
+	(*SetShopDesignRequest)(nil),        // 23: nakamise.seller.v1.SetShopDesignRequest
+	(*SetShopDesignResponse)(nil),       // 24: nakamise.seller.v1.SetShopDesignResponse
+	(*SetShippingRuleRequest)(nil),      // 25: nakamise.seller.v1.SetShippingRuleRequest
+	(*SetShippingRuleResponse)(nil),     // 26: nakamise.seller.v1.SetShippingRuleResponse
+	(*SetShippingScheduleRequest)(nil),  // 27: nakamise.seller.v1.SetShippingScheduleRequest
+	(*SetShippingScheduleResponse)(nil), // 28: nakamise.seller.v1.SetShippingScheduleResponse
+	(*SuspendShopRequest)(nil),          // 29: nakamise.seller.v1.SuspendShopRequest
+	(*SuspendShopResponse)(nil),         // 30: nakamise.seller.v1.SuspendShopResponse
+	(*ResumeShopRequest)(nil),           // 31: nakamise.seller.v1.ResumeShopRequest
+	(*ResumeShopResponse)(nil),          // 32: nakamise.seller.v1.ResumeShopResponse
+	(*CloseShopRequest)(nil),            // 33: nakamise.seller.v1.CloseShopRequest
+	(*CloseShopResponse)(nil),           // 34: nakamise.seller.v1.CloseShopResponse
+	(*ListShopsRequest)(nil),            // 35: nakamise.seller.v1.ListShopsRequest
+	(*ListShopsResponse)(nil),           // 36: nakamise.seller.v1.ListShopsResponse
+	(*ApproveShopRequest)(nil),          // 37: nakamise.seller.v1.ApproveShopRequest
+	(*ApproveShopResponse)(nil),         // 38: nakamise.seller.v1.ApproveShopResponse
+	(*RejectShopRequest)(nil),           // 39: nakamise.seller.v1.RejectShopRequest
+	(*RejectShopResponse)(nil),          // 40: nakamise.seller.v1.RejectShopResponse
+	(*SetCommissionRateRequest)(nil),    // 41: nakamise.seller.v1.SetCommissionRateRequest
+	(*SetCommissionRateResponse)(nil),   // 42: nakamise.seller.v1.SetCommissionRateResponse
+	(*timestamppb.Timestamp)(nil),       // 43: google.protobuf.Timestamp
 }
 var file_nakamise_seller_v1_seller_service_proto_depIdxs = []int32{
-	3,  // 0: nakamise.seller.v1.ShippingRule.regional_fees:type_name -> nakamise.seller.v1.RegionalFee
-	5,  // 1: nakamise.seller.v1.ShippingSchedule.closed_periods:type_name -> nakamise.seller.v1.ClosedPeriod
-	0,  // 2: nakamise.seller.v1.Shop.status:type_name -> nakamise.seller.v1.ShopStatus
-	1,  // 3: nakamise.seller.v1.Shop.profile:type_name -> nakamise.seller.v1.ShopProfile
-	2,  // 4: nakamise.seller.v1.Shop.shipping_rule:type_name -> nakamise.seller.v1.ShippingRule
-	36, // 5: nakamise.seller.v1.Shop.created_at:type_name -> google.protobuf.Timestamp
-	4,  // 6: nakamise.seller.v1.Shop.shipping_schedule:type_name -> nakamise.seller.v1.ShippingSchedule
-	1,  // 7: nakamise.seller.v1.PublicShop.profile:type_name -> nakamise.seller.v1.ShopProfile
-	2,  // 8: nakamise.seller.v1.PublicShop.shipping_rule:type_name -> nakamise.seller.v1.ShippingRule
-	4,  // 9: nakamise.seller.v1.PublicShop.shipping_schedule:type_name -> nakamise.seller.v1.ShippingSchedule
-	1,  // 10: nakamise.seller.v1.ApplyShopRequest.profile:type_name -> nakamise.seller.v1.ShopProfile
-	6,  // 11: nakamise.seller.v1.ApplyShopResponse.shop:type_name -> nakamise.seller.v1.Shop
-	6,  // 12: nakamise.seller.v1.ListMyShopsResponse.shops:type_name -> nakamise.seller.v1.Shop
-	6,  // 13: nakamise.seller.v1.GetShopResponse.shop:type_name -> nakamise.seller.v1.Shop
-	7,  // 14: nakamise.seller.v1.GetPublicShopResponse.shop:type_name -> nakamise.seller.v1.PublicShop
-	1,  // 15: nakamise.seller.v1.UpdateShopProfileRequest.profile:type_name -> nakamise.seller.v1.ShopProfile
-	6,  // 16: nakamise.seller.v1.UpdateShopProfileResponse.shop:type_name -> nakamise.seller.v1.Shop
-	2,  // 17: nakamise.seller.v1.SetShippingRuleRequest.shipping_rule:type_name -> nakamise.seller.v1.ShippingRule
-	6,  // 18: nakamise.seller.v1.SetShippingRuleResponse.shop:type_name -> nakamise.seller.v1.Shop
-	4,  // 19: nakamise.seller.v1.SetShippingScheduleRequest.shipping_schedule:type_name -> nakamise.seller.v1.ShippingSchedule
-	6,  // 20: nakamise.seller.v1.SetShippingScheduleResponse.shop:type_name -> nakamise.seller.v1.Shop
-	6,  // 21: nakamise.seller.v1.SuspendShopResponse.shop:type_name -> nakamise.seller.v1.Shop
-	6,  // 22: nakamise.seller.v1.ResumeShopResponse.shop:type_name -> nakamise.seller.v1.Shop
-	6,  // 23: nakamise.seller.v1.CloseShopResponse.shop:type_name -> nakamise.seller.v1.Shop
-	0,  // 24: nakamise.seller.v1.ListShopsRequest.status:type_name -> nakamise.seller.v1.ShopStatus
-	6,  // 25: nakamise.seller.v1.ListShopsResponse.shops:type_name -> nakamise.seller.v1.Shop
-	6,  // 26: nakamise.seller.v1.ApproveShopResponse.shop:type_name -> nakamise.seller.v1.Shop
-	6,  // 27: nakamise.seller.v1.RejectShopResponse.shop:type_name -> nakamise.seller.v1.Shop
-	6,  // 28: nakamise.seller.v1.SetCommissionRateResponse.shop:type_name -> nakamise.seller.v1.Shop
-	8,  // 29: nakamise.seller.v1.SellerService.ApplyShop:input_type -> nakamise.seller.v1.ApplyShopRequest
-	10, // 30: nakamise.seller.v1.SellerService.ListMyShops:input_type -> nakamise.seller.v1.ListMyShopsRequest
-	12, // 31: nakamise.seller.v1.SellerService.GetShop:input_type -> nakamise.seller.v1.GetShopRequest
-	14, // 32: nakamise.seller.v1.SellerService.GetPublicShop:input_type -> nakamise.seller.v1.GetPublicShopRequest
-	16, // 33: nakamise.seller.v1.SellerService.UpdateShopProfile:input_type -> nakamise.seller.v1.UpdateShopProfileRequest
-	18, // 34: nakamise.seller.v1.SellerService.SetShippingRule:input_type -> nakamise.seller.v1.SetShippingRuleRequest
-	20, // 35: nakamise.seller.v1.SellerService.SetShippingSchedule:input_type -> nakamise.seller.v1.SetShippingScheduleRequest
-	22, // 36: nakamise.seller.v1.SellerService.SuspendShop:input_type -> nakamise.seller.v1.SuspendShopRequest
-	24, // 37: nakamise.seller.v1.SellerService.ResumeShop:input_type -> nakamise.seller.v1.ResumeShopRequest
-	26, // 38: nakamise.seller.v1.SellerService.CloseShop:input_type -> nakamise.seller.v1.CloseShopRequest
-	28, // 39: nakamise.seller.v1.SellerService.ListShops:input_type -> nakamise.seller.v1.ListShopsRequest
-	30, // 40: nakamise.seller.v1.SellerService.ApproveShop:input_type -> nakamise.seller.v1.ApproveShopRequest
-	32, // 41: nakamise.seller.v1.SellerService.RejectShop:input_type -> nakamise.seller.v1.RejectShopRequest
-	34, // 42: nakamise.seller.v1.SellerService.SetCommissionRate:input_type -> nakamise.seller.v1.SetCommissionRateRequest
-	9,  // 43: nakamise.seller.v1.SellerService.ApplyShop:output_type -> nakamise.seller.v1.ApplyShopResponse
-	11, // 44: nakamise.seller.v1.SellerService.ListMyShops:output_type -> nakamise.seller.v1.ListMyShopsResponse
-	13, // 45: nakamise.seller.v1.SellerService.GetShop:output_type -> nakamise.seller.v1.GetShopResponse
-	15, // 46: nakamise.seller.v1.SellerService.GetPublicShop:output_type -> nakamise.seller.v1.GetPublicShopResponse
-	17, // 47: nakamise.seller.v1.SellerService.UpdateShopProfile:output_type -> nakamise.seller.v1.UpdateShopProfileResponse
-	19, // 48: nakamise.seller.v1.SellerService.SetShippingRule:output_type -> nakamise.seller.v1.SetShippingRuleResponse
-	21, // 49: nakamise.seller.v1.SellerService.SetShippingSchedule:output_type -> nakamise.seller.v1.SetShippingScheduleResponse
-	23, // 50: nakamise.seller.v1.SellerService.SuspendShop:output_type -> nakamise.seller.v1.SuspendShopResponse
-	25, // 51: nakamise.seller.v1.SellerService.ResumeShop:output_type -> nakamise.seller.v1.ResumeShopResponse
-	27, // 52: nakamise.seller.v1.SellerService.CloseShop:output_type -> nakamise.seller.v1.CloseShopResponse
-	29, // 53: nakamise.seller.v1.SellerService.ListShops:output_type -> nakamise.seller.v1.ListShopsResponse
-	31, // 54: nakamise.seller.v1.SellerService.ApproveShop:output_type -> nakamise.seller.v1.ApproveShopResponse
-	33, // 55: nakamise.seller.v1.SellerService.RejectShop:output_type -> nakamise.seller.v1.RejectShopResponse
-	35, // 56: nakamise.seller.v1.SellerService.SetCommissionRate:output_type -> nakamise.seller.v1.SetCommissionRateResponse
-	43, // [43:57] is the sub-list for method output_type
-	29, // [29:43] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	1,  // 0: nakamise.seller.v1.ShopDesign.cover_layout:type_name -> nakamise.seller.v1.CoverLayout
+	2,  // 1: nakamise.seller.v1.ShopDesign.heading_font:type_name -> nakamise.seller.v1.HeadingFont
+	3,  // 2: nakamise.seller.v1.ShopDesign.product_layout:type_name -> nakamise.seller.v1.ProductLayout
+	6,  // 3: nakamise.seller.v1.ShopDesign.sections:type_name -> nakamise.seller.v1.ShopSection
+	8,  // 4: nakamise.seller.v1.ShippingRule.regional_fees:type_name -> nakamise.seller.v1.RegionalFee
+	10, // 5: nakamise.seller.v1.ShippingSchedule.closed_periods:type_name -> nakamise.seller.v1.ClosedPeriod
+	0,  // 6: nakamise.seller.v1.Shop.status:type_name -> nakamise.seller.v1.ShopStatus
+	4,  // 7: nakamise.seller.v1.Shop.profile:type_name -> nakamise.seller.v1.ShopProfile
+	7,  // 8: nakamise.seller.v1.Shop.shipping_rule:type_name -> nakamise.seller.v1.ShippingRule
+	43, // 9: nakamise.seller.v1.Shop.created_at:type_name -> google.protobuf.Timestamp
+	9,  // 10: nakamise.seller.v1.Shop.shipping_schedule:type_name -> nakamise.seller.v1.ShippingSchedule
+	5,  // 11: nakamise.seller.v1.Shop.design:type_name -> nakamise.seller.v1.ShopDesign
+	4,  // 12: nakamise.seller.v1.PublicShop.profile:type_name -> nakamise.seller.v1.ShopProfile
+	7,  // 13: nakamise.seller.v1.PublicShop.shipping_rule:type_name -> nakamise.seller.v1.ShippingRule
+	9,  // 14: nakamise.seller.v1.PublicShop.shipping_schedule:type_name -> nakamise.seller.v1.ShippingSchedule
+	5,  // 15: nakamise.seller.v1.PublicShop.design:type_name -> nakamise.seller.v1.ShopDesign
+	4,  // 16: nakamise.seller.v1.ApplyShopRequest.profile:type_name -> nakamise.seller.v1.ShopProfile
+	11, // 17: nakamise.seller.v1.ApplyShopResponse.shop:type_name -> nakamise.seller.v1.Shop
+	11, // 18: nakamise.seller.v1.ListMyShopsResponse.shops:type_name -> nakamise.seller.v1.Shop
+	11, // 19: nakamise.seller.v1.GetShopResponse.shop:type_name -> nakamise.seller.v1.Shop
+	12, // 20: nakamise.seller.v1.GetPublicShopResponse.shop:type_name -> nakamise.seller.v1.PublicShop
+	4,  // 21: nakamise.seller.v1.UpdateShopProfileRequest.profile:type_name -> nakamise.seller.v1.ShopProfile
+	11, // 22: nakamise.seller.v1.UpdateShopProfileResponse.shop:type_name -> nakamise.seller.v1.Shop
+	5,  // 23: nakamise.seller.v1.SetShopDesignRequest.design:type_name -> nakamise.seller.v1.ShopDesign
+	11, // 24: nakamise.seller.v1.SetShopDesignResponse.shop:type_name -> nakamise.seller.v1.Shop
+	7,  // 25: nakamise.seller.v1.SetShippingRuleRequest.shipping_rule:type_name -> nakamise.seller.v1.ShippingRule
+	11, // 26: nakamise.seller.v1.SetShippingRuleResponse.shop:type_name -> nakamise.seller.v1.Shop
+	9,  // 27: nakamise.seller.v1.SetShippingScheduleRequest.shipping_schedule:type_name -> nakamise.seller.v1.ShippingSchedule
+	11, // 28: nakamise.seller.v1.SetShippingScheduleResponse.shop:type_name -> nakamise.seller.v1.Shop
+	11, // 29: nakamise.seller.v1.SuspendShopResponse.shop:type_name -> nakamise.seller.v1.Shop
+	11, // 30: nakamise.seller.v1.ResumeShopResponse.shop:type_name -> nakamise.seller.v1.Shop
+	11, // 31: nakamise.seller.v1.CloseShopResponse.shop:type_name -> nakamise.seller.v1.Shop
+	0,  // 32: nakamise.seller.v1.ListShopsRequest.status:type_name -> nakamise.seller.v1.ShopStatus
+	11, // 33: nakamise.seller.v1.ListShopsResponse.shops:type_name -> nakamise.seller.v1.Shop
+	11, // 34: nakamise.seller.v1.ApproveShopResponse.shop:type_name -> nakamise.seller.v1.Shop
+	11, // 35: nakamise.seller.v1.RejectShopResponse.shop:type_name -> nakamise.seller.v1.Shop
+	11, // 36: nakamise.seller.v1.SetCommissionRateResponse.shop:type_name -> nakamise.seller.v1.Shop
+	13, // 37: nakamise.seller.v1.SellerService.ApplyShop:input_type -> nakamise.seller.v1.ApplyShopRequest
+	15, // 38: nakamise.seller.v1.SellerService.ListMyShops:input_type -> nakamise.seller.v1.ListMyShopsRequest
+	17, // 39: nakamise.seller.v1.SellerService.GetShop:input_type -> nakamise.seller.v1.GetShopRequest
+	19, // 40: nakamise.seller.v1.SellerService.GetPublicShop:input_type -> nakamise.seller.v1.GetPublicShopRequest
+	21, // 41: nakamise.seller.v1.SellerService.UpdateShopProfile:input_type -> nakamise.seller.v1.UpdateShopProfileRequest
+	23, // 42: nakamise.seller.v1.SellerService.SetShopDesign:input_type -> nakamise.seller.v1.SetShopDesignRequest
+	25, // 43: nakamise.seller.v1.SellerService.SetShippingRule:input_type -> nakamise.seller.v1.SetShippingRuleRequest
+	27, // 44: nakamise.seller.v1.SellerService.SetShippingSchedule:input_type -> nakamise.seller.v1.SetShippingScheduleRequest
+	29, // 45: nakamise.seller.v1.SellerService.SuspendShop:input_type -> nakamise.seller.v1.SuspendShopRequest
+	31, // 46: nakamise.seller.v1.SellerService.ResumeShop:input_type -> nakamise.seller.v1.ResumeShopRequest
+	33, // 47: nakamise.seller.v1.SellerService.CloseShop:input_type -> nakamise.seller.v1.CloseShopRequest
+	35, // 48: nakamise.seller.v1.SellerService.ListShops:input_type -> nakamise.seller.v1.ListShopsRequest
+	37, // 49: nakamise.seller.v1.SellerService.ApproveShop:input_type -> nakamise.seller.v1.ApproveShopRequest
+	39, // 50: nakamise.seller.v1.SellerService.RejectShop:input_type -> nakamise.seller.v1.RejectShopRequest
+	41, // 51: nakamise.seller.v1.SellerService.SetCommissionRate:input_type -> nakamise.seller.v1.SetCommissionRateRequest
+	14, // 52: nakamise.seller.v1.SellerService.ApplyShop:output_type -> nakamise.seller.v1.ApplyShopResponse
+	16, // 53: nakamise.seller.v1.SellerService.ListMyShops:output_type -> nakamise.seller.v1.ListMyShopsResponse
+	18, // 54: nakamise.seller.v1.SellerService.GetShop:output_type -> nakamise.seller.v1.GetShopResponse
+	20, // 55: nakamise.seller.v1.SellerService.GetPublicShop:output_type -> nakamise.seller.v1.GetPublicShopResponse
+	22, // 56: nakamise.seller.v1.SellerService.UpdateShopProfile:output_type -> nakamise.seller.v1.UpdateShopProfileResponse
+	24, // 57: nakamise.seller.v1.SellerService.SetShopDesign:output_type -> nakamise.seller.v1.SetShopDesignResponse
+	26, // 58: nakamise.seller.v1.SellerService.SetShippingRule:output_type -> nakamise.seller.v1.SetShippingRuleResponse
+	28, // 59: nakamise.seller.v1.SellerService.SetShippingSchedule:output_type -> nakamise.seller.v1.SetShippingScheduleResponse
+	30, // 60: nakamise.seller.v1.SellerService.SuspendShop:output_type -> nakamise.seller.v1.SuspendShopResponse
+	32, // 61: nakamise.seller.v1.SellerService.ResumeShop:output_type -> nakamise.seller.v1.ResumeShopResponse
+	34, // 62: nakamise.seller.v1.SellerService.CloseShop:output_type -> nakamise.seller.v1.CloseShopResponse
+	36, // 63: nakamise.seller.v1.SellerService.ListShops:output_type -> nakamise.seller.v1.ListShopsResponse
+	38, // 64: nakamise.seller.v1.SellerService.ApproveShop:output_type -> nakamise.seller.v1.ApproveShopResponse
+	40, // 65: nakamise.seller.v1.SellerService.RejectShop:output_type -> nakamise.seller.v1.RejectShopResponse
+	42, // 66: nakamise.seller.v1.SellerService.SetCommissionRate:output_type -> nakamise.seller.v1.SetCommissionRateResponse
+	52, // [52:67] is the sub-list for method output_type
+	37, // [37:52] is the sub-list for method input_type
+	37, // [37:37] is the sub-list for extension type_name
+	37, // [37:37] is the sub-list for extension extendee
+	0,  // [0:37] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_seller_v1_seller_service_proto_init() }
@@ -2191,8 +2709,8 @@ func file_nakamise_seller_v1_seller_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_seller_v1_seller_service_proto_rawDesc), len(file_nakamise_seller_v1_seller_service_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   35,
+			NumEnums:      4,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -46,6 +46,9 @@ const (
 	// SellerServiceUpdateShopProfileProcedure is the fully-qualified name of the SellerService's
 	// UpdateShopProfile RPC.
 	SellerServiceUpdateShopProfileProcedure = "/nakamise.seller.v1.SellerService/UpdateShopProfile"
+	// SellerServiceSetShopDesignProcedure is the fully-qualified name of the SellerService's
+	// SetShopDesign RPC.
+	SellerServiceSetShopDesignProcedure = "/nakamise.seller.v1.SellerService/SetShopDesign"
 	// SellerServiceSetShippingRuleProcedure is the fully-qualified name of the SellerService's
 	// SetShippingRule RPC.
 	SellerServiceSetShippingRuleProcedure = "/nakamise.seller.v1.SellerService/SetShippingRule"
@@ -85,6 +88,8 @@ type SellerServiceClient interface {
 	GetPublicShop(context.Context, *connect.Request[v1.GetPublicShopRequest]) (*connect.Response[v1.GetPublicShopResponse], error)
 	// 店舗の情報を置き換える。
 	UpdateShopProfile(context.Context, *connect.Request[v1.UpdateShopProfileRequest]) (*connect.Response[v1.UpdateShopProfileResponse], error)
+	// 店舗のページの見た目と読み物を置き換える。お客さまの画面もすぐに変わる。空にすると、最初の見た目に戻る。
+	SetShopDesign(context.Context, *connect.Request[v1.SetShopDesignRequest]) (*connect.Response[v1.SetShopDesignResponse], error)
 	// 送料の決まりを置き換える。
 	SetShippingRule(context.Context, *connect.Request[v1.SetShippingRuleRequest]) (*connect.Response[v1.SetShippingRuleResponse], error)
 	// 発送までの日数と休業日を置き換える。
@@ -144,6 +149,12 @@ func NewSellerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			httpClient,
 			baseURL+SellerServiceUpdateShopProfileProcedure,
 			connect.WithSchema(sellerServiceMethods.ByName("UpdateShopProfile")),
+			connect.WithClientOptions(opts...),
+		),
+		setShopDesign: connect.NewClient[v1.SetShopDesignRequest, v1.SetShopDesignResponse](
+			httpClient,
+			baseURL+SellerServiceSetShopDesignProcedure,
+			connect.WithSchema(sellerServiceMethods.ByName("SetShopDesign")),
 			connect.WithClientOptions(opts...),
 		),
 		setShippingRule: connect.NewClient[v1.SetShippingRuleRequest, v1.SetShippingRuleResponse](
@@ -211,6 +222,7 @@ type sellerServiceClient struct {
 	getShop             *connect.Client[v1.GetShopRequest, v1.GetShopResponse]
 	getPublicShop       *connect.Client[v1.GetPublicShopRequest, v1.GetPublicShopResponse]
 	updateShopProfile   *connect.Client[v1.UpdateShopProfileRequest, v1.UpdateShopProfileResponse]
+	setShopDesign       *connect.Client[v1.SetShopDesignRequest, v1.SetShopDesignResponse]
 	setShippingRule     *connect.Client[v1.SetShippingRuleRequest, v1.SetShippingRuleResponse]
 	setShippingSchedule *connect.Client[v1.SetShippingScheduleRequest, v1.SetShippingScheduleResponse]
 	suspendShop         *connect.Client[v1.SuspendShopRequest, v1.SuspendShopResponse]
@@ -245,6 +257,11 @@ func (c *sellerServiceClient) GetPublicShop(ctx context.Context, req *connect.Re
 // UpdateShopProfile calls nakamise.seller.v1.SellerService.UpdateShopProfile.
 func (c *sellerServiceClient) UpdateShopProfile(ctx context.Context, req *connect.Request[v1.UpdateShopProfileRequest]) (*connect.Response[v1.UpdateShopProfileResponse], error) {
 	return c.updateShopProfile.CallUnary(ctx, req)
+}
+
+// SetShopDesign calls nakamise.seller.v1.SellerService.SetShopDesign.
+func (c *sellerServiceClient) SetShopDesign(ctx context.Context, req *connect.Request[v1.SetShopDesignRequest]) (*connect.Response[v1.SetShopDesignResponse], error) {
+	return c.setShopDesign.CallUnary(ctx, req)
 }
 
 // SetShippingRule calls nakamise.seller.v1.SellerService.SetShippingRule.
@@ -304,6 +321,8 @@ type SellerServiceHandler interface {
 	GetPublicShop(context.Context, *connect.Request[v1.GetPublicShopRequest]) (*connect.Response[v1.GetPublicShopResponse], error)
 	// 店舗の情報を置き換える。
 	UpdateShopProfile(context.Context, *connect.Request[v1.UpdateShopProfileRequest]) (*connect.Response[v1.UpdateShopProfileResponse], error)
+	// 店舗のページの見た目と読み物を置き換える。お客さまの画面もすぐに変わる。空にすると、最初の見た目に戻る。
+	SetShopDesign(context.Context, *connect.Request[v1.SetShopDesignRequest]) (*connect.Response[v1.SetShopDesignResponse], error)
 	// 送料の決まりを置き換える。
 	SetShippingRule(context.Context, *connect.Request[v1.SetShippingRuleRequest]) (*connect.Response[v1.SetShippingRuleResponse], error)
 	// 発送までの日数と休業日を置き換える。
@@ -359,6 +378,12 @@ func NewSellerServiceHandler(svc SellerServiceHandler, opts ...connect.HandlerOp
 		SellerServiceUpdateShopProfileProcedure,
 		svc.UpdateShopProfile,
 		connect.WithSchema(sellerServiceMethods.ByName("UpdateShopProfile")),
+		connect.WithHandlerOptions(opts...),
+	)
+	sellerServiceSetShopDesignHandler := connect.NewUnaryHandler(
+		SellerServiceSetShopDesignProcedure,
+		svc.SetShopDesign,
+		connect.WithSchema(sellerServiceMethods.ByName("SetShopDesign")),
 		connect.WithHandlerOptions(opts...),
 	)
 	sellerServiceSetShippingRuleHandler := connect.NewUnaryHandler(
@@ -428,6 +453,8 @@ func NewSellerServiceHandler(svc SellerServiceHandler, opts ...connect.HandlerOp
 			sellerServiceGetPublicShopHandler.ServeHTTP(w, r)
 		case SellerServiceUpdateShopProfileProcedure:
 			sellerServiceUpdateShopProfileHandler.ServeHTTP(w, r)
+		case SellerServiceSetShopDesignProcedure:
+			sellerServiceSetShopDesignHandler.ServeHTTP(w, r)
 		case SellerServiceSetShippingRuleProcedure:
 			sellerServiceSetShippingRuleHandler.ServeHTTP(w, r)
 		case SellerServiceSetShippingScheduleProcedure:
@@ -473,6 +500,10 @@ func (UnimplementedSellerServiceHandler) GetPublicShop(context.Context, *connect
 
 func (UnimplementedSellerServiceHandler) UpdateShopProfile(context.Context, *connect.Request[v1.UpdateShopProfileRequest]) (*connect.Response[v1.UpdateShopProfileResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.seller.v1.SellerService.UpdateShopProfile is not implemented"))
+}
+
+func (UnimplementedSellerServiceHandler) SetShopDesign(context.Context, *connect.Request[v1.SetShopDesignRequest]) (*connect.Response[v1.SetShopDesignResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.seller.v1.SellerService.SetShopDesign is not implemented"))
 }
 
 func (UnimplementedSellerServiceHandler) SetShippingRule(context.Context, *connect.Request[v1.SetShippingRuleRequest]) (*connect.Response[v1.SetShippingRuleResponse], error) {
