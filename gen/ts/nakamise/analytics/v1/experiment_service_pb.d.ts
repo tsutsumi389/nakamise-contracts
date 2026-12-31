@@ -582,6 +582,117 @@ export declare type ChooseVariantResponse = Message<"nakamise.analytics.v1.Choos
 export declare const ChooseVariantResponseSchema: GenMessage<ChooseVariantResponse>;
 
 /**
+ * @generated from message nakamise.analytics.v1.GetImageTestResultRequest
+ */
+export declare type GetImageTestResultRequest = Message<"nakamise.analytics.v1.GetImageTestResultRequest"> & {
+  /**
+   * @generated from field: string shop_id = 1;
+   */
+  shopId: string;
+
+  /**
+   * @generated from field: string test_id = 2;
+   */
+  testId: string;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.GetImageTestResultRequest.
+ * Use `create(GetImageTestResultRequestSchema)` to create a new message.
+ */
+export declare const GetImageTestResultRequestSchema: GenMessage<GetImageTestResultRequest>;
+
+/**
+ * 人数は、ブラウザーの数で数える。買った人から下に、取り消した注文は入らない。返品は引かない。
+ *
+ * @generated from message nakamise.analytics.v1.ImageVariantResult
+ */
+export declare type ImageVariantResult = Message<"nakamise.analytics.v1.ImageVariantResult"> & {
+  /**
+   * 一覧でこの写真を見た人の数。見る前にその商品を開いたことのある人は入れない。
+   *
+   * @generated from field: int64 visitors = 1;
+   */
+  visitors: bigint;
+
+  /**
+   * 見た後に、その商品の画面を開いた人の数。
+   *
+   * @generated from field: int64 opened = 2;
+   */
+  opened: bigint;
+
+  /**
+   * 見た後に、その商品をカートに入れた人の数。
+   *
+   * @generated from field: int64 carted = 3;
+   */
+  carted: bigint;
+
+  /**
+   * 見た後に、その商品を買った人の数。
+   *
+   * @generated from field: int64 buyers = 4;
+   */
+  buyers: bigint;
+
+  /**
+   * その商品の代金。税込みで、送料を含まず、店舗の値引きを引いた額。
+   *
+   * @generated from field: int64 sales_yen = 5;
+   */
+  salesYen: bigint;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.ImageVariantResult.
+ * Use `create(ImageVariantResultSchema)` to create a new message.
+ */
+export declare const ImageVariantResultSchema: GenMessage<ImageVariantResult>;
+
+/**
+ * @generated from message nakamise.analytics.v1.GetImageTestResultResponse
+ */
+export declare type GetImageTestResultResponse = Message<"nakamise.analytics.v1.GetImageTestResultResponse"> & {
+  /**
+   * @generated from field: nakamise.analytics.v1.ImageVariantResult a = 1;
+   */
+  a?: ImageVariantResult | undefined;
+
+  /**
+   * @generated from field: nakamise.analytics.v1.ImageVariantResult b = 2;
+   */
+  b?: ImageVariantResult | undefined;
+
+  /**
+   * 開いた人の割合の差。0.01 が1ポイント。人数が足りなければ空。
+   *
+   * @generated from field: nakamise.analytics.v1.Difference open_rate = 3;
+   */
+  openRate?: Difference | undefined;
+
+  /**
+   * 買った人の割合の差。人数が足りなければ空。
+   *
+   * @generated from field: nakamise.analytics.v1.Difference buyer_rate = 4;
+   */
+  buyerRate?: Difference | undefined;
+
+  /**
+   * 開いた人の割合から決めた判定。
+   *
+   * @generated from field: nakamise.analytics.v1.ExperimentVerdict verdict = 5;
+   */
+  verdict: ExperimentVerdict;
+};
+
+/**
+ * Describes the message nakamise.analytics.v1.GetImageTestResultResponse.
+ * Use `create(GetImageTestResultResponseSchema)` to create a new message.
+ */
+export declare const GetImageTestResultResponseSchema: GenMessage<GetImageTestResultResponse>;
+
+/**
  * 比べられる場所。
  *
  * @generated from enum nakamise.analytics.v1.ExperimentTarget
@@ -677,7 +788,7 @@ export enum ExperimentState {
 export declare const ExperimentStateSchema: GenEnum<ExperimentState>;
 
 /**
- * 買った人の割合から決めた判定。
+ * 買った人の割合から決めた判定。写真のA/Bテストでは、開いた人の割合から決める。
  *
  * @generated from enum nakamise.analytics.v1.ExperimentVerdict
  */
@@ -695,7 +806,7 @@ export enum ExperimentVerdict {
   IN_PROGRESS = 1,
 
   /**
-   * 買った人か買わなかった人が、AかBで10人に満たない。
+   * 買った人か買わなかった人（写真のA/Bテストでは、開いた人か開かなかった人）が、AかBで10人に満たない。
    *
    * @generated from enum value: EXPERIMENT_VERDICT_TOO_FEW = 2;
    */
@@ -758,6 +869,13 @@ export enum ExperimentEvent {
    * @generated from enum value: EXPERIMENT_EVENT_ORDERED = 3;
    */
   ORDERED = 3,
+
+  /**
+   * 写真のA/Bテストで、その商品の画面を開いた。
+   *
+   * @generated from enum value: EXPERIMENT_EVENT_OPENED = 4;
+   */
+  OPENED = 4,
 }
 
 /**
@@ -784,7 +902,7 @@ export declare const ExperimentService: GenService<{
   },
   /**
    * 購入画面だけが使う。実験中の画面を見たこと、カートに入れたこと、注文したことを残す。
-   * 終わった実験のものは残さない。同じことを何度送っても、結果は同じ。
+   * 終わった実験のものは残さない。同じことを何度送っても、結果は同じ。写真のA/Bテストの記録も、テストのIDを experiment_id に入れて送る。
    *
    * @generated from rpc nakamise.analytics.v1.ExperimentService.RecordExperiment
    */
@@ -842,6 +960,17 @@ export declare const ExperimentService: GenService<{
     methodKind: "unary";
     input: typeof ChooseVariantRequestSchema;
     output: typeof ChooseVariantResponseSchema;
+  },
+  /**
+   * 店舗の関係者が使う。catalog の ImageTestService で行う、写真のA/Bテストの結果。
+   * 始めた直後は、まだ見つからないことがある。
+   *
+   * @generated from rpc nakamise.analytics.v1.ExperimentService.GetImageTestResult
+   */
+  getImageTestResult: {
+    methodKind: "unary";
+    input: typeof GetImageTestResultRequestSchema;
+    output: typeof GetImageTestResultResponseSchema;
   },
 }>;
 

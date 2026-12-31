@@ -54,6 +54,9 @@ const (
 	// ExperimentServiceChooseVariantProcedure is the fully-qualified name of the ExperimentService's
 	// ChooseVariant RPC.
 	ExperimentServiceChooseVariantProcedure = "/nakamise.analytics.v1.ExperimentService/ChooseVariant"
+	// ExperimentServiceGetImageTestResultProcedure is the fully-qualified name of the
+	// ExperimentService's GetImageTestResult RPC.
+	ExperimentServiceGetImageTestResultProcedure = "/nakamise.analytics.v1.ExperimentService/GetImageTestResult"
 )
 
 // ExperimentServiceClient is a client for the nakamise.analytics.v1.ExperimentService service.
@@ -61,7 +64,7 @@ type ExperimentServiceClient interface {
 	// 比べられる場所と、いまの見せ方。購入画面はこれを見て、どちらを見せるかを決める。
 	ListExperimentTargets(context.Context, *connect.Request[v1.ListExperimentTargetsRequest]) (*connect.Response[v1.ListExperimentTargetsResponse], error)
 	// 購入画面だけが使う。実験中の画面を見たこと、カートに入れたこと、注文したことを残す。
-	// 終わった実験のものは残さない。同じことを何度送っても、結果は同じ。
+	// 終わった実験のものは残さない。同じことを何度送っても、結果は同じ。写真のA/Bテストの記録も、テストのIDを experiment_id に入れて送る。
 	RecordExperiment(context.Context, *connect.Request[v1.RecordExperimentRequest]) (*connect.Response[v1.RecordExperimentResponse], error)
 	// 以下は運営だけが使える。実験を、始めたのが新しい順に返す。
 	ListExperiments(context.Context, *connect.Request[v1.ListExperimentsRequest]) (*connect.Response[v1.ListExperimentsResponse], error)
@@ -73,6 +76,9 @@ type ExperimentServiceClient interface {
 	FinishExperiment(context.Context, *connect.Request[v1.FinishExperimentRequest]) (*connect.Response[v1.FinishExperimentResponse], error)
 	// 実験をせずに、全員に見せるほうを決める。その場所の実験を終えるまでは使えない。
 	ChooseVariant(context.Context, *connect.Request[v1.ChooseVariantRequest]) (*connect.Response[v1.ChooseVariantResponse], error)
+	// 店舗の関係者が使う。catalog の ImageTestService で行う、写真のA/Bテストの結果。
+	// 始めた直後は、まだ見つからないことがある。
+	GetImageTestResult(context.Context, *connect.Request[v1.GetImageTestResultRequest]) (*connect.Response[v1.GetImageTestResultResponse], error)
 }
 
 // NewExperimentServiceClient constructs a client for the nakamise.analytics.v1.ExperimentService
@@ -131,6 +137,13 @@ func NewExperimentServiceClient(httpClient connect.HTTPClient, baseURL string, o
 			connect.WithSchema(experimentServiceMethods.ByName("ChooseVariant")),
 			connect.WithClientOptions(opts...),
 		),
+		getImageTestResult: connect.NewClient[v1.GetImageTestResultRequest, v1.GetImageTestResultResponse](
+			httpClient,
+			baseURL+ExperimentServiceGetImageTestResultProcedure,
+			connect.WithSchema(experimentServiceMethods.ByName("GetImageTestResult")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -143,6 +156,7 @@ type experimentServiceClient struct {
 	startExperiment       *connect.Client[v1.StartExperimentRequest, v1.StartExperimentResponse]
 	finishExperiment      *connect.Client[v1.FinishExperimentRequest, v1.FinishExperimentResponse]
 	chooseVariant         *connect.Client[v1.ChooseVariantRequest, v1.ChooseVariantResponse]
+	getImageTestResult    *connect.Client[v1.GetImageTestResultRequest, v1.GetImageTestResultResponse]
 }
 
 // ListExperimentTargets calls nakamise.analytics.v1.ExperimentService.ListExperimentTargets.
@@ -180,13 +194,18 @@ func (c *experimentServiceClient) ChooseVariant(ctx context.Context, req *connec
 	return c.chooseVariant.CallUnary(ctx, req)
 }
 
+// GetImageTestResult calls nakamise.analytics.v1.ExperimentService.GetImageTestResult.
+func (c *experimentServiceClient) GetImageTestResult(ctx context.Context, req *connect.Request[v1.GetImageTestResultRequest]) (*connect.Response[v1.GetImageTestResultResponse], error) {
+	return c.getImageTestResult.CallUnary(ctx, req)
+}
+
 // ExperimentServiceHandler is an implementation of the nakamise.analytics.v1.ExperimentService
 // service.
 type ExperimentServiceHandler interface {
 	// 比べられる場所と、いまの見せ方。購入画面はこれを見て、どちらを見せるかを決める。
 	ListExperimentTargets(context.Context, *connect.Request[v1.ListExperimentTargetsRequest]) (*connect.Response[v1.ListExperimentTargetsResponse], error)
 	// 購入画面だけが使う。実験中の画面を見たこと、カートに入れたこと、注文したことを残す。
-	// 終わった実験のものは残さない。同じことを何度送っても、結果は同じ。
+	// 終わった実験のものは残さない。同じことを何度送っても、結果は同じ。写真のA/Bテストの記録も、テストのIDを experiment_id に入れて送る。
 	RecordExperiment(context.Context, *connect.Request[v1.RecordExperimentRequest]) (*connect.Response[v1.RecordExperimentResponse], error)
 	// 以下は運営だけが使える。実験を、始めたのが新しい順に返す。
 	ListExperiments(context.Context, *connect.Request[v1.ListExperimentsRequest]) (*connect.Response[v1.ListExperimentsResponse], error)
@@ -198,6 +217,9 @@ type ExperimentServiceHandler interface {
 	FinishExperiment(context.Context, *connect.Request[v1.FinishExperimentRequest]) (*connect.Response[v1.FinishExperimentResponse], error)
 	// 実験をせずに、全員に見せるほうを決める。その場所の実験を終えるまでは使えない。
 	ChooseVariant(context.Context, *connect.Request[v1.ChooseVariantRequest]) (*connect.Response[v1.ChooseVariantResponse], error)
+	// 店舗の関係者が使う。catalog の ImageTestService で行う、写真のA/Bテストの結果。
+	// 始めた直後は、まだ見つからないことがある。
+	GetImageTestResult(context.Context, *connect.Request[v1.GetImageTestResultRequest]) (*connect.Response[v1.GetImageTestResultResponse], error)
 }
 
 // NewExperimentServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -252,6 +274,13 @@ func NewExperimentServiceHandler(svc ExperimentServiceHandler, opts ...connect.H
 		connect.WithSchema(experimentServiceMethods.ByName("ChooseVariant")),
 		connect.WithHandlerOptions(opts...),
 	)
+	experimentServiceGetImageTestResultHandler := connect.NewUnaryHandler(
+		ExperimentServiceGetImageTestResultProcedure,
+		svc.GetImageTestResult,
+		connect.WithSchema(experimentServiceMethods.ByName("GetImageTestResult")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/nakamise.analytics.v1.ExperimentService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case ExperimentServiceListExperimentTargetsProcedure:
@@ -268,6 +297,8 @@ func NewExperimentServiceHandler(svc ExperimentServiceHandler, opts ...connect.H
 			experimentServiceFinishExperimentHandler.ServeHTTP(w, r)
 		case ExperimentServiceChooseVariantProcedure:
 			experimentServiceChooseVariantHandler.ServeHTTP(w, r)
+		case ExperimentServiceGetImageTestResultProcedure:
+			experimentServiceGetImageTestResultHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -303,4 +334,8 @@ func (UnimplementedExperimentServiceHandler) FinishExperiment(context.Context, *
 
 func (UnimplementedExperimentServiceHandler) ChooseVariant(context.Context, *connect.Request[v1.ChooseVariantRequest]) (*connect.Response[v1.ChooseVariantResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.analytics.v1.ExperimentService.ChooseVariant is not implemented"))
+}
+
+func (UnimplementedExperimentServiceHandler) GetImageTestResult(context.Context, *connect.Request[v1.GetImageTestResultRequest]) (*connect.Response[v1.GetImageTestResultResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.analytics.v1.ExperimentService.GetImageTestResult is not implemented"))
 }

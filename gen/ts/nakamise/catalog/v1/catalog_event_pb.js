@@ -4,12 +4,13 @@
 
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_nakamise_catalog_v1_catalog_service } from "./catalog_service_pb.js";
+import { file_nakamise_catalog_v1_image_test_service } from "./image_test_service_pb.js";
 
 /**
  * Describes the file nakamise/catalog/v1/catalog_event.proto.
  */
 export const file_nakamise_catalog_v1_catalog_event = /*@__PURE__*/
-  fileDesc("CiduYWthbWlzZS9jYXRhbG9nL3YxL2NhdGFsb2dfZXZlbnQucHJvdG8SE25ha2FtaXNlLmNhdGFsb2cudjEiyAEKDlByb2R1Y3RDaGFuZ2VkEhIKCnByb2R1Y3RfaWQYASABKAkSEAoIcmV2aXNpb24YAiABKAMSMgoGc3RhdHVzGAMgASgOMiIubmFrYW1pc2UuY2F0YWxvZy52MS5Qcm9kdWN0U3RhdHVzEjQKB2NvbnRlbnQYBCABKAsyIy5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3RDb250ZW50EiYKBHNrdXMYBSADKAsyGC5uYWthbWlzZS5jYXRhbG9nLnYxLlNrdULqAQoXY29tLm5ha2FtaXNlLmNhdGFsb2cudjFCEUNhdGFsb2dFdmVudFByb3RvUAFaTmdpdGh1Yi5jb20vdHN1dHN1bWkzODkvbmFrYW1pc2UtY29udHJhY3RzL2dlbi9nby9uYWthbWlzZS9jYXRhbG9nL3YxO2NhdGFsb2d2MaICA05DWKoCE05ha2FtaXNlLkNhdGFsb2cuVjHKAhNOYWthbWlzZVxDYXRhbG9nXFYx4gIfTmFrYW1pc2VcQ2F0YWxvZ1xWMVxHUEJNZXRhZGF0YeoCFU5ha2FtaXNlOjpDYXRhbG9nOjpWMWIGcHJvdG8z", [file_nakamise_catalog_v1_catalog_service]);
+  fileDesc("CiduYWthbWlzZS9jYXRhbG9nL3YxL2NhdGFsb2dfZXZlbnQucHJvdG8SE25ha2FtaXNlLmNhdGFsb2cudjEiyAEKDlByb2R1Y3RDaGFuZ2VkEhIKCnByb2R1Y3RfaWQYASABKAkSEAoIcmV2aXNpb24YAiABKAMSMgoGc3RhdHVzGAMgASgOMiIubmFrYW1pc2UuY2F0YWxvZy52MS5Qcm9kdWN0U3RhdHVzEjQKB2NvbnRlbnQYBCABKAsyIy5uYWthbWlzZS5jYXRhbG9nLnYxLlByb2R1Y3RDb250ZW50EiYKBHNrdXMYBSADKAsyGC5uYWthbWlzZS5jYXRhbG9nLnYxLlNrdSJAChBJbWFnZVRlc3RDaGFuZ2VkEiwKBHRlc3QYASABKAsyHi5uYWthbWlzZS5jYXRhbG9nLnYxLkltYWdlVGVzdELqAQoXY29tLm5ha2FtaXNlLmNhdGFsb2cudjFCEUNhdGFsb2dFdmVudFByb3RvUAFaTmdpdGh1Yi5jb20vdHN1dHN1bWkzODkvbmFrYW1pc2UtY29udHJhY3RzL2dlbi9nby9uYWthbWlzZS9jYXRhbG9nL3YxO2NhdGFsb2d2MaICA05DWKoCE05ha2FtaXNlLkNhdGFsb2cuVjHKAhNOYWthbWlzZVxDYXRhbG9nXFYx4gIfTmFrYW1pc2VcQ2F0YWxvZ1xWMVxHUEJNZXRhZGF0YeoCFU5ha2FtaXNlOjpDYXRhbG9nOjpWMWIGcHJvdG8z", [file_nakamise_catalog_v1_catalog_service, file_nakamise_catalog_v1_image_test_service]);
 
 /**
  * Describes the message nakamise.catalog.v1.ProductChanged.
@@ -17,4 +18,11 @@ export const file_nakamise_catalog_v1_catalog_event = /*@__PURE__*/
  */
 export const ProductChangedSchema = /*@__PURE__*/
   messageDesc(file_nakamise_catalog_v1_catalog_event, 0);
+
+/**
+ * Describes the message nakamise.catalog.v1.ImageTestChanged.
+ * Use `create(ImageTestChangedSchema)` to create a new message.
+ */
+export const ImageTestChangedSchema = /*@__PURE__*/
+  messageDesc(file_nakamise_catalog_v1_catalog_event, 1);
 

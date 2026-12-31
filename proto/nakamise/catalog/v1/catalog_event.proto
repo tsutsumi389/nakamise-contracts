@@ -3,6 +3,7 @@ syntax = "proto3";
 package nakamise.catalog.v1;
 
 import "nakamise/catalog/v1/catalog_service.proto";
+import "nakamise/catalog/v1/image_test_service.proto";
 
 // 商品の登録、内容の変更、状態の変更のたびに出る。変更後の全体を入れる。
 // 店舗の休止では出ない。店舗の状態は seller のイベントで受け取る。
@@ -13,4 +14,10 @@ message ProductChanged {
   ProductStatus status = 3;
   ProductContent content = 4;
   repeated Sku skus = 5;
+}
+
+// 写真のA/Bテストを始めたときと、終えたときに出る。そのときの全体を入れる。
+// 届く順番は前後するため、受け取り側は finished_at のあるものを正とする。期間が過ぎただけでは出ない。
+message ImageTestChanged {
+  ImageTest test = 1;
 }

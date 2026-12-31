@@ -5,6 +5,7 @@
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 import type { ProductContent, ProductStatus, Sku } from "./catalog_service_pb.js";
+import type { ImageTest } from "./image_test_service_pb.js";
 
 /**
  * Describes the file nakamise/catalog/v1/catalog_event.proto.
@@ -51,4 +52,23 @@ export declare type ProductChanged = Message<"nakamise.catalog.v1.ProductChanged
  * Use `create(ProductChangedSchema)` to create a new message.
  */
 export declare const ProductChangedSchema: GenMessage<ProductChanged>;
+
+/**
+ * 写真のA/Bテストを始めたときと、終えたときに出る。そのときの全体を入れる。
+ * 届く順番は前後するため、受け取り側は finished_at のあるものを正とする。期間が過ぎただけでは出ない。
+ *
+ * @generated from message nakamise.catalog.v1.ImageTestChanged
+ */
+export declare type ImageTestChanged = Message<"nakamise.catalog.v1.ImageTestChanged"> & {
+  /**
+   * @generated from field: nakamise.catalog.v1.ImageTest test = 1;
+   */
+  test?: ImageTest | undefined;
+};
+
+/**
+ * Describes the message nakamise.catalog.v1.ImageTestChanged.
+ * Use `create(ImageTestChangedSchema)` to create a new message.
+ */
+export declare const ImageTestChangedSchema: GenMessage<ImageTestChanged>;
 

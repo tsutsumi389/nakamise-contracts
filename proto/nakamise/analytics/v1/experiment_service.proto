@@ -12,7 +12,7 @@ service ExperimentService {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
   // 購入画面だけが使う。実験中の画面を見たこと、カートに入れたこと、注文したことを残す。
-  // 終わった実験のものは残さない。同じことを何度送っても、結果は同じ。
+  // 終わった実験のものは残さない。同じことを何度送っても、結果は同じ。写真のA/Bテストの記録も、テストのIDを experiment_id に入れて送る。
   rpc RecordExperiment(RecordExperimentRequest) returns (RecordExperimentResponse);
 
   // 以下は運営だけが使える。実験を、始めたのが新しい順に返す。
@@ -29,6 +29,12 @@ service ExperimentService {
   rpc FinishExperiment(FinishExperimentRequest) returns (FinishExperimentResponse);
   // 実験をせずに、全員に見せるほうを決める。その場所の実験を終えるまでは使えない。
   rpc ChooseVariant(ChooseVariantRequest) returns (ChooseVariantResponse);
+
+  // 店舗の関係者が使う。catalog の ImageTestService で行う、写真のA/Bテストの結果。
+  // 始めた直後は、まだ見つからないことがある。
+  rpc GetImageTestResult(GetImageTestResultRequest) returns (GetImageTestResultResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
 }
 
 // 比べられる場所。
@@ -56,12 +62,12 @@ enum ExperimentState {
   EXPERIMENT_STATE_FINISHED = 3;
 }
 
-// 買った人の割合から決めた判定。
+// 買った人の割合から決めた判定。写真のA/Bテストでは、開いた人の割合から決める。
 enum ExperimentVerdict {
   EXPERIMENT_VERDICT_UNSPECIFIED = 0;
   // 期間の途中。途中の差は偶然のことが多いので、判定しない。
   EXPERIMENT_VERDICT_IN_PROGRESS = 1;
-  // 買った人か買わなかった人が、AかBで10人に満たない。
+  // 買った人か買わなかった人（写真のA/Bテストでは、開いた人か開かなかった人）が、AかBで10人に満たない。
   EXPERIMENT_VERDICT_TOO_FEW = 2;
   // AとBの人数が、決めた割合から大きく外れている。記録か振り分けがおかしいので、結果を使わない。
   EXPERIMENT_VERDICT_UNEVEN = 3;
@@ -146,6 +152,8 @@ enum ExperimentEvent {
   // 以下は、先に見た人の分だけを残す。
   EXPERIMENT_EVENT_CARTED = 2;
   EXPERIMENT_EVENT_ORDERED = 3;
+  // 写真のA/Bテストで、その商品の画面を開いた。
+  EXPERIMENT_EVENT_OPENED = 4;
 }
 
 message ExperimentVisit {
@@ -222,4 +230,34 @@ message ChooseVariantRequest {
 
 message ChooseVariantResponse {
   ExperimentTargetStatus target = 1;
+}
+
+message GetImageTestResultRequest {
+  string shop_id = 1;
+  string test_id = 2;
+}
+
+// 人数は、ブラウザーの数で数える。買った人から下に、取り消した注文は入らない。返品は引かない。
+message ImageVariantResult {
+  // 一覧でこの写真を見た人の数。見る前にその商品を開いたことのある人は入れない。
+  int64 visitors = 1;
+  // 見た後に、その商品の画面を開いた人の数。
+  int64 opened = 2;
+  // 見た後に、その商品をカートに入れた人の数。
+  int64 carted = 3;
+  // 見た後に、その商品を買った人の数。
+  int64 buyers = 4;
+  // その商品の代金。税込みで、送料を含まず、店舗の値引きを引いた額。
+  int64 sales_yen = 5;
+}
+
+message GetImageTestResultResponse {
+  ImageVariantResult a = 1;
+  ImageVariantResult b = 2;
+  // 開いた人の割合の差。0.01 が1ポイント。人数が足りなければ空。
+  Difference open_rate = 3;
+  // 買った人の割合の差。人数が足りなければ空。
+  Difference buyer_rate = 4;
+  // 開いた人の割合から決めた判定。
+  ExperimentVerdict verdict = 5;
 }

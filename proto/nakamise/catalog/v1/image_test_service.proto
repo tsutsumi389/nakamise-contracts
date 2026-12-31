@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package nakamise.catalog.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 商品の1枚目の写真を2枚で比べる、写真のA/Bテストを扱う。Aはいまの1枚目、Bは試す写真で、半分ずつのお客さまに見せる。
+// テストは、1つの商品に1つずつ、公開している間だけ行う。結果は analytics の GetImageTestResult で見る。
+// 途中で1枚目の写真を変えるか、公開をやめるか、販売を終えるか止めると、テストも終わる。そのときは、写真を入れ替えない。
+service ImageTestService {
+  // 購入画面が使う。期間中のテストをすべて返す。
+  rpc ListRunningImageTests(ListRunningImageTestsRequest) returns (ListRunningImageTestsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+
+  // 以下は店舗の関係者が使う。テストを、始めたのが新しい順に返す。
+  rpc ListImageTests(ListImageTestsRequest) returns (ListImageTestsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 公開中の商品でテストを始める。お客さまの画面にすぐに反映される。1つの店舗で同時に行えるのは20件まで。
+  rpc StartImageTest(StartImageTestRequest) returns (StartImageTestResponse);
+  // テストを終え、これから全員に見せる写真を決める。同じテストは再開できない。
+  // Bを選ぶと、Bが1枚目になり、いまの1枚目は2枚目に下がる。写真が上限の20枚あるときは、いまの1枚目を外す。
+  rpc FinishImageTest(FinishImageTestRequest) returns (FinishImageTestResponse);
+}
+
+enum ImageVariant {
+  IMAGE_VARIANT_UNSPECIFIED = 0;
+  // テストを始めたときの1枚目。
+  IMAGE_VARIANT_A = 1;
+  // 試す写真。
+  IMAGE_VARIANT_B = 2;
+}
+
+enum ImageTestState {
+  IMAGE_TEST_STATE_UNSPECIFIED = 0;
+  IMAGE_TEST_STATE_RUNNING = 1;
+  // 期間が過ぎ、店舗が選ぶのを待っている。お客さまには、Aを見せている。
+  IMAGE_TEST_STATE_AWAITING_DECISION = 2;
+  IMAGE_TEST_STATE_FINISHED = 3;
+}
+
+message ImageTest {
+  string id = 1;
+  string shop_id = 2;
+  string product_id = 3;
+  // いまの商品名。
+  string product_name = 4;
+  string image_url_a = 5;
+  string image_url_b = 6;
+  ImageTestState state = 7;
+  google.protobuf.Timestamp started_at = 8;
+  google.protobuf.Timestamp ends_at = 9;
+  // 終える前は空。
+  google.protobuf.Timestamp finished_at = 10;
+  // 終えたときに選んだ写真。終える前と、商品が変わって途中で終わったときは空。
+  ImageVariant adopted = 11;
+}
+
+message ListRunningImageTestsRequest {}
+
+message ListRunningImageTestsResponse {
+  repeated ImageTest tests = 1;
+}
+
+message ListImageTestsRequest {
+  string shop_id = 1;
+  // 入れると、この商品のものだけを返す。空ならすべて。
+  string product_id = 2;
+  // true なら、まだ終えていないものだけを返す。
+  bool unfinished_only = 3;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 4;
+  string page_token = 5;
+}
+
+message ListImageTestsResponse {
+  repeated ImageTest tests = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+message StartImageTestRequest {
+  string shop_id = 1;
+  string product_id = 2;
+  // 試す写真。https のURL。すでに登録した2枚目より後の写真も使える。
+  string image_url = 3;
+  // 続ける日数。7 から 60。0 のときは 14。曜日で買い方が違うので、7の倍数を勧める。
+  int32 days = 4;
+  string idempotency_key = 5;
+}
+
+message StartImageTestResponse {
+  ImageTest test = 1;
+}
+
+message FinishImageTestRequest {
+  string shop_id = 1;
+  string test_id = 2;
+  // これから全員に見せる写真。
+  ImageVariant adopt = 3;
+}
+
+message FinishImageTestResponse {
+  ImageTest test = 1;
+}
