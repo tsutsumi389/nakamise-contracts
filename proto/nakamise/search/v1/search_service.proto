@@ -57,7 +57,8 @@ message CategoryCount {
 }
 
 message SearchProductsRequest {
-  // 空白で区切ると、すべてを含む商品を探す。商品名、説明、店舗名、カテゴリ名が対象。
+  // 空白で区切ると、すべてを含む商品を探す。商品名、種類の名前、説明、店舗名、カテゴリ名、選択肢の名前（のし、名入れなど）が対象。
+  // 「藍の皿」のように続けて書いた言葉は、そのままで見つかる商品が少なければ、「藍」と「皿」に分けて探す。
   string query = 1;
   // 下のカテゴリの商品も含める。
   string category_id = 2;
@@ -85,6 +86,12 @@ message SearchProductsResponse {
   int64 total = 3;
   // category_id で絞る前の、カテゴリごとの件数。
   repeated CategoryCount categories = 4;
+  // 打ち間違いのように見えるときの、正しいと思われる言葉。このまま query に入れて探せる。
+  // 言葉に合う商品が1つもないときだけ入れる。絞り込みで0件になったときと、近い言葉がないときは空。
+  string suggested_query = 5;
+  // 言葉に合う商品が1つもないときに、代わりに見せる商品。8件まで。products と total には含めない。
+  // suggested_query があればその言葉で、なければ、入れた言葉のどれかで探したもの。絞り込みの条件は守る。
+  repeated ProductHit similar_products = 6;
 }
 
 message ListRelatedProductsRequest {

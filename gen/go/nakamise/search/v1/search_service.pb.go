@@ -262,7 +262,8 @@ func (x *CategoryCount) GetCount() int64 {
 
 type SearchProductsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 空白で区切ると、すべてを含む商品を探す。商品名、説明、店舗名、カテゴリ名が対象。
+	// 空白で区切ると、すべてを含む商品を探す。商品名、種類の名前、説明、店舗名、カテゴリ名、選択肢の名前（のし、名入れなど）が対象。
+	// 「藍の皿」のように続けて書いた言葉は、そのままで見つかる商品が少なければ、「藍」と「皿」に分けて探す。
 	Query string `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
 	// 下のカテゴリの商品も含める。
 	CategoryId string `protobuf:"bytes,2,opt,name=category_id,json=categoryId,proto3" json:"category_id,omitempty"`
@@ -399,9 +400,15 @@ type SearchProductsResponse struct {
 	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	Total         int64  `protobuf:"varint,3,opt,name=total,proto3" json:"total,omitempty"`
 	// category_id で絞る前の、カテゴリごとの件数。
-	Categories    []*CategoryCount `protobuf:"bytes,4,rep,name=categories,proto3" json:"categories,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Categories []*CategoryCount `protobuf:"bytes,4,rep,name=categories,proto3" json:"categories,omitempty"`
+	// 打ち間違いのように見えるときの、正しいと思われる言葉。このまま query に入れて探せる。
+	// 言葉に合う商品が1つもないときだけ入れる。絞り込みで0件になったときと、近い言葉がないときは空。
+	SuggestedQuery string `protobuf:"bytes,5,opt,name=suggested_query,json=suggestedQuery,proto3" json:"suggested_query,omitempty"`
+	// 言葉に合う商品が1つもないときに、代わりに見せる商品。8件まで。products と total には含めない。
+	// suggested_query があればその言葉で、なければ、入れた言葉のどれかで探したもの。絞り込みの条件は守る。
+	SimilarProducts []*ProductHit `protobuf:"bytes,6,rep,name=similar_products,json=similarProducts,proto3" json:"similar_products,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *SearchProductsResponse) Reset() {
@@ -458,6 +465,20 @@ func (x *SearchProductsResponse) GetTotal() int64 {
 func (x *SearchProductsResponse) GetCategories() []*CategoryCount {
 	if x != nil {
 		return x.Categories
+	}
+	return nil
+}
+
+func (x *SearchProductsResponse) GetSuggestedQuery() string {
+	if x != nil {
+		return x.SuggestedQuery
+	}
+	return ""
+}
+
+func (x *SearchProductsResponse) GetSimilarProducts() []*ProductHit {
+	if x != nil {
+		return x.SimilarProducts
 	}
 	return nil
 }
@@ -787,14 +808,16 @@ const file_nakamise_search_v1_search_service_proto_rawDesc = "" +
 	"\n" +
 	"page_token\x18\n" +
 	" \x01(\tR\tpageToken\x12*\n" +
-	"\x11liked_product_ids\x18\v \x03(\tR\x0flikedProductIds\"\xd5\x01\n" +
+	"\x11liked_product_ids\x18\v \x03(\tR\x0flikedProductIds\"\xc9\x02\n" +
 	"\x16SearchProductsResponse\x12:\n" +
 	"\bproducts\x18\x01 \x03(\v2\x1e.nakamise.search.v1.ProductHitR\bproducts\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\x12\x14\n" +
 	"\x05total\x18\x03 \x01(\x03R\x05total\x12A\n" +
 	"\n" +
 	"categories\x18\x04 \x03(\v2!.nakamise.search.v1.CategoryCountR\n" +
-	"categories\"Q\n" +
+	"categories\x12'\n" +
+	"\x0fsuggested_query\x18\x05 \x01(\tR\x0esuggestedQuery\x12I\n" +
+	"\x10similar_products\x18\x06 \x03(\v2\x1e.nakamise.search.v1.ProductHitR\x0fsimilarProducts\"Q\n" +
 	"\x1aListRelatedProductsRequest\x12\x1d\n" +
 	"\n" +
 	"product_id\x18\x01 \x01(\tR\tproductId\x12\x14\n" +
@@ -857,22 +880,23 @@ var file_nakamise_search_v1_search_service_proto_depIdxs = []int32{
 	0,  // 0: nakamise.search.v1.SearchProductsRequest.sort:type_name -> nakamise.search.v1.SortOrder
 	1,  // 1: nakamise.search.v1.SearchProductsResponse.products:type_name -> nakamise.search.v1.ProductHit
 	2,  // 2: nakamise.search.v1.SearchProductsResponse.categories:type_name -> nakamise.search.v1.CategoryCount
-	1,  // 3: nakamise.search.v1.ListRelatedProductsResponse.products:type_name -> nakamise.search.v1.ProductHit
-	1,  // 4: nakamise.search.v1.ListRecommendedProductsResponse.products:type_name -> nakamise.search.v1.ProductHit
-	1,  // 5: nakamise.search.v1.BatchGetProductsResponse.products:type_name -> nakamise.search.v1.ProductHit
-	3,  // 6: nakamise.search.v1.SearchService.SearchProducts:input_type -> nakamise.search.v1.SearchProductsRequest
-	5,  // 7: nakamise.search.v1.SearchService.ListRelatedProducts:input_type -> nakamise.search.v1.ListRelatedProductsRequest
-	7,  // 8: nakamise.search.v1.SearchService.ListRecommendedProducts:input_type -> nakamise.search.v1.ListRecommendedProductsRequest
-	9,  // 9: nakamise.search.v1.SearchService.BatchGetProducts:input_type -> nakamise.search.v1.BatchGetProductsRequest
-	4,  // 10: nakamise.search.v1.SearchService.SearchProducts:output_type -> nakamise.search.v1.SearchProductsResponse
-	6,  // 11: nakamise.search.v1.SearchService.ListRelatedProducts:output_type -> nakamise.search.v1.ListRelatedProductsResponse
-	8,  // 12: nakamise.search.v1.SearchService.ListRecommendedProducts:output_type -> nakamise.search.v1.ListRecommendedProductsResponse
-	10, // 13: nakamise.search.v1.SearchService.BatchGetProducts:output_type -> nakamise.search.v1.BatchGetProductsResponse
-	10, // [10:14] is the sub-list for method output_type
-	6,  // [6:10] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	1,  // 3: nakamise.search.v1.SearchProductsResponse.similar_products:type_name -> nakamise.search.v1.ProductHit
+	1,  // 4: nakamise.search.v1.ListRelatedProductsResponse.products:type_name -> nakamise.search.v1.ProductHit
+	1,  // 5: nakamise.search.v1.ListRecommendedProductsResponse.products:type_name -> nakamise.search.v1.ProductHit
+	1,  // 6: nakamise.search.v1.BatchGetProductsResponse.products:type_name -> nakamise.search.v1.ProductHit
+	3,  // 7: nakamise.search.v1.SearchService.SearchProducts:input_type -> nakamise.search.v1.SearchProductsRequest
+	5,  // 8: nakamise.search.v1.SearchService.ListRelatedProducts:input_type -> nakamise.search.v1.ListRelatedProductsRequest
+	7,  // 9: nakamise.search.v1.SearchService.ListRecommendedProducts:input_type -> nakamise.search.v1.ListRecommendedProductsRequest
+	9,  // 10: nakamise.search.v1.SearchService.BatchGetProducts:input_type -> nakamise.search.v1.BatchGetProductsRequest
+	4,  // 11: nakamise.search.v1.SearchService.SearchProducts:output_type -> nakamise.search.v1.SearchProductsResponse
+	6,  // 12: nakamise.search.v1.SearchService.ListRelatedProducts:output_type -> nakamise.search.v1.ListRelatedProductsResponse
+	8,  // 13: nakamise.search.v1.SearchService.ListRecommendedProducts:output_type -> nakamise.search.v1.ListRecommendedProductsResponse
+	10, // 14: nakamise.search.v1.SearchService.BatchGetProducts:output_type -> nakamise.search.v1.BatchGetProductsResponse
+	11, // [11:15] is the sub-list for method output_type
+	7,  // [7:11] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_search_v1_search_service_proto_init() }
