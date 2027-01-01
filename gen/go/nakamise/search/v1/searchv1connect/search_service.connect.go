@@ -45,6 +45,9 @@ const (
 	// SearchServiceBatchGetProductsProcedure is the fully-qualified name of the SearchService's
 	// BatchGetProducts RPC.
 	SearchServiceBatchGetProductsProcedure = "/nakamise.search.v1.SearchService/BatchGetProducts"
+	// SearchServiceSuggestSearchProcedure is the fully-qualified name of the SearchService's
+	// SuggestSearch RPC.
+	SearchServiceSuggestSearchProcedure = "/nakamise.search.v1.SearchService/SuggestSearch"
 )
 
 // SearchServiceClient is a client for the nakamise.search.v1.SearchService service.
@@ -58,6 +61,8 @@ type SearchServiceClient interface {
 	ListRecommendedProducts(context.Context, *connect.Request[v1.ListRecommendedProductsRequest]) (*connect.Response[v1.ListRecommendedProductsResponse], error)
 	// IDで選んだ商品を、渡した順で返す。公開していない商品と、営業していない店舗の商品は除く。
 	BatchGetProducts(context.Context, *connect.Request[v1.BatchGetProductsRequest]) (*connect.Response[v1.BatchGetProductsResponse], error)
+	// 検索欄に入力している途中の文字から、候補を返す。言葉を送るまでの間に、何度も呼ばれる。
+	SuggestSearch(context.Context, *connect.Request[v1.SuggestSearchRequest]) (*connect.Response[v1.SuggestSearchResponse], error)
 }
 
 // NewSearchServiceClient constructs a client for the nakamise.search.v1.SearchService service. By
@@ -99,6 +104,13 @@ func NewSearchServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 			connect.WithClientOptions(opts...),
 		),
+		suggestSearch: connect.NewClient[v1.SuggestSearchRequest, v1.SuggestSearchResponse](
+			httpClient,
+			baseURL+SearchServiceSuggestSearchProcedure,
+			connect.WithSchema(searchServiceMethods.ByName("SuggestSearch")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -108,6 +120,7 @@ type searchServiceClient struct {
 	listRelatedProducts     *connect.Client[v1.ListRelatedProductsRequest, v1.ListRelatedProductsResponse]
 	listRecommendedProducts *connect.Client[v1.ListRecommendedProductsRequest, v1.ListRecommendedProductsResponse]
 	batchGetProducts        *connect.Client[v1.BatchGetProductsRequest, v1.BatchGetProductsResponse]
+	suggestSearch           *connect.Client[v1.SuggestSearchRequest, v1.SuggestSearchResponse]
 }
 
 // SearchProducts calls nakamise.search.v1.SearchService.SearchProducts.
@@ -130,6 +143,11 @@ func (c *searchServiceClient) BatchGetProducts(ctx context.Context, req *connect
 	return c.batchGetProducts.CallUnary(ctx, req)
 }
 
+// SuggestSearch calls nakamise.search.v1.SearchService.SuggestSearch.
+func (c *searchServiceClient) SuggestSearch(ctx context.Context, req *connect.Request[v1.SuggestSearchRequest]) (*connect.Response[v1.SuggestSearchResponse], error) {
+	return c.suggestSearch.CallUnary(ctx, req)
+}
+
 // SearchServiceHandler is an implementation of the nakamise.search.v1.SearchService service.
 type SearchServiceHandler interface {
 	// 公開中で、店舗が営業中の商品だけを返す。
@@ -141,6 +159,8 @@ type SearchServiceHandler interface {
 	ListRecommendedProducts(context.Context, *connect.Request[v1.ListRecommendedProductsRequest]) (*connect.Response[v1.ListRecommendedProductsResponse], error)
 	// IDで選んだ商品を、渡した順で返す。公開していない商品と、営業していない店舗の商品は除く。
 	BatchGetProducts(context.Context, *connect.Request[v1.BatchGetProductsRequest]) (*connect.Response[v1.BatchGetProductsResponse], error)
+	// 検索欄に入力している途中の文字から、候補を返す。言葉を送るまでの間に、何度も呼ばれる。
+	SuggestSearch(context.Context, *connect.Request[v1.SuggestSearchRequest]) (*connect.Response[v1.SuggestSearchResponse], error)
 }
 
 // NewSearchServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -178,6 +198,13 @@ func NewSearchServiceHandler(svc SearchServiceHandler, opts ...connect.HandlerOp
 		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 		connect.WithHandlerOptions(opts...),
 	)
+	searchServiceSuggestSearchHandler := connect.NewUnaryHandler(
+		SearchServiceSuggestSearchProcedure,
+		svc.SuggestSearch,
+		connect.WithSchema(searchServiceMethods.ByName("SuggestSearch")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/nakamise.search.v1.SearchService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case SearchServiceSearchProductsProcedure:
@@ -188,6 +215,8 @@ func NewSearchServiceHandler(svc SearchServiceHandler, opts ...connect.HandlerOp
 			searchServiceListRecommendedProductsHandler.ServeHTTP(w, r)
 		case SearchServiceBatchGetProductsProcedure:
 			searchServiceBatchGetProductsHandler.ServeHTTP(w, r)
+		case SearchServiceSuggestSearchProcedure:
+			searchServiceSuggestSearchHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -211,4 +240,8 @@ func (UnimplementedSearchServiceHandler) ListRecommendedProducts(context.Context
 
 func (UnimplementedSearchServiceHandler) BatchGetProducts(context.Context, *connect.Request[v1.BatchGetProductsRequest]) (*connect.Response[v1.BatchGetProductsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.search.v1.SearchService.BatchGetProducts is not implemented"))
+}
+
+func (UnimplementedSearchServiceHandler) SuggestSearch(context.Context, *connect.Request[v1.SuggestSearchRequest]) (*connect.Response[v1.SuggestSearchResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.search.v1.SearchService.SuggestSearch is not implemented"))
 }

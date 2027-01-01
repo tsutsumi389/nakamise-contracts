@@ -351,6 +351,107 @@ export declare type BatchGetProductsResponse = Message<"nakamise.search.v1.Batch
 export declare const BatchGetProductsResponseSchema: GenMessage<BatchGetProductsResponse>;
 
 /**
+ * @generated from message nakamise.search.v1.SuggestSearchRequest
+ */
+export declare type SuggestSearchRequest = Message<"nakamise.search.v1.SuggestSearchRequest"> & {
+  /**
+   * 入力の途中の文字。かな漢字変換の途中（「てぬg」）やローマ字（「tenu」）でもよい。100文字まで。空なら、何も返さない。
+   *
+   * @generated from field: string query = 1;
+   */
+  query: string;
+};
+
+/**
+ * Describes the message nakamise.search.v1.SuggestSearchRequest.
+ * Use `create(SuggestSearchRequestSchema)` to create a new message.
+ */
+export declare const SuggestSearchRequestSchema: GenMessage<SuggestSearchRequest>;
+
+/**
+ * @generated from message nakamise.search.v1.ShopHit
+ */
+export declare type ShopHit = Message<"nakamise.search.v1.ShopHit"> & {
+  /**
+   * @generated from field: string shop_id = 1;
+   */
+  shopId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message nakamise.search.v1.ShopHit.
+ * Use `create(ShopHitSchema)` to create a new message.
+ */
+export declare const ShopHitSchema: GenMessage<ShopHit>;
+
+/**
+ * @generated from message nakamise.search.v1.CategoryHit
+ */
+export declare type CategoryHit = Message<"nakamise.search.v1.CategoryHit"> & {
+  /**
+   * @generated from field: string category_id = 1;
+   */
+  categoryId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message nakamise.search.v1.CategoryHit.
+ * Use `create(CategoryHitSchema)` to create a new message.
+ */
+export declare const CategoryHitSchema: GenMessage<CategoryHit>;
+
+/**
+ * どれも、いま見せられる商品があるものだけを返す。
+ *
+ * @generated from message nakamise.search.v1.SuggestSearchResponse
+ */
+export declare type SuggestSearchResponse = Message<"nakamise.search.v1.SuggestSearchResponse"> & {
+  /**
+   * そのまま query に入れて探せる言葉。6件まで。空白で区切って入力しているときは、最後の言葉だけを補い、前の言葉も含めて返す。
+   *
+   * @generated from field: repeated string queries = 1;
+   */
+  queries: string[];
+
+  /**
+   * 3件まで。
+   *
+   * @generated from field: repeated nakamise.search.v1.CategoryHit categories = 2;
+   */
+  categories: CategoryHit[];
+
+  /**
+   * 3件まで。
+   *
+   * @generated from field: repeated nakamise.search.v1.ShopHit shops = 3;
+   */
+  shops: ShopHit[];
+
+  /**
+   * 名前が合う商品。4件まで。
+   *
+   * @generated from field: repeated nakamise.search.v1.ProductHit products = 4;
+   */
+  products: ProductHit[];
+};
+
+/**
+ * Describes the message nakamise.search.v1.SuggestSearchResponse.
+ * Use `create(SuggestSearchResponseSchema)` to create a new message.
+ */
+export declare const SuggestSearchResponseSchema: GenMessage<SuggestSearchResponse>;
+
+/**
  * @generated from enum nakamise.search.v1.SortOrder
  */
 export enum SortOrder {
@@ -440,6 +541,16 @@ export declare const SearchService: GenService<{
     methodKind: "unary";
     input: typeof BatchGetProductsRequestSchema;
     output: typeof BatchGetProductsResponseSchema;
+  },
+  /**
+   * 検索欄に入力している途中の文字から、候補を返す。言葉を送るまでの間に、何度も呼ばれる。
+   *
+   * @generated from rpc nakamise.search.v1.SearchService.SuggestSearch
+   */
+  suggestSearch: {
+    methodKind: "unary";
+    input: typeof SuggestSearchRequestSchema;
+    output: typeof SuggestSearchResponseSchema;
   },
 }>;
 

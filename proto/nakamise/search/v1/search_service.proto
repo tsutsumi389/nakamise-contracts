@@ -21,6 +21,10 @@ service SearchService {
   rpc BatchGetProducts(BatchGetProductsRequest) returns (BatchGetProductsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  // 検索欄に入力している途中の文字から、候補を返す。言葉を送るまでの間に、何度も呼ばれる。
+  rpc SuggestSearch(SuggestSearchRequest) returns (SuggestSearchResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
 }
 
 enum SortOrder {
@@ -123,4 +127,31 @@ message BatchGetProductsRequest {
 
 message BatchGetProductsResponse {
   repeated ProductHit products = 1;
+}
+
+message SuggestSearchRequest {
+  // 入力の途中の文字。かな漢字変換の途中（「てぬg」）やローマ字（「tenu」）でもよい。100文字まで。空なら、何も返さない。
+  string query = 1;
+}
+
+message ShopHit {
+  string shop_id = 1;
+  string name = 2;
+}
+
+message CategoryHit {
+  string category_id = 1;
+  string name = 2;
+}
+
+// どれも、いま見せられる商品があるものだけを返す。
+message SuggestSearchResponse {
+  // そのまま query に入れて探せる言葉。6件まで。空白で区切って入力しているときは、最後の言葉だけを補い、前の言葉も含めて返す。
+  repeated string queries = 1;
+  // 3件まで。
+  repeated CategoryHit categories = 2;
+  // 3件まで。
+  repeated ShopHit shops = 3;
+  // 名前が合う商品。4件まで。
+  repeated ProductHit products = 4;
 }
