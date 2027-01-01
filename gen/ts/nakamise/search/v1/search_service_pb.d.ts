@@ -108,7 +108,8 @@ export declare const CategoryCountSchema: GenMessage<CategoryCount>;
  */
 export declare type SearchProductsRequest = Message<"nakamise.search.v1.SearchProductsRequest"> & {
   /**
-   * 空白で区切ると、すべてを含む商品を探す。商品名、説明、店舗名、カテゴリ名が対象。
+   * 空白で区切ると、すべてを含む商品を探す。商品名、種類の名前、説明、店舗名、カテゴリ名、選択肢の名前（のし、名入れなど）が対象。
+   * 「藍の皿」のように続けて書いた言葉は、そのままで見つかる商品が少なければ、「藍」と「皿」に分けて探す。
    *
    * @generated from field: string query = 1;
    */
@@ -210,6 +211,22 @@ export declare type SearchProductsResponse = Message<"nakamise.search.v1.SearchP
    * @generated from field: repeated nakamise.search.v1.CategoryCount categories = 4;
    */
   categories: CategoryCount[];
+
+  /**
+   * 打ち間違いのように見えるときの、正しいと思われる言葉。このまま query に入れて探せる。
+   * 言葉に合う商品が1つもないときだけ入れる。絞り込みで0件になったときと、近い言葉がないときは空。
+   *
+   * @generated from field: string suggested_query = 5;
+   */
+  suggestedQuery: string;
+
+  /**
+   * 言葉に合う商品が1つもないときに、代わりに見せる商品。8件まで。products と total には含めない。
+   * suggested_query があればその言葉で、なければ、入れた言葉のどれかで探したもの。絞り込みの条件は守る。
+   *
+   * @generated from field: repeated nakamise.search.v1.ProductHit similar_products = 6;
+   */
+  similarProducts: ProductHit[];
 };
 
 /**
