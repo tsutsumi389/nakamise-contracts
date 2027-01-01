@@ -768,6 +768,228 @@ func (x *BatchGetProductsResponse) GetProducts() []*ProductHit {
 	return nil
 }
 
+type SuggestSearchRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 入力の途中の文字。かな漢字変換の途中（「てぬg」）やローマ字（「tenu」）でもよい。100文字まで。空なら、何も返さない。
+	Query         string `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SuggestSearchRequest) Reset() {
+	*x = SuggestSearchRequest{}
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SuggestSearchRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SuggestSearchRequest) ProtoMessage() {}
+
+func (x *SuggestSearchRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SuggestSearchRequest.ProtoReflect.Descriptor instead.
+func (*SuggestSearchRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_search_v1_search_service_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *SuggestSearchRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+type ShopHit struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopId        string                 `protobuf:"bytes,1,opt,name=shop_id,json=shopId,proto3" json:"shop_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ShopHit) Reset() {
+	*x = ShopHit{}
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ShopHit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ShopHit) ProtoMessage() {}
+
+func (x *ShopHit) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ShopHit.ProtoReflect.Descriptor instead.
+func (*ShopHit) Descriptor() ([]byte, []int) {
+	return file_nakamise_search_v1_search_service_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ShopHit) GetShopId() string {
+	if x != nil {
+		return x.ShopId
+	}
+	return ""
+}
+
+func (x *ShopHit) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type CategoryHit struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CategoryId    string                 `protobuf:"bytes,1,opt,name=category_id,json=categoryId,proto3" json:"category_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CategoryHit) Reset() {
+	*x = CategoryHit{}
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CategoryHit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CategoryHit) ProtoMessage() {}
+
+func (x *CategoryHit) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CategoryHit.ProtoReflect.Descriptor instead.
+func (*CategoryHit) Descriptor() ([]byte, []int) {
+	return file_nakamise_search_v1_search_service_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *CategoryHit) GetCategoryId() string {
+	if x != nil {
+		return x.CategoryId
+	}
+	return ""
+}
+
+func (x *CategoryHit) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// どれも、いま見せられる商品があるものだけを返す。
+type SuggestSearchResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// そのまま query に入れて探せる言葉。6件まで。空白で区切って入力しているときは、最後の言葉だけを補い、前の言葉も含めて返す。
+	Queries []string `protobuf:"bytes,1,rep,name=queries,proto3" json:"queries,omitempty"`
+	// 3件まで。
+	Categories []*CategoryHit `protobuf:"bytes,2,rep,name=categories,proto3" json:"categories,omitempty"`
+	// 3件まで。
+	Shops []*ShopHit `protobuf:"bytes,3,rep,name=shops,proto3" json:"shops,omitempty"`
+	// 名前が合う商品。4件まで。
+	Products      []*ProductHit `protobuf:"bytes,4,rep,name=products,proto3" json:"products,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SuggestSearchResponse) Reset() {
+	*x = SuggestSearchResponse{}
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SuggestSearchResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SuggestSearchResponse) ProtoMessage() {}
+
+func (x *SuggestSearchResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SuggestSearchResponse.ProtoReflect.Descriptor instead.
+func (*SuggestSearchResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_search_v1_search_service_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *SuggestSearchResponse) GetQueries() []string {
+	if x != nil {
+		return x.Queries
+	}
+	return nil
+}
+
+func (x *SuggestSearchResponse) GetCategories() []*CategoryHit {
+	if x != nil {
+		return x.Categories
+	}
+	return nil
+}
+
+func (x *SuggestSearchResponse) GetShops() []*ShopHit {
+	if x != nil {
+		return x.Shops
+	}
+	return nil
+}
+
+func (x *SuggestSearchResponse) GetProducts() []*ProductHit {
+	if x != nil {
+		return x.Products
+	}
+	return nil
+}
+
 var File_nakamise_search_v1_search_service_proto protoreflect.FileDescriptor
 
 const file_nakamise_search_v1_search_service_proto_rawDesc = "" +
@@ -834,19 +1056,36 @@ const file_nakamise_search_v1_search_service_proto_rawDesc = "" +
 	"\vproduct_ids\x18\x01 \x03(\tR\n" +
 	"productIds\"V\n" +
 	"\x18BatchGetProductsResponse\x12:\n" +
-	"\bproducts\x18\x01 \x03(\v2\x1e.nakamise.search.v1.ProductHitR\bproducts*\xa2\x01\n" +
+	"\bproducts\x18\x01 \x03(\v2\x1e.nakamise.search.v1.ProductHitR\bproducts\",\n" +
+	"\x14SuggestSearchRequest\x12\x14\n" +
+	"\x05query\x18\x01 \x01(\tR\x05query\"6\n" +
+	"\aShopHit\x12\x17\n" +
+	"\ashop_id\x18\x01 \x01(\tR\x06shopId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"B\n" +
+	"\vCategoryHit\x12\x1f\n" +
+	"\vcategory_id\x18\x01 \x01(\tR\n" +
+	"categoryId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"\xe1\x01\n" +
+	"\x15SuggestSearchResponse\x12\x18\n" +
+	"\aqueries\x18\x01 \x03(\tR\aqueries\x12?\n" +
+	"\n" +
+	"categories\x18\x02 \x03(\v2\x1f.nakamise.search.v1.CategoryHitR\n" +
+	"categories\x121\n" +
+	"\x05shops\x18\x03 \x03(\v2\x1b.nakamise.search.v1.ShopHitR\x05shops\x12:\n" +
+	"\bproducts\x18\x04 \x03(\v2\x1e.nakamise.search.v1.ProductHitR\bproducts*\xa2\x01\n" +
 	"\tSortOrder\x12\x1a\n" +
 	"\x16SORT_ORDER_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11SORT_ORDER_NEWEST\x10\x01\x12\x18\n" +
 	"\x14SORT_ORDER_PRICE_ASC\x10\x02\x12\x19\n" +
 	"\x15SORT_ORDER_PRICE_DESC\x10\x03\x12\x16\n" +
 	"\x12SORT_ORDER_POPULAR\x10\x04\x12\x15\n" +
-	"\x11SORT_ORDER_RATING\x10\x052\xf8\x03\n" +
+	"\x11SORT_ORDER_RATING\x10\x052\xe3\x04\n" +
 	"\rSearchService\x12l\n" +
 	"\x0eSearchProducts\x12).nakamise.search.v1.SearchProductsRequest\x1a*.nakamise.search.v1.SearchProductsResponse\"\x03\x90\x02\x01\x12{\n" +
 	"\x13ListRelatedProducts\x12..nakamise.search.v1.ListRelatedProductsRequest\x1a/.nakamise.search.v1.ListRelatedProductsResponse\"\x03\x90\x02\x01\x12\x87\x01\n" +
 	"\x17ListRecommendedProducts\x122.nakamise.search.v1.ListRecommendedProductsRequest\x1a3.nakamise.search.v1.ListRecommendedProductsResponse\"\x03\x90\x02\x01\x12r\n" +
-	"\x10BatchGetProducts\x12+.nakamise.search.v1.BatchGetProductsRequest\x1a,.nakamise.search.v1.BatchGetProductsResponse\"\x03\x90\x02\x01B\xe4\x01\n" +
+	"\x10BatchGetProducts\x12+.nakamise.search.v1.BatchGetProductsRequest\x1a,.nakamise.search.v1.BatchGetProductsResponse\"\x03\x90\x02\x01\x12i\n" +
+	"\rSuggestSearch\x12(.nakamise.search.v1.SuggestSearchRequest\x1a).nakamise.search.v1.SuggestSearchResponse\"\x03\x90\x02\x01B\xe4\x01\n" +
 	"\x16com.nakamise.search.v1B\x12SearchServiceProtoP\x01ZLgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/search/v1;searchv1\xa2\x02\x03NSX\xaa\x02\x12Nakamise.Search.V1\xca\x02\x12Nakamise\\Search\\V1\xe2\x02\x1eNakamise\\Search\\V1\\GPBMetadata\xea\x02\x14Nakamise::Search::V1b\x06proto3"
 
 var (
@@ -862,7 +1101,7 @@ func file_nakamise_search_v1_search_service_proto_rawDescGZIP() []byte {
 }
 
 var file_nakamise_search_v1_search_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_nakamise_search_v1_search_service_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_nakamise_search_v1_search_service_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_nakamise_search_v1_search_service_proto_goTypes = []any{
 	(SortOrder)(0),                          // 0: nakamise.search.v1.SortOrder
 	(*ProductHit)(nil),                      // 1: nakamise.search.v1.ProductHit
@@ -875,6 +1114,10 @@ var file_nakamise_search_v1_search_service_proto_goTypes = []any{
 	(*ListRecommendedProductsResponse)(nil), // 8: nakamise.search.v1.ListRecommendedProductsResponse
 	(*BatchGetProductsRequest)(nil),         // 9: nakamise.search.v1.BatchGetProductsRequest
 	(*BatchGetProductsResponse)(nil),        // 10: nakamise.search.v1.BatchGetProductsResponse
+	(*SuggestSearchRequest)(nil),            // 11: nakamise.search.v1.SuggestSearchRequest
+	(*ShopHit)(nil),                         // 12: nakamise.search.v1.ShopHit
+	(*CategoryHit)(nil),                     // 13: nakamise.search.v1.CategoryHit
+	(*SuggestSearchResponse)(nil),           // 14: nakamise.search.v1.SuggestSearchResponse
 }
 var file_nakamise_search_v1_search_service_proto_depIdxs = []int32{
 	0,  // 0: nakamise.search.v1.SearchProductsRequest.sort:type_name -> nakamise.search.v1.SortOrder
@@ -884,19 +1127,24 @@ var file_nakamise_search_v1_search_service_proto_depIdxs = []int32{
 	1,  // 4: nakamise.search.v1.ListRelatedProductsResponse.products:type_name -> nakamise.search.v1.ProductHit
 	1,  // 5: nakamise.search.v1.ListRecommendedProductsResponse.products:type_name -> nakamise.search.v1.ProductHit
 	1,  // 6: nakamise.search.v1.BatchGetProductsResponse.products:type_name -> nakamise.search.v1.ProductHit
-	3,  // 7: nakamise.search.v1.SearchService.SearchProducts:input_type -> nakamise.search.v1.SearchProductsRequest
-	5,  // 8: nakamise.search.v1.SearchService.ListRelatedProducts:input_type -> nakamise.search.v1.ListRelatedProductsRequest
-	7,  // 9: nakamise.search.v1.SearchService.ListRecommendedProducts:input_type -> nakamise.search.v1.ListRecommendedProductsRequest
-	9,  // 10: nakamise.search.v1.SearchService.BatchGetProducts:input_type -> nakamise.search.v1.BatchGetProductsRequest
-	4,  // 11: nakamise.search.v1.SearchService.SearchProducts:output_type -> nakamise.search.v1.SearchProductsResponse
-	6,  // 12: nakamise.search.v1.SearchService.ListRelatedProducts:output_type -> nakamise.search.v1.ListRelatedProductsResponse
-	8,  // 13: nakamise.search.v1.SearchService.ListRecommendedProducts:output_type -> nakamise.search.v1.ListRecommendedProductsResponse
-	10, // 14: nakamise.search.v1.SearchService.BatchGetProducts:output_type -> nakamise.search.v1.BatchGetProductsResponse
-	11, // [11:15] is the sub-list for method output_type
-	7,  // [7:11] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	13, // 7: nakamise.search.v1.SuggestSearchResponse.categories:type_name -> nakamise.search.v1.CategoryHit
+	12, // 8: nakamise.search.v1.SuggestSearchResponse.shops:type_name -> nakamise.search.v1.ShopHit
+	1,  // 9: nakamise.search.v1.SuggestSearchResponse.products:type_name -> nakamise.search.v1.ProductHit
+	3,  // 10: nakamise.search.v1.SearchService.SearchProducts:input_type -> nakamise.search.v1.SearchProductsRequest
+	5,  // 11: nakamise.search.v1.SearchService.ListRelatedProducts:input_type -> nakamise.search.v1.ListRelatedProductsRequest
+	7,  // 12: nakamise.search.v1.SearchService.ListRecommendedProducts:input_type -> nakamise.search.v1.ListRecommendedProductsRequest
+	9,  // 13: nakamise.search.v1.SearchService.BatchGetProducts:input_type -> nakamise.search.v1.BatchGetProductsRequest
+	11, // 14: nakamise.search.v1.SearchService.SuggestSearch:input_type -> nakamise.search.v1.SuggestSearchRequest
+	4,  // 15: nakamise.search.v1.SearchService.SearchProducts:output_type -> nakamise.search.v1.SearchProductsResponse
+	6,  // 16: nakamise.search.v1.SearchService.ListRelatedProducts:output_type -> nakamise.search.v1.ListRelatedProductsResponse
+	8,  // 17: nakamise.search.v1.SearchService.ListRecommendedProducts:output_type -> nakamise.search.v1.ListRecommendedProductsResponse
+	10, // 18: nakamise.search.v1.SearchService.BatchGetProducts:output_type -> nakamise.search.v1.BatchGetProductsResponse
+	14, // 19: nakamise.search.v1.SearchService.SuggestSearch:output_type -> nakamise.search.v1.SuggestSearchResponse
+	15, // [15:20] is the sub-list for method output_type
+	10, // [10:15] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_search_v1_search_service_proto_init() }
@@ -910,7 +1158,7 @@ func file_nakamise_search_v1_search_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_search_v1_search_service_proto_rawDesc), len(file_nakamise_search_v1_search_service_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   10,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
