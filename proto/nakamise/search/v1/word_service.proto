@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+package nakamise.search.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// お客さまが探した言葉を調べ、言い換えを足して、見つかる商品を増やす。運営の役割 product_reviewer か admin だけが使える。
+service WordService {
+  // 期間中に探された言葉を返す。見つからなかった言葉を調べるときは、missed_only を使う。
+  rpc ListSearchedWords(ListSearchedWordsRequest) returns (ListSearchedWordsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 言い換えを、新しく足した順に返す。最後に、はじめから入っているもの（built_in）を返す。
+  rpc ListSynonyms(ListSynonymsRequest) returns (ListSynonymsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // 言い換えを足す。お客さまの検索には、1分以内に反映する。500件まで。
+  rpc CreateSynonym(CreateSynonymRequest) returns (CreateSynonymResponse);
+  // 足した言い換えを置き換える。built_in のものは変えられない。
+  rpc UpdateSynonym(UpdateSynonymRequest) returns (UpdateSynonymResponse);
+  // 足した言い換えを消す。同じ内容で足し直せる。built_in のものは消せない。
+  rpc DeleteSynonym(DeleteSynonymRequest) returns (DeleteSynonymResponse);
+}
+
+message SearchedWord {
+  // お客さまが入れた言葉。全角と半角、大文字と小文字の違いは揃えてある。空白で区切った言葉は、そのまま1つとして数える。
+  string query = 1;
+  // 期間中に探された回数。人数ではない。
+  int64 searches = 2;
+  // そのうち、商品が1つも見つからなかった回数。
+  int64 misses = 3;
+  // いま探すと見つかる商品の数。100 まで数える。言い換えを足した効き目は、ここで確かめる。
+  int64 products_now = 4;
+  // query を空白で区切った言葉のうち、いま1つだけで探しても商品が見つからないもの。言い換えは、この言葉に足す。
+  repeated string missing_terms = 5;
+  // 最後に探された、日本時間の日。例: 2027-01-02
+  string last_searched_on = 6;
+}
+
+message ListSearchedWordsRequest {
+  // 今日までの日数。0 のときは 30、上限は 90。記録は90日で消える。
+  int32 days = 1;
+  // 1回でも見つからなかった言葉だけを、見つからなかった回数の多い順に返す。false なら、すべてを探された回数の多い順に返す。
+  bool missed_only = 2;
+  // 返す件数。0 のときは 50、上限は 100。
+  int32 page_size = 3;
+  string page_token = 4;
+}
+
+message ListSearchedWordsResponse {
+  repeated SearchedWord words = 1;
+  // 続きがなければ空。
+  string next_page_token = 2;
+}
+
+// 同じものとして探す言葉の組。読みの違い（「茶碗」と「ちゃわん」）は自動で合わせるので、要らない。
+message SynonymContent {
+  // 同じものを指す言葉。どれで探しても、ほかの言葉の商品が見つかる。例: 皿、プレート
+  // 1から20個。1つの言葉は30文字までで、空白を含められない。narrower が空なら2個以上。
+  repeated string words = 1;
+  // words に含まれる、もっと狭いものを指す言葉。words で探すと見つかるが、逆は見つからない。20個まで。
+  // 例: words が「甘いもの」、narrower が「金平糖」「羊羹」
+  repeated string narrower = 2;
+}
+
+message Synonym {
+  // built_in なら空。
+  string id = 1;
+  SynonymContent content = 2;
+  // はじめから入っていて、変えることも消すこともできないもの。
+  bool built_in = 3;
+  // built_in なら空。
+  google.protobuf.Timestamp updated_at = 4;
+}
+
+message ListSynonymsRequest {}
+
+message ListSynonymsResponse {
+  repeated Synonym synonyms = 1;
+}
+
+message CreateSynonymRequest {
+  SynonymContent content = 1;
+}
+
+message CreateSynonymResponse {
+  Synonym synonym = 1;
+}
+
+message UpdateSynonymRequest {
+  string id = 1;
+  SynonymContent content = 2;
+}
+
+message UpdateSynonymResponse {
+  Synonym synonym = 1;
+}
+
+message DeleteSynonymRequest {
+  string id = 1;
+}
+
+message DeleteSynonymResponse {}

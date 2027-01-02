@@ -25,6 +25,18 @@ service SearchService {
   rpc SuggestSearch(SuggestSearchRequest) returns (SuggestSearchResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  // お客さまが探した言葉を、日ごとの回数に数える。見つかる商品があるかは、ここで確かめ直す。
+  // だれが探したかと、探した時刻は残さない。電話番号かメールアドレスを含む言葉と、50文字を超える言葉は、数えずに成功を返す。
+  rpc RecordSearch(RecordSearchRequest) returns (RecordSearchResponse);
+}
+
+// 商品の画面で選べる、贈り物のためのこと。店舗が商品に付けた選択肢の名前から決める。
+enum GiftService {
+  GIFT_SERVICE_UNSPECIFIED = 0;
+  // 名入れができる。
+  GIFT_SERVICE_ENGRAVING = 1;
+  // のしを付けられる。
+  GIFT_SERVICE_NOSHI = 2;
 }
 
 enum SortOrder {
@@ -81,6 +93,8 @@ message SearchProductsRequest {
   // sort を選んでいないときだけ使う。探した言葉に同じくらい合う商品の中で、これに近い商品を上げる。見つかる商品と件数は変わらない。
   // 続きのページでは、最初のページと同じものを渡す。変えると、同じ商品が2回出たり、抜けたりする。
   repeated string liked_product_ids = 11;
+  // すべてができる商品だけに絞る。空なら絞らない。
+  repeated GiftService gift_services = 12;
 }
 
 message SearchProductsResponse {
@@ -155,3 +169,10 @@ message SuggestSearchResponse {
   // 名前が合う商品。4件まで。
   repeated ProductHit products = 4;
 }
+
+message RecordSearchRequest {
+  // お客さまが入れた言葉。絞り込みや続きのページでは送らない。
+  string query = 1;
+}
+
+message RecordSearchResponse {}

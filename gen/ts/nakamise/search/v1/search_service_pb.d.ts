@@ -176,6 +176,13 @@ export declare type SearchProductsRequest = Message<"nakamise.search.v1.SearchPr
    * @generated from field: repeated string liked_product_ids = 11;
    */
   likedProductIds: string[];
+
+  /**
+   * すべてができる商品だけに絞る。空なら絞らない。
+   *
+   * @generated from field: repeated nakamise.search.v1.GiftService gift_services = 12;
+   */
+  giftServices: GiftService[];
 };
 
 /**
@@ -452,6 +459,67 @@ export declare type SuggestSearchResponse = Message<"nakamise.search.v1.SuggestS
 export declare const SuggestSearchResponseSchema: GenMessage<SuggestSearchResponse>;
 
 /**
+ * @generated from message nakamise.search.v1.RecordSearchRequest
+ */
+export declare type RecordSearchRequest = Message<"nakamise.search.v1.RecordSearchRequest"> & {
+  /**
+   * お客さまが入れた言葉。絞り込みや続きのページでは送らない。
+   *
+   * @generated from field: string query = 1;
+   */
+  query: string;
+};
+
+/**
+ * Describes the message nakamise.search.v1.RecordSearchRequest.
+ * Use `create(RecordSearchRequestSchema)` to create a new message.
+ */
+export declare const RecordSearchRequestSchema: GenMessage<RecordSearchRequest>;
+
+/**
+ * @generated from message nakamise.search.v1.RecordSearchResponse
+ */
+export declare type RecordSearchResponse = Message<"nakamise.search.v1.RecordSearchResponse"> & {
+};
+
+/**
+ * Describes the message nakamise.search.v1.RecordSearchResponse.
+ * Use `create(RecordSearchResponseSchema)` to create a new message.
+ */
+export declare const RecordSearchResponseSchema: GenMessage<RecordSearchResponse>;
+
+/**
+ * 商品の画面で選べる、贈り物のためのこと。店舗が商品に付けた選択肢の名前から決める。
+ *
+ * @generated from enum nakamise.search.v1.GiftService
+ */
+export enum GiftService {
+  /**
+   * @generated from enum value: GIFT_SERVICE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * 名入れができる。
+   *
+   * @generated from enum value: GIFT_SERVICE_ENGRAVING = 1;
+   */
+  ENGRAVING = 1,
+
+  /**
+   * のしを付けられる。
+   *
+   * @generated from enum value: GIFT_SERVICE_NOSHI = 2;
+   */
+  NOSHI = 2,
+}
+
+/**
+ * Describes the enum nakamise.search.v1.GiftService.
+ */
+export declare const GiftServiceSchema: GenEnum<GiftService>;
+
+/**
  * @generated from enum nakamise.search.v1.SortOrder
  */
 export enum SortOrder {
@@ -551,6 +619,17 @@ export declare const SearchService: GenService<{
     methodKind: "unary";
     input: typeof SuggestSearchRequestSchema;
     output: typeof SuggestSearchResponseSchema;
+  },
+  /**
+   * お客さまが探した言葉を、日ごとの回数に数える。見つかる商品があるかは、ここで確かめ直す。
+   * だれが探したかと、探した時刻は残さない。電話番号かメールアドレスを含む言葉と、50文字を超える言葉は、数えずに成功を返す。
+   *
+   * @generated from rpc nakamise.search.v1.SearchService.RecordSearch
+   */
+  recordSearch: {
+    methodKind: "unary";
+    input: typeof RecordSearchRequestSchema;
+    output: typeof RecordSearchResponseSchema;
   },
 }>;
 
