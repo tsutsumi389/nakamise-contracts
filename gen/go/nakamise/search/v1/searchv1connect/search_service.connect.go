@@ -51,6 +51,12 @@ const (
 	// SearchServiceRecordSearchProcedure is the fully-qualified name of the SearchService's
 	// RecordSearch RPC.
 	SearchServiceRecordSearchProcedure = "/nakamise.search.v1.SearchService/RecordSearch"
+	// SearchServiceGetSitemapProcedure is the fully-qualified name of the SearchService's GetSitemap
+	// RPC.
+	SearchServiceGetSitemapProcedure = "/nakamise.search.v1.SearchService/GetSitemap"
+	// SearchServiceListSitemapProductsProcedure is the fully-qualified name of the SearchService's
+	// ListSitemapProducts RPC.
+	SearchServiceListSitemapProductsProcedure = "/nakamise.search.v1.SearchService/ListSitemapProducts"
 )
 
 // SearchServiceClient is a client for the nakamise.search.v1.SearchService service.
@@ -69,6 +75,10 @@ type SearchServiceClient interface {
 	// お客さまが探した言葉を、日ごとの回数に数える。見つかる商品があるかは、ここで確かめ直す。
 	// だれが探したかと、探した時刻は残さない。電話番号かメールアドレスを含む言葉と、50文字を超える言葉は、数えずに成功を返す。
 	RecordSearch(context.Context, *connect.Request[v1.RecordSearchRequest]) (*connect.Response[v1.RecordSearchResponse], error)
+	// 検索エンジンに渡す一覧（サイトマップ）のもと。いま見せられる商品がある店舗とカテゴリと、商品の一覧の分け方を返す。
+	GetSitemap(context.Context, *connect.Request[v1.GetSitemapRequest]) (*connect.Response[v1.GetSitemapResponse], error)
+	// サイトマップに載せる商品を、1万件ずつ返す。公開中で、店舗が営業中の商品だけを返す。
+	ListSitemapProducts(context.Context, *connect.Request[v1.ListSitemapProductsRequest]) (*connect.Response[v1.ListSitemapProductsResponse], error)
 }
 
 // NewSearchServiceClient constructs a client for the nakamise.search.v1.SearchService service. By
@@ -123,6 +133,20 @@ func NewSearchServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(searchServiceMethods.ByName("RecordSearch")),
 			connect.WithClientOptions(opts...),
 		),
+		getSitemap: connect.NewClient[v1.GetSitemapRequest, v1.GetSitemapResponse](
+			httpClient,
+			baseURL+SearchServiceGetSitemapProcedure,
+			connect.WithSchema(searchServiceMethods.ByName("GetSitemap")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		listSitemapProducts: connect.NewClient[v1.ListSitemapProductsRequest, v1.ListSitemapProductsResponse](
+			httpClient,
+			baseURL+SearchServiceListSitemapProductsProcedure,
+			connect.WithSchema(searchServiceMethods.ByName("ListSitemapProducts")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -134,6 +158,8 @@ type searchServiceClient struct {
 	batchGetProducts        *connect.Client[v1.BatchGetProductsRequest, v1.BatchGetProductsResponse]
 	suggestSearch           *connect.Client[v1.SuggestSearchRequest, v1.SuggestSearchResponse]
 	recordSearch            *connect.Client[v1.RecordSearchRequest, v1.RecordSearchResponse]
+	getSitemap              *connect.Client[v1.GetSitemapRequest, v1.GetSitemapResponse]
+	listSitemapProducts     *connect.Client[v1.ListSitemapProductsRequest, v1.ListSitemapProductsResponse]
 }
 
 // SearchProducts calls nakamise.search.v1.SearchService.SearchProducts.
@@ -166,6 +192,16 @@ func (c *searchServiceClient) RecordSearch(ctx context.Context, req *connect.Req
 	return c.recordSearch.CallUnary(ctx, req)
 }
 
+// GetSitemap calls nakamise.search.v1.SearchService.GetSitemap.
+func (c *searchServiceClient) GetSitemap(ctx context.Context, req *connect.Request[v1.GetSitemapRequest]) (*connect.Response[v1.GetSitemapResponse], error) {
+	return c.getSitemap.CallUnary(ctx, req)
+}
+
+// ListSitemapProducts calls nakamise.search.v1.SearchService.ListSitemapProducts.
+func (c *searchServiceClient) ListSitemapProducts(ctx context.Context, req *connect.Request[v1.ListSitemapProductsRequest]) (*connect.Response[v1.ListSitemapProductsResponse], error) {
+	return c.listSitemapProducts.CallUnary(ctx, req)
+}
+
 // SearchServiceHandler is an implementation of the nakamise.search.v1.SearchService service.
 type SearchServiceHandler interface {
 	// 公開中で、店舗が営業中の商品だけを返す。
@@ -182,6 +218,10 @@ type SearchServiceHandler interface {
 	// お客さまが探した言葉を、日ごとの回数に数える。見つかる商品があるかは、ここで確かめ直す。
 	// だれが探したかと、探した時刻は残さない。電話番号かメールアドレスを含む言葉と、50文字を超える言葉は、数えずに成功を返す。
 	RecordSearch(context.Context, *connect.Request[v1.RecordSearchRequest]) (*connect.Response[v1.RecordSearchResponse], error)
+	// 検索エンジンに渡す一覧（サイトマップ）のもと。いま見せられる商品がある店舗とカテゴリと、商品の一覧の分け方を返す。
+	GetSitemap(context.Context, *connect.Request[v1.GetSitemapRequest]) (*connect.Response[v1.GetSitemapResponse], error)
+	// サイトマップに載せる商品を、1万件ずつ返す。公開中で、店舗が営業中の商品だけを返す。
+	ListSitemapProducts(context.Context, *connect.Request[v1.ListSitemapProductsRequest]) (*connect.Response[v1.ListSitemapProductsResponse], error)
 }
 
 // NewSearchServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -232,6 +272,20 @@ func NewSearchServiceHandler(svc SearchServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(searchServiceMethods.ByName("RecordSearch")),
 		connect.WithHandlerOptions(opts...),
 	)
+	searchServiceGetSitemapHandler := connect.NewUnaryHandler(
+		SearchServiceGetSitemapProcedure,
+		svc.GetSitemap,
+		connect.WithSchema(searchServiceMethods.ByName("GetSitemap")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	searchServiceListSitemapProductsHandler := connect.NewUnaryHandler(
+		SearchServiceListSitemapProductsProcedure,
+		svc.ListSitemapProducts,
+		connect.WithSchema(searchServiceMethods.ByName("ListSitemapProducts")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/nakamise.search.v1.SearchService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case SearchServiceSearchProductsProcedure:
@@ -246,6 +300,10 @@ func NewSearchServiceHandler(svc SearchServiceHandler, opts ...connect.HandlerOp
 			searchServiceSuggestSearchHandler.ServeHTTP(w, r)
 		case SearchServiceRecordSearchProcedure:
 			searchServiceRecordSearchHandler.ServeHTTP(w, r)
+		case SearchServiceGetSitemapProcedure:
+			searchServiceGetSitemapHandler.ServeHTTP(w, r)
+		case SearchServiceListSitemapProductsProcedure:
+			searchServiceListSitemapProductsHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -277,4 +335,12 @@ func (UnimplementedSearchServiceHandler) SuggestSearch(context.Context, *connect
 
 func (UnimplementedSearchServiceHandler) RecordSearch(context.Context, *connect.Request[v1.RecordSearchRequest]) (*connect.Response[v1.RecordSearchResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.search.v1.SearchService.RecordSearch is not implemented"))
+}
+
+func (UnimplementedSearchServiceHandler) GetSitemap(context.Context, *connect.Request[v1.GetSitemapRequest]) (*connect.Response[v1.GetSitemapResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.search.v1.SearchService.GetSitemap is not implemented"))
+}
+
+func (UnimplementedSearchServiceHandler) ListSitemapProducts(context.Context, *connect.Request[v1.ListSitemapProductsRequest]) (*connect.Response[v1.ListSitemapProductsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("nakamise.search.v1.SearchService.ListSitemapProducts is not implemented"))
 }

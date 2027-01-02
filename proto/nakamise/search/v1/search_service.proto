@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package nakamise.search.v1;
 
+import "google/protobuf/timestamp.proto";
+
 // 全店舗の商品を探す。価格と在庫は目安で、注文するときに確かめ直す。誰でも使える。
 service SearchService {
   // 公開中で、店舗が営業中の商品だけを返す。
@@ -28,6 +30,14 @@ service SearchService {
   // お客さまが探した言葉を、日ごとの回数に数える。見つかる商品があるかは、ここで確かめ直す。
   // だれが探したかと、探した時刻は残さない。電話番号かメールアドレスを含む言葉と、50文字を超える言葉は、数えずに成功を返す。
   rpc RecordSearch(RecordSearchRequest) returns (RecordSearchResponse);
+  // 検索エンジンに渡す一覧（サイトマップ）のもと。いま見せられる商品がある店舗とカテゴリと、商品の一覧の分け方を返す。
+  rpc GetSitemap(GetSitemapRequest) returns (GetSitemapResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  // サイトマップに載せる商品を、1万件ずつ返す。公開中で、店舗が営業中の商品だけを返す。
+  rpc ListSitemapProducts(ListSitemapProductsRequest) returns (ListSitemapProductsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
 }
 
 // 商品の画面で選べる、贈り物のためのこと。店舗が商品に付けた選択肢の名前から決める。
@@ -176,3 +186,30 @@ message RecordSearchRequest {
 }
 
 message RecordSearchResponse {}
+
+message GetSitemapRequest {}
+
+message GetSitemapResponse {
+  repeated string shop_ids = 1;
+  // 下のカテゴリにだけ商品があるカテゴリも含む。
+  repeated string category_ids = 2;
+  // ListSitemapProducts に1つずつ渡すと、すべての商品を取れる。商品がなければ空。
+  repeated string product_page_tokens = 3;
+}
+
+message ListSitemapProductsRequest {
+  // GetSitemap が返したもの。必ず入れる。
+  string page_token = 1;
+}
+
+message ListSitemapProductsResponse {
+  repeated SitemapProduct products = 1;
+}
+
+message SitemapProduct {
+  string product_id = 1;
+  // 1枚目の画像。なければ空。
+  string image_url = 2;
+  // 商品の内容が変わったか、売り切れか入荷で買えるかどうかが変わった時刻。分からなければ入れない。
+  google.protobuf.Timestamp updated_at = 3;
+}
