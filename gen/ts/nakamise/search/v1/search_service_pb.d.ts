@@ -4,6 +4,7 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
+import type { Timestamp } from "@bufbuild/protobuf/wkt";
 
 /**
  * Describes the file nakamise/search/v1/search_service.proto.
@@ -489,6 +490,112 @@ export declare type RecordSearchResponse = Message<"nakamise.search.v1.RecordSea
 export declare const RecordSearchResponseSchema: GenMessage<RecordSearchResponse>;
 
 /**
+ * @generated from message nakamise.search.v1.GetSitemapRequest
+ */
+export declare type GetSitemapRequest = Message<"nakamise.search.v1.GetSitemapRequest"> & {
+};
+
+/**
+ * Describes the message nakamise.search.v1.GetSitemapRequest.
+ * Use `create(GetSitemapRequestSchema)` to create a new message.
+ */
+export declare const GetSitemapRequestSchema: GenMessage<GetSitemapRequest>;
+
+/**
+ * @generated from message nakamise.search.v1.GetSitemapResponse
+ */
+export declare type GetSitemapResponse = Message<"nakamise.search.v1.GetSitemapResponse"> & {
+  /**
+   * @generated from field: repeated string shop_ids = 1;
+   */
+  shopIds: string[];
+
+  /**
+   * 下のカテゴリにだけ商品があるカテゴリも含む。
+   *
+   * @generated from field: repeated string category_ids = 2;
+   */
+  categoryIds: string[];
+
+  /**
+   * ListSitemapProducts に1つずつ渡すと、すべての商品を取れる。商品がなければ空。
+   *
+   * @generated from field: repeated string product_page_tokens = 3;
+   */
+  productPageTokens: string[];
+};
+
+/**
+ * Describes the message nakamise.search.v1.GetSitemapResponse.
+ * Use `create(GetSitemapResponseSchema)` to create a new message.
+ */
+export declare const GetSitemapResponseSchema: GenMessage<GetSitemapResponse>;
+
+/**
+ * @generated from message nakamise.search.v1.ListSitemapProductsRequest
+ */
+export declare type ListSitemapProductsRequest = Message<"nakamise.search.v1.ListSitemapProductsRequest"> & {
+  /**
+   * GetSitemap が返したもの。必ず入れる。
+   *
+   * @generated from field: string page_token = 1;
+   */
+  pageToken: string;
+};
+
+/**
+ * Describes the message nakamise.search.v1.ListSitemapProductsRequest.
+ * Use `create(ListSitemapProductsRequestSchema)` to create a new message.
+ */
+export declare const ListSitemapProductsRequestSchema: GenMessage<ListSitemapProductsRequest>;
+
+/**
+ * @generated from message nakamise.search.v1.ListSitemapProductsResponse
+ */
+export declare type ListSitemapProductsResponse = Message<"nakamise.search.v1.ListSitemapProductsResponse"> & {
+  /**
+   * @generated from field: repeated nakamise.search.v1.SitemapProduct products = 1;
+   */
+  products: SitemapProduct[];
+};
+
+/**
+ * Describes the message nakamise.search.v1.ListSitemapProductsResponse.
+ * Use `create(ListSitemapProductsResponseSchema)` to create a new message.
+ */
+export declare const ListSitemapProductsResponseSchema: GenMessage<ListSitemapProductsResponse>;
+
+/**
+ * @generated from message nakamise.search.v1.SitemapProduct
+ */
+export declare type SitemapProduct = Message<"nakamise.search.v1.SitemapProduct"> & {
+  /**
+   * @generated from field: string product_id = 1;
+   */
+  productId: string;
+
+  /**
+   * 1枚目の画像。なければ空。
+   *
+   * @generated from field: string image_url = 2;
+   */
+  imageUrl: string;
+
+  /**
+   * 商品の内容が変わったか、売り切れか入荷で買えるかどうかが変わった時刻。分からなければ入れない。
+   *
+   * @generated from field: google.protobuf.Timestamp updated_at = 3;
+   */
+  updatedAt?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message nakamise.search.v1.SitemapProduct.
+ * Use `create(SitemapProductSchema)` to create a new message.
+ */
+export declare const SitemapProductSchema: GenMessage<SitemapProduct>;
+
+/**
  * 商品の画面で選べる、贈り物のためのこと。店舗が商品に付けた選択肢の名前から決める。
  *
  * @generated from enum nakamise.search.v1.GiftService
@@ -630,6 +737,26 @@ export declare const SearchService: GenService<{
     methodKind: "unary";
     input: typeof RecordSearchRequestSchema;
     output: typeof RecordSearchResponseSchema;
+  },
+  /**
+   * 検索エンジンに渡す一覧（サイトマップ）のもと。いま見せられる商品がある店舗とカテゴリと、商品の一覧の分け方を返す。
+   *
+   * @generated from rpc nakamise.search.v1.SearchService.GetSitemap
+   */
+  getSitemap: {
+    methodKind: "unary";
+    input: typeof GetSitemapRequestSchema;
+    output: typeof GetSitemapResponseSchema;
+  },
+  /**
+   * サイトマップに載せる商品を、1万件ずつ返す。公開中で、店舗が営業中の商品だけを返す。
+   *
+   * @generated from rpc nakamise.search.v1.SearchService.ListSitemapProducts
+   */
+  listSitemapProducts: {
+    methodKind: "unary";
+    input: typeof ListSitemapProductsRequestSchema;
+    output: typeof ListSitemapProductsResponseSchema;
   },
 }>;
 

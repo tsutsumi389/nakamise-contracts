@@ -9,6 +9,7 @@ package searchv1
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -1132,11 +1133,260 @@ func (*RecordSearchResponse) Descriptor() ([]byte, []int) {
 	return file_nakamise_search_v1_search_service_proto_rawDescGZIP(), []int{15}
 }
 
+type GetSitemapRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetSitemapRequest) Reset() {
+	*x = GetSitemapRequest{}
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSitemapRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSitemapRequest) ProtoMessage() {}
+
+func (x *GetSitemapRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSitemapRequest.ProtoReflect.Descriptor instead.
+func (*GetSitemapRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_search_v1_search_service_proto_rawDescGZIP(), []int{16}
+}
+
+type GetSitemapResponse struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	ShopIds []string               `protobuf:"bytes,1,rep,name=shop_ids,json=shopIds,proto3" json:"shop_ids,omitempty"`
+	// 下のカテゴリにだけ商品があるカテゴリも含む。
+	CategoryIds []string `protobuf:"bytes,2,rep,name=category_ids,json=categoryIds,proto3" json:"category_ids,omitempty"`
+	// ListSitemapProducts に1つずつ渡すと、すべての商品を取れる。商品がなければ空。
+	ProductPageTokens []string `protobuf:"bytes,3,rep,name=product_page_tokens,json=productPageTokens,proto3" json:"product_page_tokens,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *GetSitemapResponse) Reset() {
+	*x = GetSitemapResponse{}
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSitemapResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSitemapResponse) ProtoMessage() {}
+
+func (x *GetSitemapResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSitemapResponse.ProtoReflect.Descriptor instead.
+func (*GetSitemapResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_search_v1_search_service_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *GetSitemapResponse) GetShopIds() []string {
+	if x != nil {
+		return x.ShopIds
+	}
+	return nil
+}
+
+func (x *GetSitemapResponse) GetCategoryIds() []string {
+	if x != nil {
+		return x.CategoryIds
+	}
+	return nil
+}
+
+func (x *GetSitemapResponse) GetProductPageTokens() []string {
+	if x != nil {
+		return x.ProductPageTokens
+	}
+	return nil
+}
+
+type ListSitemapProductsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// GetSitemap が返したもの。必ず入れる。
+	PageToken     string `protobuf:"bytes,1,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSitemapProductsRequest) Reset() {
+	*x = ListSitemapProductsRequest{}
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSitemapProductsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSitemapProductsRequest) ProtoMessage() {}
+
+func (x *ListSitemapProductsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSitemapProductsRequest.ProtoReflect.Descriptor instead.
+func (*ListSitemapProductsRequest) Descriptor() ([]byte, []int) {
+	return file_nakamise_search_v1_search_service_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *ListSitemapProductsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+type ListSitemapProductsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Products      []*SitemapProduct      `protobuf:"bytes,1,rep,name=products,proto3" json:"products,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSitemapProductsResponse) Reset() {
+	*x = ListSitemapProductsResponse{}
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSitemapProductsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSitemapProductsResponse) ProtoMessage() {}
+
+func (x *ListSitemapProductsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSitemapProductsResponse.ProtoReflect.Descriptor instead.
+func (*ListSitemapProductsResponse) Descriptor() ([]byte, []int) {
+	return file_nakamise_search_v1_search_service_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *ListSitemapProductsResponse) GetProducts() []*SitemapProduct {
+	if x != nil {
+		return x.Products
+	}
+	return nil
+}
+
+type SitemapProduct struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ProductId string                 `protobuf:"bytes,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	// 1枚目の画像。なければ空。
+	ImageUrl string `protobuf:"bytes,2,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	// 商品の内容が変わったか、売り切れか入荷で買えるかどうかが変わった時刻。分からなければ入れない。
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SitemapProduct) Reset() {
+	*x = SitemapProduct{}
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SitemapProduct) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SitemapProduct) ProtoMessage() {}
+
+func (x *SitemapProduct) ProtoReflect() protoreflect.Message {
+	mi := &file_nakamise_search_v1_search_service_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SitemapProduct.ProtoReflect.Descriptor instead.
+func (*SitemapProduct) Descriptor() ([]byte, []int) {
+	return file_nakamise_search_v1_search_service_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *SitemapProduct) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+func (x *SitemapProduct) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
+	}
+	return ""
+}
+
+func (x *SitemapProduct) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
 var File_nakamise_search_v1_search_service_proto protoreflect.FileDescriptor
 
 const file_nakamise_search_v1_search_service_proto_rawDesc = "" +
 	"\n" +
-	"'nakamise/search/v1/search_service.proto\x12\x12nakamise.search.v1\"\xd8\x02\n" +
+	"'nakamise/search/v1/search_service.proto\x12\x12nakamise.search.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd8\x02\n" +
 	"\n" +
 	"ProductHit\x12\x1d\n" +
 	"\n" +
@@ -1218,7 +1468,23 @@ const file_nakamise_search_v1_search_service_proto_rawDesc = "" +
 	"\bproducts\x18\x04 \x03(\v2\x1e.nakamise.search.v1.ProductHitR\bproducts\"+\n" +
 	"\x13RecordSearchRequest\x12\x14\n" +
 	"\x05query\x18\x01 \x01(\tR\x05query\"\x16\n" +
-	"\x14RecordSearchResponse*_\n" +
+	"\x14RecordSearchResponse\"\x13\n" +
+	"\x11GetSitemapRequest\"\x82\x01\n" +
+	"\x12GetSitemapResponse\x12\x19\n" +
+	"\bshop_ids\x18\x01 \x03(\tR\ashopIds\x12!\n" +
+	"\fcategory_ids\x18\x02 \x03(\tR\vcategoryIds\x12.\n" +
+	"\x13product_page_tokens\x18\x03 \x03(\tR\x11productPageTokens\";\n" +
+	"\x1aListSitemapProductsRequest\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x01 \x01(\tR\tpageToken\"]\n" +
+	"\x1bListSitemapProductsResponse\x12>\n" +
+	"\bproducts\x18\x01 \x03(\v2\".nakamise.search.v1.SitemapProductR\bproducts\"\x87\x01\n" +
+	"\x0eSitemapProduct\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x01 \x01(\tR\tproductId\x12\x1b\n" +
+	"\timage_url\x18\x02 \x01(\tR\bimageUrl\x129\n" +
+	"\n" +
+	"updated_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt*_\n" +
 	"\vGiftService\x12\x1c\n" +
 	"\x18GIFT_SERVICE_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16GIFT_SERVICE_ENGRAVING\x10\x01\x12\x16\n" +
@@ -1229,14 +1495,17 @@ const file_nakamise_search_v1_search_service_proto_rawDesc = "" +
 	"\x14SORT_ORDER_PRICE_ASC\x10\x02\x12\x19\n" +
 	"\x15SORT_ORDER_PRICE_DESC\x10\x03\x12\x16\n" +
 	"\x12SORT_ORDER_POPULAR\x10\x04\x12\x15\n" +
-	"\x11SORT_ORDER_RATING\x10\x052\xc6\x05\n" +
+	"\x11SORT_ORDER_RATING\x10\x052\xa5\a\n" +
 	"\rSearchService\x12l\n" +
 	"\x0eSearchProducts\x12).nakamise.search.v1.SearchProductsRequest\x1a*.nakamise.search.v1.SearchProductsResponse\"\x03\x90\x02\x01\x12{\n" +
 	"\x13ListRelatedProducts\x12..nakamise.search.v1.ListRelatedProductsRequest\x1a/.nakamise.search.v1.ListRelatedProductsResponse\"\x03\x90\x02\x01\x12\x87\x01\n" +
 	"\x17ListRecommendedProducts\x122.nakamise.search.v1.ListRecommendedProductsRequest\x1a3.nakamise.search.v1.ListRecommendedProductsResponse\"\x03\x90\x02\x01\x12r\n" +
 	"\x10BatchGetProducts\x12+.nakamise.search.v1.BatchGetProductsRequest\x1a,.nakamise.search.v1.BatchGetProductsResponse\"\x03\x90\x02\x01\x12i\n" +
 	"\rSuggestSearch\x12(.nakamise.search.v1.SuggestSearchRequest\x1a).nakamise.search.v1.SuggestSearchResponse\"\x03\x90\x02\x01\x12a\n" +
-	"\fRecordSearch\x12'.nakamise.search.v1.RecordSearchRequest\x1a(.nakamise.search.v1.RecordSearchResponseB\xe4\x01\n" +
+	"\fRecordSearch\x12'.nakamise.search.v1.RecordSearchRequest\x1a(.nakamise.search.v1.RecordSearchResponse\x12`\n" +
+	"\n" +
+	"GetSitemap\x12%.nakamise.search.v1.GetSitemapRequest\x1a&.nakamise.search.v1.GetSitemapResponse\"\x03\x90\x02\x01\x12{\n" +
+	"\x13ListSitemapProducts\x12..nakamise.search.v1.ListSitemapProductsRequest\x1a/.nakamise.search.v1.ListSitemapProductsResponse\"\x03\x90\x02\x01B\xe4\x01\n" +
 	"\x16com.nakamise.search.v1B\x12SearchServiceProtoP\x01ZLgithub.com/tsutsumi389/nakamise-contracts/gen/go/nakamise/search/v1;searchv1\xa2\x02\x03NSX\xaa\x02\x12Nakamise.Search.V1\xca\x02\x12Nakamise\\Search\\V1\xe2\x02\x1eNakamise\\Search\\V1\\GPBMetadata\xea\x02\x14Nakamise::Search::V1b\x06proto3"
 
 var (
@@ -1252,7 +1521,7 @@ func file_nakamise_search_v1_search_service_proto_rawDescGZIP() []byte {
 }
 
 var file_nakamise_search_v1_search_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_nakamise_search_v1_search_service_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_nakamise_search_v1_search_service_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_nakamise_search_v1_search_service_proto_goTypes = []any{
 	(GiftService)(0),                        // 0: nakamise.search.v1.GiftService
 	(SortOrder)(0),                          // 1: nakamise.search.v1.SortOrder
@@ -1272,6 +1541,12 @@ var file_nakamise_search_v1_search_service_proto_goTypes = []any{
 	(*SuggestSearchResponse)(nil),           // 15: nakamise.search.v1.SuggestSearchResponse
 	(*RecordSearchRequest)(nil),             // 16: nakamise.search.v1.RecordSearchRequest
 	(*RecordSearchResponse)(nil),            // 17: nakamise.search.v1.RecordSearchResponse
+	(*GetSitemapRequest)(nil),               // 18: nakamise.search.v1.GetSitemapRequest
+	(*GetSitemapResponse)(nil),              // 19: nakamise.search.v1.GetSitemapResponse
+	(*ListSitemapProductsRequest)(nil),      // 20: nakamise.search.v1.ListSitemapProductsRequest
+	(*ListSitemapProductsResponse)(nil),     // 21: nakamise.search.v1.ListSitemapProductsResponse
+	(*SitemapProduct)(nil),                  // 22: nakamise.search.v1.SitemapProduct
+	(*timestamppb.Timestamp)(nil),           // 23: google.protobuf.Timestamp
 }
 var file_nakamise_search_v1_search_service_proto_depIdxs = []int32{
 	1,  // 0: nakamise.search.v1.SearchProductsRequest.sort:type_name -> nakamise.search.v1.SortOrder
@@ -1285,23 +1560,29 @@ var file_nakamise_search_v1_search_service_proto_depIdxs = []int32{
 	14, // 8: nakamise.search.v1.SuggestSearchResponse.categories:type_name -> nakamise.search.v1.CategoryHit
 	13, // 9: nakamise.search.v1.SuggestSearchResponse.shops:type_name -> nakamise.search.v1.ShopHit
 	2,  // 10: nakamise.search.v1.SuggestSearchResponse.products:type_name -> nakamise.search.v1.ProductHit
-	4,  // 11: nakamise.search.v1.SearchService.SearchProducts:input_type -> nakamise.search.v1.SearchProductsRequest
-	6,  // 12: nakamise.search.v1.SearchService.ListRelatedProducts:input_type -> nakamise.search.v1.ListRelatedProductsRequest
-	8,  // 13: nakamise.search.v1.SearchService.ListRecommendedProducts:input_type -> nakamise.search.v1.ListRecommendedProductsRequest
-	10, // 14: nakamise.search.v1.SearchService.BatchGetProducts:input_type -> nakamise.search.v1.BatchGetProductsRequest
-	12, // 15: nakamise.search.v1.SearchService.SuggestSearch:input_type -> nakamise.search.v1.SuggestSearchRequest
-	16, // 16: nakamise.search.v1.SearchService.RecordSearch:input_type -> nakamise.search.v1.RecordSearchRequest
-	5,  // 17: nakamise.search.v1.SearchService.SearchProducts:output_type -> nakamise.search.v1.SearchProductsResponse
-	7,  // 18: nakamise.search.v1.SearchService.ListRelatedProducts:output_type -> nakamise.search.v1.ListRelatedProductsResponse
-	9,  // 19: nakamise.search.v1.SearchService.ListRecommendedProducts:output_type -> nakamise.search.v1.ListRecommendedProductsResponse
-	11, // 20: nakamise.search.v1.SearchService.BatchGetProducts:output_type -> nakamise.search.v1.BatchGetProductsResponse
-	15, // 21: nakamise.search.v1.SearchService.SuggestSearch:output_type -> nakamise.search.v1.SuggestSearchResponse
-	17, // 22: nakamise.search.v1.SearchService.RecordSearch:output_type -> nakamise.search.v1.RecordSearchResponse
-	17, // [17:23] is the sub-list for method output_type
-	11, // [11:17] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	22, // 11: nakamise.search.v1.ListSitemapProductsResponse.products:type_name -> nakamise.search.v1.SitemapProduct
+	23, // 12: nakamise.search.v1.SitemapProduct.updated_at:type_name -> google.protobuf.Timestamp
+	4,  // 13: nakamise.search.v1.SearchService.SearchProducts:input_type -> nakamise.search.v1.SearchProductsRequest
+	6,  // 14: nakamise.search.v1.SearchService.ListRelatedProducts:input_type -> nakamise.search.v1.ListRelatedProductsRequest
+	8,  // 15: nakamise.search.v1.SearchService.ListRecommendedProducts:input_type -> nakamise.search.v1.ListRecommendedProductsRequest
+	10, // 16: nakamise.search.v1.SearchService.BatchGetProducts:input_type -> nakamise.search.v1.BatchGetProductsRequest
+	12, // 17: nakamise.search.v1.SearchService.SuggestSearch:input_type -> nakamise.search.v1.SuggestSearchRequest
+	16, // 18: nakamise.search.v1.SearchService.RecordSearch:input_type -> nakamise.search.v1.RecordSearchRequest
+	18, // 19: nakamise.search.v1.SearchService.GetSitemap:input_type -> nakamise.search.v1.GetSitemapRequest
+	20, // 20: nakamise.search.v1.SearchService.ListSitemapProducts:input_type -> nakamise.search.v1.ListSitemapProductsRequest
+	5,  // 21: nakamise.search.v1.SearchService.SearchProducts:output_type -> nakamise.search.v1.SearchProductsResponse
+	7,  // 22: nakamise.search.v1.SearchService.ListRelatedProducts:output_type -> nakamise.search.v1.ListRelatedProductsResponse
+	9,  // 23: nakamise.search.v1.SearchService.ListRecommendedProducts:output_type -> nakamise.search.v1.ListRecommendedProductsResponse
+	11, // 24: nakamise.search.v1.SearchService.BatchGetProducts:output_type -> nakamise.search.v1.BatchGetProductsResponse
+	15, // 25: nakamise.search.v1.SearchService.SuggestSearch:output_type -> nakamise.search.v1.SuggestSearchResponse
+	17, // 26: nakamise.search.v1.SearchService.RecordSearch:output_type -> nakamise.search.v1.RecordSearchResponse
+	19, // 27: nakamise.search.v1.SearchService.GetSitemap:output_type -> nakamise.search.v1.GetSitemapResponse
+	21, // 28: nakamise.search.v1.SearchService.ListSitemapProducts:output_type -> nakamise.search.v1.ListSitemapProductsResponse
+	21, // [21:29] is the sub-list for method output_type
+	13, // [13:21] is the sub-list for method input_type
+	13, // [13:13] is the sub-list for extension type_name
+	13, // [13:13] is the sub-list for extension extendee
+	0,  // [0:13] is the sub-list for field type_name
 }
 
 func init() { file_nakamise_search_v1_search_service_proto_init() }
@@ -1315,7 +1596,7 @@ func file_nakamise_search_v1_search_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_nakamise_search_v1_search_service_proto_rawDesc), len(file_nakamise_search_v1_search_service_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   16,
+			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
